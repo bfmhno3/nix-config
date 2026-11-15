@@ -13,7 +13,23 @@ let
   # the window. --system-title-bar drops the custom frame and its shadow margin.
   # niri draws no server-side decorations, so niri's binds own close, maximize,
   # and fullscreen.
+  # ONLYOFFICE enumerates fonts by scanning /usr/share/fonts and
+  # $XDG_DATA_HOME/fonts, and does not follow symlinks. NixOS registers fonts
+  # only through fontconfig, so they are invisible to ONLYOFFICE. Copy real
+  # font files into the user font directory at launch.
   launcher = pkgs.writeShellScript "onlyoffice-desktopeditors" ''
+    font_dir="''${XDG_DATA_HOME:-$HOME/.local/share}/fonts"
+    ${pkgs.coreutils}/bin/mkdir -p "$font_dir"
+    for dir in \
+      ${pkgs.corefonts}/share/fonts/truetype \
+      ${pkgs.vista-fonts}/share/fonts/truetype \
+      ${pkgs.vista-fonts-chs}/share/fonts/truetype \
+      ${pkgs.windows-chinese-fonts}/share/fonts/truetype; do
+      for font in "$dir"/*.ttf "$dir"/*.ttc "$dir"/*.otf; do
+        [ -e "$font" ] || continue
+        [ -e "$font_dir/''${font##*/}" ] || ${pkgs.coreutils}/bin/cp "$font" "$font_dir/"
+      done
+    done
     exec ${pkgs.unstable.onlyoffice-desktopeditors}/bin/onlyoffice-desktopeditors --system-title-bar "$@"
   '';
   package = pkgs.symlinkJoin {
