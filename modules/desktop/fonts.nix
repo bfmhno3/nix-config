@@ -13,6 +13,7 @@ in
   config = lib.mkIf cfg.enable {
     fonts = {
       packages = with pkgs; [
+        corefonts
         material-design-icons
         maple-mono.NF-CN
         noto-fonts
@@ -22,6 +23,8 @@ in
         nerd-fonts.fira-code
         nerd-fonts.jetbrains-mono
         nerd-fonts.iosevka
+        vista-fonts
+        vista-fonts-chs
       ];
       enableDefaultPackages = false;
       fontconfig.defaultFonts = {
