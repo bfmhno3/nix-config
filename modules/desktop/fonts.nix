@@ -25,6 +25,7 @@ in
         nerd-fonts.iosevka
         vista-fonts
         vista-fonts-chs
+        windows-chinese-fonts
       ];
       enableDefaultPackages = false;
       fontconfig.defaultFonts = {

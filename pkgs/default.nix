@@ -12,6 +12,7 @@
   illogical-impulse-quickshell = pkgs.callPackage ./illogical-impulse-quickshell.nix { };
   java-desktop-8375687 = pkgs.callPackage ./java-desktop-8375687.nix { };
   nyxuri-python = pkgs.callPackage ./nyxuri-python.nix { };
+  windows-chinese-fonts = pkgs.callPackage ./windows-chinese-fonts.nix { };
   grub2-theme = pkgs.callPackage ./grub2-theme.nix {
     theme = "tela";
     screen = "1080p";
