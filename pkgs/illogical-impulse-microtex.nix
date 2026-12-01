@@ -5,9 +5,11 @@
   cmake,
   pkg-config,
   fontconfig,
+  freetype,
   gtkmm3,
+  gtksourceview3,
   gtksourceviewmm,
-  cairomm,
+  cairomm_1_0,
   tinyxml2,
 }:
 stdenv.mkDerivation {
@@ -28,15 +30,23 @@ stdenv.mkDerivation {
 
   buildInputs = [
     fontconfig
+    freetype
     gtkmm3
+    gtksourceview3
     gtksourceviewmm
-    cairomm
+    cairomm_1_0
     tinyxml2
   ];
 
+  # FcFreeTypeQuery is not reachable through fontconfig.h alone.
   postPatch = ''
-    substituteInPlace CMakeLists.txt \
-      --replace-fail gtksourceviewmm-3.0 gtksourceviewmm-4.0
+      substituteInPlace src/platform/cairo/graphic_cairo.cpp \
+        --replace-fail '#include <fontconfig/fontconfig.h>' \
+        '#include <fontconfig/fontconfig.h>
+    #include <fontconfig/fcfreetype.h>'
+      substituteInPlace CMakeLists.txt \
+        --replace-fail 'PkgConfig::GSVMM' \
+        'PkgConfig::GSVMM PkgConfig::GTKMM PkgConfig::CairoMM'
   '';
 
   installPhase = ''

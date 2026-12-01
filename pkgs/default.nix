@@ -6,7 +6,6 @@
   fcitx5-theme-ori = pkgs.callPackage ./fcitx5-theme-ori.nix { };
   google-sans-flex = pkgs.callPackage ./google-sans-flex.nix { };
   illogical-impulse-microtex = pkgs.callPackage ./illogical-impulse-microtex.nix {
-    gtksourceviewmm = pkgs.gtksourceviewmm4;
     tinyxml2 = pkgs."tinyxml-2";
   };
   illogical-impulse-quickshell = pkgs.callPackage ./illogical-impulse-quickshell.nix { };
