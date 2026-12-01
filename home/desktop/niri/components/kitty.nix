@@ -10,16 +10,16 @@ let
   terminals = config.myHome.desktop.hyprland.components.terminals;
   theme = "ech678/Nyxuri";
   enabled = cfg.enable && cfg.theme == theme;
-  src = "${inputs.nyxuri}/configs/kitty";
-  # Kitty presets are standalone trees; .module.toml declares no inheritance.
-  root = if cfg.preset == "default" then src else "${src}/__presets__/${cfg.preset}";
+  src = "${inputs.nyxuri}/plugins/kitty";
+  # Kitty forms are standalone trees; manifest.toml declares no inheritance.
+  root = if cfg.preset == "default" then src else "${src}/__forms__/${cfg.preset}";
   staged = pkgs.runCommandLocal "nyxuri-kitty" { } ''
     d="$out/source/.config/kitty"
     s="$out/seed/.config/kitty"
     mkdir -p "$d" "$s/themes"
     cp -r ${root}/. "$d"
     chmod -R u+w "$out"
-    rm -rf "$d/__presets__" "$d/.module.toml"
+    rm -rf "$d/__forms__" "$d/manifest.toml"
 
     mv "$d/__custom__.conf" "$s/__custom__.conf"
     mv "$d/themes/noctalia.conf" "$s/themes/noctalia.conf"
@@ -38,7 +38,7 @@ in
       default = null;
     };
     preset = lib.mkOption {
-      type = lib.types.enum ([ "default" ] ++ builtins.attrNames (builtins.readDir "${src}/__presets__"));
+      type = lib.types.enum ([ "default" ] ++ builtins.attrNames (builtins.readDir "${src}/__forms__"));
       default = "default";
       description = "Nyxuri kitty preset";
     };

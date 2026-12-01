@@ -9,6 +9,12 @@ let
   cfg = config.myHome.desktop.niri.components.wallpapers;
   theme = "ech678/Nyxuri";
   wallpaperDir = "${config.xdg.userDirs.pictures}/Wallpapers";
+  staged = pkgs.runCommandLocal "nyxuri-wallpapers" { } ''
+    mkdir -p "$out"
+    cp -r ${inputs.nyxuri}/plugins/wallpapers/. "$out/"
+    chmod -R u+w "$out"
+    rm -rf "$out/manifest.toml" "$out/hooks"
+  '';
 in
 {
   options.myHome.desktop.niri.components.wallpapers = {
@@ -22,7 +28,7 @@ in
   config = lib.mkIf (cfg.enable && cfg.theme == theme) {
     home.activation.installNyxuriWallpapers = config.lib.dag.entryAfter [ "linkGeneration" ] ''
       ${pkgs.coreutils}/bin/mkdir -p "${wallpaperDir}/video"
-      ${pkgs.coreutils}/bin/cp --update=none --no-preserve=mode ${inputs.nyxuri}/assets/wallpapers/* "${wallpaperDir}/"
+      ${pkgs.coreutils}/bin/cp --update=none --no-preserve=mode ${staged}/* "${wallpaperDir}/"
     '';
   };
 }

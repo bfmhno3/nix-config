@@ -10,7 +10,7 @@ let
   shell = config.myHome.desktop.hyprland.components.shell;
   theme = "ech678/Nyxuri";
   enabled = cfg.enable && cfg.theme == theme;
-  src = "${inputs.nyxuri}/configs/fish";
+  src = "${inputs.nyxuri}/plugins/fish";
 in
 {
   options.myHome.desktop.niri.components.fish = {
@@ -55,6 +55,7 @@ in
         "fish/conf.d/nyxuri.fish".source = "${src}/config.fish";
         "fish/conf.d/nyxuri-path.fish".source = "${src}/conf.d/nyxuri-path.fish";
         "fish/completions/nyxhelp.fish".source = "${src}/completions/nyxhelp.fish";
+        "fish/completions/nyxuri.fish".source = "${src}/completions/nyxuri.fish";
         "fish/conf.d/__custom__.fish" = lib.mkIf (cfg.customConfig != null) { text = cfg.customConfig; };
       };
       home.packages = with pkgs; [

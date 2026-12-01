@@ -19,7 +19,7 @@ in
   };
 
   config = lib.mkIf (cfg.enable && cfg.theme == theme) {
-    xdg.configFile."fastfetch/config.jsonc".source = "${inputs.nyxuri}/configs/fastfetch/config.jsonc";
+    xdg.configFile."fastfetch/config.jsonc".source = "${inputs.nyxuri}/plugins/fastfetch/config.jsonc";
     home.packages = [ pkgs.fastfetch ];
   };
 }

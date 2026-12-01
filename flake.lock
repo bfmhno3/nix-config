@@ -426,16 +426,16 @@
     "nyxuri": {
       "flake": false,
       "locked": {
-        "lastModified": 1790403982,
-        "narHash": "sha256-lYCvwHCf37codsZtRWjV64yF/ufyOZ+KKZiucSoA2WE=",
+        "lastModified": 1795920562,
+        "narHash": "sha256-e1a+CPAkjNjWBrDdXMsDrHKudB+QzFOY2fo3xFTiMwM=",
         "owner": "ech678",
         "repo": "Nyxuri",
-        "rev": "2f729784661341eaff2eb353e1567409b884ef30",
+        "rev": "3201795e4aaefb2dd477dd035d84534b745d2e57",
         "type": "github"
       },
       "original": {
         "owner": "ech678",
-        "ref": "v3.1.0",
+        "ref": "main",
         "repo": "Nyxuri",
         "type": "github"
       }

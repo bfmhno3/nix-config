@@ -7,7 +7,7 @@
 let
   cfg = config.myHome.desktop.niri.components.portal;
   theme = "ech678/Nyxuri";
-  src = "${inputs.nyxuri}/configs/xdg-desktop-portal";
+  src = "${inputs.nyxuri}/plugins/xdg-desktop-portal";
 in
 {
   options.myHome.desktop.niri.components.portal = {

@@ -12,7 +12,7 @@ let
   # Zed rewrites settings.json from its UI, so the files must be writable; each switch redeploys them.
   staged = pkgs.runCommandLocal "nyxuri-zed" { } ''
     mkdir -p "$out/.config/zed"
-    cp ${inputs.nyxuri}/configs/zed/settings.json ${inputs.nyxuri}/configs/zed/keymap.json "$out/.config/zed/"
+    cp ${inputs.nyxuri}/plugins/zed/settings.json ${inputs.nyxuri}/plugins/zed/keymap.json "$out/.config/zed/"
   '';
   reconcile = import ../../common/reconcile.nix { inherit config lib pkgs; };
 in

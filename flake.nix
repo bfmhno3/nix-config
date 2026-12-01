@@ -40,7 +40,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nyxuri = {
-      url = "github:ech678/Nyxuri/v3.1.0";
+      url = "github:ech678/Nyxuri/main";
       flake = false;
     };
     codex-desktop-linux = {

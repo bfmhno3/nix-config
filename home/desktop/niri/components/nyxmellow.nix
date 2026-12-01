@@ -31,7 +31,7 @@ in
     ];
     # Noctalia renders the theme files into the writable parent directory.
     xdg.dataFile."fcitx5/themes/nyxmellow/templates".source =
-      "${inputs.nyxuri}/assets/fcitx5/nyxmellow/templates";
+      "${inputs.nyxuri}/plugins/fcitx5-rime/hooks/skin/templates";
     i18n.inputMethod.fcitx5.settings.addons.classicui.globalSection = {
       Theme = lib.mkForce "nyxmellow";
       DarkTheme = "nyxmellow";

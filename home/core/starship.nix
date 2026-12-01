@@ -13,7 +13,7 @@ let
   # Noctalia's starship template writes a palette block into $STARSHIP_CONFIG, so the file must be writable.
   staged = pkgs.runCommandLocal "nyxuri-starship" { } ''
     mkdir -p "$out/.config"
-    cp ${inputs.nyxuri}/configs/starship.toml "$out/.config/starship.toml"
+    cp ${inputs.nyxuri}/plugins/starship/starship.toml "$out/.config/starship.toml"
   '';
   reconcile = import ../desktop/common/reconcile.nix { inherit config lib pkgs; };
 in

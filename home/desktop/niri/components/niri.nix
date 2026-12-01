@@ -11,10 +11,11 @@ let
   monitorConfig = config.myHome.desktop.niri.monitorConfig;
   theme = "ech678/Nyxuri";
   enabled = cfg.enable && cfg.theme == theme;
-  src = "${inputs.nyxuri}/configs/niri";
+  src = "${inputs.nyxuri}/plugins/niri";
+  gatewaySrc = "${inputs.nyxuri}/nyxuri/data/scripts";
   variants =
     dir:
-    map (lib.removeSuffix ".kdl") (builtins.attrNames (builtins.readDir "${src}/__presets__/${dir}"));
+    map (lib.removeSuffix ".kdl") (builtins.attrNames (builtins.readDir "${src}/__forms__/${dir}"));
   declare =
     file: text:
     lib.optionalString (text != null) ''
@@ -23,21 +24,22 @@ let
     '';
   staged = pkgs.runCommandLocal "nyxuri-niri" { nativeBuildInputs = [ pkgs.niri ]; } ''
     d="$out/source/.config/niri"
+    g="$out/source/.config/nyxuri/scripts"
     s="$out/seed/.config/niri"
-    mkdir -p "$d" "$s"
+    mkdir -p "$d" "$g" "$s"
     cp -r ${src}/. "$d"
+    cp ${gatewaySrc}/session-shell.sh ${gatewaySrc}/shell-action.sh "$g/"
     chmod -R u+w "$out"
-    rm -rf "$d/__presets__" "$d/.module.toml"
+    rm -rf "$d/__forms__" "$d/manifest.toml"
 
-    cp ${src}/__presets__/effects/${cfg.effects}.kdl "$d/effects_normal.kdl"
-    cp ${src}/__presets__/glow/${cfg.glow}.kdl "$d/glow.kdl"
+    cp ${src}/__forms__/effects/${cfg.effects}.kdl "$d/effects_normal.kdl"
+    cp ${src}/__forms__/glow/${cfg.glow}.kdl "$d/glow.kdl"
+    cp ${src}/__forms__/layout/${cfg.layout}.kdl "$d/layout.kdl"
 
-    for f in monitor.kdl colors.kdl __custom__.kdl input__custom__.kdl; do
+    # config.kdl includes effects.kdl unconditionally, and toggle-eyecare.sh owns the symlink at runtime.
+    for f in monitor.kdl effects.kdl colors.kdl __custom__.kdl input__custom__.kdl; do
       mv "$d/$f" "$s/$f"
     done
-    # config.kdl includes effects.kdl unconditionally, and toggle-eyecare.sh owns it at runtime.
-    ln -s effects_normal.kdl "$s/effects.kdl"
-
     ${declare "monitor.kdl" monitorConfig}
     ${declare "__custom__.kdl" cfg.customConfig}
     ${declare "input__custom__.kdl" cfg.inputConfig}
@@ -53,7 +55,7 @@ let
     substituteInPlace "$d/config.kdl" \
       --replace-fail 'screenshot-path "~/Pictures/Screenshots/' 'screenshot-path "${config.xdg.userDirs.pictures}/Screenshots/' \
       --replace-fail 'spawn-at-startup "sh" "-c" "command -v fcitx5 >/dev/null 2>&1 && exec fcitx5 -d"' '// started by the fcitx5 user service'
-    chmod 0755 "$d"/scripts/*
+    chmod 0755 "$d"/scripts/* "$g"/*
 
     export HOME="$TMPDIR"
     v="$(mktemp -d)"
@@ -79,6 +81,11 @@ in
       type = lib.types.enum (variants "glow");
       default = "default";
       description = "Nyxuri focus ring and glow part";
+    };
+    layout = lib.mkOption {
+      type = lib.types.enum (variants "layout");
+      default = "default";
+      description = "Nyxuri layout part";
     };
     customConfig = lib.mkOption {
       type = lib.types.nullOr lib.types.lines;
@@ -109,6 +116,7 @@ in
         wlsunset
         wireplumber
         ddcutil
+        brightnessctl
         procps
         wl-clipboard
         nautilus

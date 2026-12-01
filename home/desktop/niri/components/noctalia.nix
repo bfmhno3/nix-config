@@ -11,7 +11,37 @@ let
   theme = "ech678/Nyxuri";
   enabled = cfg.enable && cfg.theme == theme;
   nyxmellowEnabled = nyxmellow.enable && nyxmellow.theme == theme;
-  src = "${inputs.nyxuri}/configs/noctalia";
+  src = "${inputs.nyxuri}/plugins/noctalia";
+  themeSrc = "${inputs.nyxuri}/plugins/theme";
+
+  nyxuriCli =
+    pkgs.runCommandLocal "nyxuri-cli"
+      {
+        nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
+      }
+      ''
+        mkdir -p "$out/share/nyxuri" "$out/bin"
+        cp -r ${inputs.nyxuri}/nyxuri ${inputs.nyxuri}/plugins ${inputs.nyxuri}/CHANGELOG.md "$out/share/nyxuri/"
+        chmod -R u+w "$out/share/nyxuri"
+        touch "$out/share/nyxuri/.system-install"
+        substituteInPlace "$out/share/nyxuri/nyxuri/launcher.sh" \
+          --replace-fail '#!/usr/bin/env bash' '#!${pkgs.bash}/bin/bash' \
+          --replace-fail 'exec python3 ' 'exec ${pkgs.python3}/bin/python3 '
+        chmod 0755 "$out/share/nyxuri/nyxuri/launcher.sh"
+        makeBinaryWrapper "$out/share/nyxuri/nyxuri/launcher.sh" "$out/bin/nyxuri" \
+          --prefix PATH : ${
+            lib.makeBinPath [
+              pkgs.coreutils
+              pkgs.glib
+              pkgs.niri
+              pkgs.noctalia
+              pkgs.procps
+              pkgs.systemd
+              pkgs.xdg-user-dirs
+            ]
+          } \
+          --prefix XDG_DATA_DIRS : "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}"
+      '';
 
   upstream = lib.importTOML "${src}/noctalia-config.toml";
   wallpaperDir = "${config.xdg.userDirs.pictures}/Wallpapers";
@@ -29,7 +59,7 @@ let
       )
       (
         lib.filterAttrs (
-          n: _: nyxmellowEnabled || !lib.hasPrefix "nyxmellow_" n
+          n: _: (nyxmellowEnabled || !lib.hasPrefix "nyxmellow_" n) && n != "nyxuri_mango"
         ) upstream.theme.templates.user
       );
   base = upstream // {
@@ -37,7 +67,7 @@ let
       assert lib.assertMsg (
         upstream.hooks.theme_mode_changed == "nyxuri theme sync"
       ) "Nyxuri theme hook changed upstream; review noctalia.nix";
-      upstream.hooks // { theme_mode_changed = "~/.config/noctalia/theme-sync.sh"; };
+      upstream.hooks // { theme_mode_changed = "${nyxuriCli}/bin/nyxuri theme sync"; };
     theme = upstream.theme // {
       templates = upstream.theme.templates // {
         user = userTemplates;
@@ -58,11 +88,13 @@ let
 
   staged = pkgs.runCommandLocal "nyxuri-noctalia" { } ''
     d="$out/source/.config/noctalia"
+    t="$out/source/.config/nyxuri/templates"
     s="$out/seed/.config/noctalia"
-    mkdir -p "$d" "$s/tools"
+    mkdir -p "$d" "$t" "$s/tools"
     cp -r ${src}/. "$d"
+    cp ${themeSrc}/gtk-3.0.css ${themeSrc}/gtk-4.0.css ${themeSrc}/niri-glow-material-you.kdl ${themeSrc}/palette.toml "$t/"
     chmod -R u+w "$out"
-    rm "$d/.module.toml" "$d/README.md"
+    rm -rf "$d/manifest.toml" "$d/README.md" "$d/hooks"
     cp ${configFile} "$d/noctalia-config.toml"
 
     substituteInPlace "$d/wallpaper-hook.sh" "$d/mpvpaper-sync.sh" \
@@ -76,7 +108,7 @@ let
       rm "$s/tools/orbit-items__custom__.toml"
     ''}
 
-    chmod 0755 "$d/theme-sync.sh" "$d/wallpaper-hook.sh" "$d/mpvpaper-sync.sh" "$d"/tools/*.py
+    chmod 0755 "$d/wallpaper-hook.sh" "$d/mpvpaper-sync.sh" "$d"/tools/*.py
   '';
   reconcile = import ../../common/reconcile.nix { inherit config lib pkgs; };
   noctaliaBin = "${pkgs.noctalia}/bin/noctalia";
@@ -105,6 +137,7 @@ in
       with pkgs;
       [
         noctalia
+        nyxuriCli
         adw-gtk3
         glib
         ffmpeg
