@@ -45,7 +45,7 @@ let
           rm $out/bin/qq $out/share/applications/qq.desktop
           ln -s ${qqLauncher} $out/bin/qq
           substitute ${qqBase}/share/applications/qq.desktop $out/share/applications/qq.desktop \
-            --replace-fail "Exec=${qqBase}/bin/qq" "Exec=$out/bin/qq"
+            --replace-fail "Exec=qq" "Exec=$out/bin/qq"
         '';
       };
 in
