@@ -2,7 +2,7 @@
   description = "Modular NixOS and Home Manager configuration";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     helix = {
       url = "github:helix-editor/helix/master";
@@ -16,7 +16,7 @@
       flake = false;
     };
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixos-wsl = {
@@ -28,7 +28,7 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     omp = {
-      url = "github:can1357/oh-my-pi?ref=v18.20.0";
+      url = "github:can1357/oh-my-pi?ref=v19.4.0";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     mq = {
