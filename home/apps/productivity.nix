@@ -27,6 +27,7 @@ in
       zeal
       zed-editor
       serial-studio
+      lceda-pro
       tio
       thunar
     ];

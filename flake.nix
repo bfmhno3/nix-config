@@ -72,6 +72,7 @@
       pkgs = import nixpkgs {
         system = defaultSystem;
         inherit overlays;
+        config.allowUnfreePredicate = package: (package.pname or "") == "lceda-pro";
       };
       formatter = pkgs.nixfmt-tree.override {
         settings.formatter.nixfmt.excludes = [ "hosts/*/hardware-configuration.nix" ];
