@@ -1,3 +1,4 @@
+{ config, ... }:
 {
   imports = [ ./hardware-configuration.nix ];
 
@@ -62,13 +63,40 @@
     greetd = {
       fprintAuth = true;
       howdy.enable = true;
+      # Password first, so a submitted password never triggers biometrics.
+      # Biometrics run only when the password is empty or wrong.
+      rules.auth.fprintd = {
+        order = config.security.pam.services.greetd.rules.auth.login.order + 10;
+        control = "sufficient";
+        modulePath = "${config.services.fprintd.package}/lib/security/pam_fprintd.so";
+        settings = {
+          timeout = 5;
+          "max-tries" = 1;
+        };
+      };
+      rules.auth.howdy = {
+        order = config.security.pam.services.greetd.rules.auth.login.order + 20;
+        control = config.security.pam.howdy.control;
+        modulePath = "${config.services.howdy.package}/lib/security/pam_howdy.so";
+      };
+    };
+    sudo = {
+      fprintAuth = true;
+      howdy.enable = false;
+      rules.auth.fprintd.settings = {
+        timeout = 5;
+        "max-tries" = 1;
+      };
     };
   };
 
   services.howdy = {
     enable = true;
     control = "sufficient";
-    settings.video.device_path = "/dev/video2";
+    settings = {
+      core.detection_notice = true;
+      video.device_path = "/dev/video2";
+    };
   };
 
   services.linux-enable-ir-emitter = {

@@ -7,6 +7,16 @@
 let
   cfg = config.mySystem.desktop.greetd;
   defaultSession = config.services.displayManager.defaultSession;
+  greeterUser = config.services.greetd.settings.default_session.user;
+  greeterGroup =
+    if config.users.users.${greeterUser}.group != "" then
+      config.users.users.${greeterUser}.group
+    else
+      "greeter";
+  greeterConfig = pkgs.writeText "greeter.toml" ''
+    [auth]
+    allow_empty_password = true
+  '';
 in
 {
   options.mySystem.desktop.greetd.enable =
@@ -39,6 +49,20 @@ in
     systemd.services.greetd.path = [ pkgs.dbus ];
     environment.systemPackages = [ pkgs.noctalia-greeter ];
     systemd.tmpfiles.packages = [ pkgs.noctalia-greeter ];
+    # Empty submit starts PAM without a password, which is how the greeter
+    # exposes fingerprint and face authentication.
+    systemd.tmpfiles.settings."10-noctalia-greeter" = {
+      "/var/lib/noctalia-greeter".d = {
+        user = greeterUser;
+        group = greeterGroup;
+        mode = "0750";
+      };
+      "/var/lib/noctalia-greeter/greeter.toml"."L+" = {
+        argument = "${greeterConfig}";
+        user = greeterUser;
+        group = greeterGroup;
+      };
+    };
 
     security.polkit = {
       enable = true;
