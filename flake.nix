@@ -167,6 +167,13 @@
             hostPath = ./hosts/examples/test-vm;
           }
         );
+        racknerd = mkHost (
+          commonHostArgs
+          // {
+            hostName = "racknerd";
+            hostPath = ./hosts/racknerd;
+          }
+        );
         wsl2 = mkHost (
           commonHostArgs
           // {
