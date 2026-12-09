@@ -181,8 +181,10 @@ in
       # The 227 ms path to the client needs a larger send window than the 4 MiB default cap.
       "net.ipv4.tcp_rmem" = "4096 131072 16777216";
       "net.ipv4.tcp_wmem" = "4096 16384 16777216";
-      # Full-size segments toward clients behind filtered ICMP black-hole until RTO.
-      "net.ipv4.tcp_mtu_probing" = 1;
+      # Some client networks drop full-size packets without an ICMP reply, which
+      # stalls the SSH/TLS handshake. Mode 2 starts at base_mss and probes upward,
+      # so every path settles on its own MTU.
+      "net.ipv4.tcp_mtu_probing" = 2;
       # Relay connections idle between bursts; keep the congestion window.
       "net.ipv4.tcp_slow_start_after_idle" = 0;
     };
