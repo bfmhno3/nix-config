@@ -101,6 +101,7 @@ let
       # and SSH to these hosts stays usable.
       dip(52.253.112.206) -> direct
       dip(35.212.255.156) -> direct
+      dip(198.44.31.116) -> direct
 
       pname(NetworkManager) -> direct
 
