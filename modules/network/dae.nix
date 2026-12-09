@@ -97,10 +97,8 @@ let
     }
 
     routing {
-      # Keep the VPS addresses direct so dae does not proxy its own transport
-      # and SSH to these hosts stays usable.
-      dip(52.253.112.206) -> direct
-      dip(35.212.255.156) -> direct
+      # Keep the relay VPS address direct so dae does not proxy its own transport
+      # and SSH to it stays usable.
       dip(198.44.31.116) -> direct
 
       pname(NetworkManager) -> direct
