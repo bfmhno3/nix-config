@@ -10,8 +10,9 @@ in
 
     boot.kernel.sysctl = {
       # Campus and mobile paths filter ICMP frag-needed while running below 1500
-      # MTU; without probing, full-size retransmissions black-hole until RTO.
-      "net.ipv4.tcp_mtu_probing" = 1;
+      # MTU. Mode 2 starts at base_mss and probes upward, so new connections
+      # never wait for an RTO to escape the black hole.
+      "net.ipv4.tcp_mtu_probing" = 2;
       "net.core.default_qdisc" = "fq";
       "net.ipv4.tcp_congestion_control" = "bbr";
       # quic-go (Hysteria2) warns and loses throughput with the default UDP buffers.
