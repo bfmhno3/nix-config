@@ -36,3 +36,6 @@ jobs:
 
       - name: Evaluate wsl2
         run: nix eval --raw .#nixosConfigurations.wsl2.config.system.build.toplevel.drvPath
+
+      - name: Evaluate racknerd
+        run: nix eval --raw .#nixosConfigurations.racknerd.config.system.build.toplevel.drvPath
