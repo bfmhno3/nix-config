@@ -43,5 +43,6 @@
     ./dev/codex.nix
     ./dev/claude-code.nix
     ./dev/deepseek-harness.nix
+    ./dev/antigravity.nix
   ];
 }
