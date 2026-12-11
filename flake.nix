@@ -136,6 +136,7 @@
         packages = [
           formatter
           pkgs.deadnix
+          pkgs.just
           pkgs.nh
           pkgs.statix
         ];

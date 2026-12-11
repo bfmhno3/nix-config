@@ -1,0 +1,36 @@
+# List recipes
+default:
+    @just --list
+
+# Format Nix files; with no arguments the whole tree (the formatter skips hardware-configuration.nix)
+fmt *files:
+    nix fmt {{files}}
+
+# Fail on unused Nix bindings
+lint:
+    git ls-files '*.nix' | grep -v 'hardware-configuration\.nix$' | xargs deadnix --fail
+
+# Run every flake check
+check:
+    nix flake check --print-build-logs
+
+# Build and boot the headless test VM; exit with Ctrl-a x
+vm:
+    nix build .#nixosConfigurations.test-vm.config.system.build.vm
+    ./result/bin/run-test-vm-vm
+
+# Build a host configuration and show the package diff
+build host=`hostname`:
+    nh os build .#{{host}}
+
+# Build and activate this machine's own configuration
+switch:
+    nh os switch .
+
+# Run on the mainland build server: build racknerd there, then activate it over SSH
+deploy-racknerd:
+    nh os switch .#racknerd --target-host bfmhno3@198.44.31.116
+
+# Update all flake inputs, or only the named ones
+update *inputs:
+    nix flake update {{inputs}}
