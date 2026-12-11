@@ -35,15 +35,6 @@ in
 
     nixpkgs.config = {
       allowUnfree = true;
-      # nixpkgs merges this list by replacement, so every entry lives here.
-      # - Zotero 10.0.9 bundles Firefox ESR 140, which nixpkgs flags as EOL
-      #   since 2026-10-13. Upstream still ships it and no newer package exists.
-      # - CLion 2026.2 is flagged for CVE-2026-111497 while upstream 2026.3
-      #   cannot be packaged; its bundled .NET runtime is past the fix.
-      permittedInsecurePackages = [
-        "clion-2026.2.4.1"
-        "firefox-esr-140-bin-unwrapped-140.17.0esr"
-      ];
       # GIMP and fcitx5-gtk still use GTK2; nixpkgs marks it broken ahead of
       # its removal in 27.05.
       problems.handlers."gtk+".broken = "warn";

@@ -16,7 +16,6 @@ in
       easytier
       texlive.combined.scheme-full
       google-drive-ocamlfuse
-      zotero
       obsidian
       typora
       unstable.drawio

@@ -13,7 +13,6 @@ in
   config = lib.mkIf cfg.enable {
     users.users.${username}.extraGroups = [ "adbusers" ];
     environment.systemPackages = [
-      pkgs.android-studio
       pkgs.android-tools
     ];
   };
