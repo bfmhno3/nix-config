@@ -42,5 +42,6 @@
     ./dev/gdb.nix
     ./dev/codex.nix
     ./dev/claude-code.nix
+    ./dev/deepseek-harness.nix
   ];
 }
