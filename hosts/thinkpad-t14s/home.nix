@@ -22,6 +22,8 @@
 
     apps = {
       media.enable = true;
+      learning.enable = true;
+      utilities.enable = true;
       communication.enable = true;
       qq = {
         enable = true;

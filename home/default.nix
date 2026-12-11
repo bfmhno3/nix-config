@@ -3,6 +3,8 @@
   imports = [
     ./core
     ./apps/media.nix
+    ./apps/learning.nix
+    ./apps/utilities.nix
     ./apps/communication.nix
     ./apps/qq.nix
     ./apps/wechat.nix

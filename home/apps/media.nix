@@ -17,6 +17,7 @@ in
       kdePackages.kdenlive
       ffmpeg
       upscayl
+      qqmusic
     ];
 
     home.sessionVariables.GST_PLUGIN_PATH_1_0 = lib.makeSearchPath "lib/gstreamer-1.0" [
