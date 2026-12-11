@@ -10,7 +10,6 @@ self.packages.${pkgs.stdenv.hostPlatform.system}
     name = "searxng";
     nodes.machine = {
       imports = [
-        inputs.dae.nixosModules.dae
         inputs.sops-nix.nixosModules.sops
         ./modules
       ];

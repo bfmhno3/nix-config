@@ -16,10 +16,6 @@
       url = "github:nix-community/NixOS-WSL/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    dae = {
-      url = "github:daeuniverse/flake.nix";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     omp = {
       url = "github:can1357/oh-my-pi?ref=v19.4.9";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -95,7 +91,6 @@
                 inherit hostName username stateVersion;
               };
             }
-            inputs.dae.nixosModules.dae
             inputs.sops-nix.nixosModules.sops
             ./modules
             hostPath

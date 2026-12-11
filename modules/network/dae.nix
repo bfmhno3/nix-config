@@ -1,6 +1,5 @@
 {
   config,
-  inputs,
   lib,
   pkgs,
   ...
@@ -146,7 +145,6 @@ in
 
     services.dae = {
       enable = true;
-      package = inputs.dae.packages.${pkgs.stdenv.hostPlatform.system}.dae-unstable;
       configFile = config.sops.templates."dae-config.dae".path;
       assets = with pkgs; [
         v2ray-geoip
