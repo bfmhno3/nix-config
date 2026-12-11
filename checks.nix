@@ -11,6 +11,7 @@ self.packages.${pkgs.stdenv.hostPlatform.system}
     nodes.machine = {
       imports = [
         inputs.dae.nixosModules.dae
+        inputs.sops-nix.nixosModules.sops
         ./modules
       ];
       mySystem.network.searxng.enable = true;
