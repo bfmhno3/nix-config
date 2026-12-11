@@ -46,7 +46,6 @@ in
       nix-output-monitor
       glow
       btop
-      htop
       iotop
       iftop
       strace
