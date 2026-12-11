@@ -28,7 +28,7 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     omp = {
-      url = "github:can1357/oh-my-pi?ref=v19.4.0";
+      url = "github:can1357/oh-my-pi?ref=v19.4.9";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     mq = {
