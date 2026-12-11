@@ -50,6 +50,7 @@
       deepseekHarness.enable = true;
       antigravity.enable = true;
       opencode.enable = true;
+      qwenCode.enable = true;
     };
   };
 }

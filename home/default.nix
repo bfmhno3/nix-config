@@ -45,5 +45,6 @@
     ./dev/deepseek-harness.nix
     ./dev/antigravity.nix
     ./dev/opencode.nix
+    ./dev/qwen-code.nix
   ];
 }
