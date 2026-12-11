@@ -36,19 +36,3 @@ jobs:
 
       - name: Evaluate wsl2
         run: nix eval --raw .#nixosConfigurations.wsl2.config.system.build.toplevel.drvPath
-
-      - name: Check Rust template
-        working-directory: templates/rust
-        run: nix flake check --no-write-lock-file --print-build-logs
-
-      - name: Check STM32 template
-        working-directory: templates/stm32
-        run: nix flake check --no-write-lock-file --print-build-logs
-
-      - name: Check Qt 6 template
-        working-directory: templates/qt6
-        run: nix flake check --no-write-lock-file --print-build-logs
-
-      - name: Check embedded Linux template
-        working-directory: templates/embedded-linux
-        run: nix flake check --no-write-lock-file --print-build-logs

@@ -42,7 +42,6 @@ home/dev/                 user development tools
 pkgs/                     repository-owned package recipes
 patches/                  patch files applied by packages or prepared upstream
 overlays/                 nixpkgs package integration and modifications
-templates/                standalone project development flakes
 checks.nix                flake checks beyond package builds
 ```
 
@@ -73,32 +72,14 @@ Activate the physical host only from that machine:
 nh os switch .#thinkpad-t14s
 ```
 
-## Project templates
-
-The standalone templates support `x86_64-linux` and `aarch64-linux`. Stable examples pin the repository release tag:
-
-```sh
-nix flake init -t github:bfmhno3/nix-config/v1.0.0#stm32
-nix flake init -t github:bfmhno3/nix-config/v1.0.0#rust
-nix flake init -t github:bfmhno3/nix-config/v1.0.0#qt6
-nix flake init -t github:bfmhno3/nix-config/v1.0.0#embedded-linux
-direnv allow
-```
-
-Omitting `/v1.0.0` follows the repository default branch instead of a stable release.
-
 ## Releases and support
 
 Git tags and `CHANGELOG.md` define project versions. `system.stateVersion` and `home.stateVersion` remain `"26.05"` compatibility state values; they do not change automatically with the `v1.0.0` project release.
 
-Renovate maintains the root lock file and all four template lock files without automerge. If the Renovate GitHub App is unavailable, update and verify each flake explicitly:
+Renovate maintains the root lock file without automerge. If the Renovate GitHub App is unavailable, update and verify each flake explicitly:
 
 ```sh
 nix flake update
-(cd templates/rust && nix flake update)
-(cd templates/stm32 && nix flake update)
-(cd templates/qt6 && nix flake update)
-(cd templates/embedded-linux && nix flake update)
 nix flake check --no-write-lock-file --print-build-logs
 ```
 

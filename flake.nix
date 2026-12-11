@@ -198,24 +198,5 @@
           formatter
           ;
       };
-
-      templates = {
-        stm32 = {
-          path = ./templates/stm32;
-          description = "STM32 development shell";
-        };
-        rust = {
-          path = ./templates/rust;
-          description = "Rust development shell";
-        };
-        qt6 = {
-          path = ./templates/qt6;
-          description = "Qt 6 development shell";
-        };
-        embedded-linux = {
-          path = ./templates/embedded-linux;
-          description = "Embedded Linux development shell";
-        };
-      };
     };
 }
