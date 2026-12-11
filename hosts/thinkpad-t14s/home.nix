@@ -49,6 +49,7 @@
       claudeCode.enable = true;
       deepseekHarness.enable = true;
       antigravity.enable = true;
+      opencode.enable = true;
     };
   };
 }
