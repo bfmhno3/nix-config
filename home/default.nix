@@ -14,6 +14,7 @@
     ./apps/onlyoffice.nix
     ./apps/cc-switch.nix
     ./apps/codex-desktop.nix
+    ./apps/luciole.nix
     ./desktop/hyprland
     ./desktop/hyprland/components/hyprland.nix
     ./desktop/hyprland/components/quickshell.nix

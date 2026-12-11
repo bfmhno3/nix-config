@@ -21,6 +21,7 @@
       common.enable = true;
       fonts.enable = true;
       niri.enable = true;
+      luciole.enable = true;
       greetd.enable = true;
       gaming.enable = true;
     };

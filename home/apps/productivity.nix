@@ -27,7 +27,6 @@ in
       serial-studio
       lceda-pro
       tio
-      thunar
     ];
   };
 }

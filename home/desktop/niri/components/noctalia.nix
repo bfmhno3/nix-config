@@ -70,6 +70,8 @@ let
       upstream.hooks // { theme_mode_changed = "${nyxuriCli}/bin/nyxuri theme sync"; };
     theme = upstream.theme // {
       templates = upstream.theme.templates // {
+        builtin_ids =
+          upstream.theme.templates.builtin_ids ++ lib.optional config.myHome.apps.luciole.enable "luciole";
         user = userTemplates;
       };
     };

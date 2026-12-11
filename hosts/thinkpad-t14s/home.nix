@@ -39,6 +39,7 @@
       onlyoffice.enable = true;
       ccSwitch.enable = true;
       codexDesktop.enable = true;
+      luciole.enable = true;
     };
 
     dev = {

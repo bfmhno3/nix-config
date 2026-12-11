@@ -5,6 +5,7 @@
     ./desktop/fonts.nix
     ./desktop/hyprland.nix
     ./desktop/niri.nix
+    ./desktop/luciole.nix
     ./desktop/plasma.nix
     ./desktop/sddm.nix
     ./desktop/greetd.nix

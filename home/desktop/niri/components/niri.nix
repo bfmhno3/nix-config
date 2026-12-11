@@ -6,6 +6,7 @@
   ...
 }:
 let
+  luciole = config.myHome.apps.luciole;
   cfg = config.myHome.desktop.niri.components.niri;
   noctalia = config.myHome.desktop.niri.components.noctalia;
   monitorConfig = config.myHome.desktop.niri.monitorConfig;
@@ -55,6 +56,16 @@ let
     substituteInPlace "$d/config.kdl" \
       --replace-fail 'screenshot-path "~/Pictures/Screenshots/' 'screenshot-path "${config.xdg.userDirs.pictures}/Screenshots/' \
       --replace-fail 'spawn-at-startup "sh" "-c" "command -v fcitx5 >/dev/null 2>&1 && exec fcitx5 -d"' '// started by the fcitx5 user service'
+    ${lib.optionalString luciole.enable ''
+      substituteInPlace "$d/binds.kdl" \
+        --replace-fail 'Mod+E { spawn "nautilus"; }' 'Mod+E { spawn "luciole"; }'
+      substituteInPlace "$d/rules.kdl" \
+        --replace-fail 'match app-id=r"^nautilus$"' 'match app-id=r"^dev\.noctalia\.luciole$"' \
+        --replace-fail 'match app-id=r"^xdg-desktop-portal-(gnome|gtk)$"' 'match app-id=r"^(xdg-desktop-portal-(gnome|gtk)|dev\.noctalia\.luciole-chooser)$"'
+      substituteInPlace "$d/scripts/niri-scratch-toggle.sh" \
+        --replace-fail 'APP_ID="org.gnome.Nautilus"' 'APP_ID="dev.noctalia.luciole"' \
+        --replace-fail 'niri msg action spawn -- nautilus --new-window' 'niri msg action spawn -- luciole'
+    ''}
     chmod 0755 "$d"/scripts/* "$g"/*
 
     export HOME="$TMPDIR"
@@ -119,11 +130,11 @@ in
         brightnessctl
         procps
         wl-clipboard
-        nautilus
         mission-center
         adwaita-icon-theme
         xdg-user-dirs
       ]
+      ++ lib.optional (!luciole.enable) pkgs.nautilus
     );
     home.activation = reconcile {
       name = "reconcileNyxuriNiri";

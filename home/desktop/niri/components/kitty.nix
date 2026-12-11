@@ -64,6 +64,10 @@ in
         wl-clipboard
       ]
     );
+    xdg.terminal-exec = lib.mkIf enabled {
+      enable = true;
+      settings.default = [ "kitty.desktop" ];
+    };
     home.activation = reconcile {
       name = "reconcileNyxuriKitty";
       scope = "nyxuri";
