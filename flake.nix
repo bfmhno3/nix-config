@@ -4,13 +4,6 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    helix = {
-      url = "github:helix-editor/helix/master";
-      # Following nixpkgs-unstable fails: glibc 2.44 defines bsearch as a C23
-      # generic macro, which collides with the tree-sitter-perl grammar's own
-      # bsearch() definition.
-      # inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     oh-my-tmux = {
       url = "github:gpakosz/.tmux";
       flake = false;

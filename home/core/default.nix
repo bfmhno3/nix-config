@@ -12,7 +12,6 @@ in
     ./tmux.nix
     ./starship.nix
     ./editors/nvim.nix
-    ./editors/helix.nix
   ];
 
   options.myHome.core.enable = lib.mkEnableOption "every headless core user module";
@@ -46,7 +45,6 @@ in
         starship.enable = lib.mkDefault true;
         editors = {
           nvim.enable = lib.mkDefault true;
-          helix.enable = lib.mkDefault true;
         };
       };
     })
