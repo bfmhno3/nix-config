@@ -12,7 +12,7 @@ in
   config = lib.mkIf cfg.enable {
     programs.vscode = {
       enable = true;
-      # The nixos-26.05 branch does not receive Visual Studio Code releases.
+      # The stable nixpkgs branch does not receive Visual Studio Code releases.
       package = pkgs.unstable.vscode;
     };
   };

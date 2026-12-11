@@ -104,5 +104,4 @@
     device = "video2";
   };
 
-  environment.variables.EDITOR = "vim";
 }
