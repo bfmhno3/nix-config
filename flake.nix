@@ -24,10 +24,6 @@
       url = "github:can1357/oh-my-pi?ref=v19.4.9";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
-    mq = {
-      url = "github:harehare/mq/v0.10.0";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";

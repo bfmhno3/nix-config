@@ -259,28 +259,6 @@
         "type": "github"
       }
     },
-    "mq": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs-unstable"
-        ],
-        "rust-overlay": "rust-overlay_2"
-      },
-      "locked": {
-        "lastModified": 1793368712,
-        "narHash": "sha256-3DJpmcrtzFW76LjRVRj2RfMcozv5dzzCeNai4SXYbUQ=",
-        "owner": "harehare",
-        "repo": "mq",
-        "rev": "59b13f4a94050fb45ffb2f50e80c3cb65347cefb",
-        "type": "github"
-      },
-      "original": {
-        "owner": "harehare",
-        "ref": "v0.10.0",
-        "repo": "mq",
-        "type": "github"
-      }
-    },
     "nix-bun": {
       "inputs": {
         "nixpkgs": [
@@ -430,7 +408,7 @@
           "nixpkgs-unstable"
         ],
         "nixpkgs-darwin-x64": "nixpkgs-darwin-x64",
-        "rust-overlay": "rust-overlay_3"
+        "rust-overlay": "rust-overlay_2"
       },
       "locked": {
         "lastModified": 1796697117,
@@ -453,7 +431,6 @@
         "codex-desktop-linux": "codex-desktop-linux",
         "dae": "dae",
         "home-manager": "home-manager",
-        "mq": "mq",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
@@ -485,27 +462,6 @@
       }
     },
     "rust-overlay_2": {
-      "inputs": {
-        "nixpkgs": [
-          "mq",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1789802016,
-        "narHash": "sha256-QVFfArbYaQMGK4dFV+5RUL72Ci+hNHVhaF/R9qJfDhs=",
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "rev": "26a71e661c47bd21a05d06fec749f3f7c75e9d12",
-        "type": "github"
-      },
-      "original": {
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "type": "github"
-      }
-    },
-    "rust-overlay_3": {
       "inputs": {
         "nixpkgs": [
           "omp",

@@ -15,6 +15,8 @@ in
       bun
       ast-grep
       gh
+      mq
+      cnki-cli
     ];
   };
 }
