@@ -14,7 +14,7 @@ in
       unstable.google-chrome
       kdePackages.kate
       easytier
-      texlive.combined.scheme-full
+      texliveFull
       google-drive-ocamlfuse
       obsidian
       typora
