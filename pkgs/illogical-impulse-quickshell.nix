@@ -29,19 +29,19 @@ let
 in
 quickshell.overrideAttrs (old: {
   pname = "illogical-impulse-quickshell";
-  version = "0.2.1-7511545";
+  version = "0.3.0-9b0f339";
 
   src = fetchgit {
     url = "https://git.outfoxxed.me/quickshell/quickshell.git";
-    rev = "7511545ee20664e3b8b8d3322c0ffe7567c56f7a";
-    hash = "sha256-FyO/nPw2CZn35YL22Xl8V5qkTTANwKoNw2MIAIcmZH0=";
+    rev = "9b0f339b19057f4731bf3b48293307d7ef241671";
+    hash = "sha256-TiCGqLMpNIy7FERewgfKVluPsLVF96uc6x6xwZnMjdQ=";
   };
 
   buildInputs = (old.buildInputs or [ ]) ++ qmlPackages;
 
   cmakeFlags = (old.cmakeFlags or [ ]) ++ [
     (lib.cmakeFeature "DISTRIBUTOR" "illogical-impulse")
-    (lib.cmakeFeature "GIT_REVISION" "7511545ee20664e3b8b8d3322c0ffe7567c56f7a")
+    (lib.cmakeFeature "GIT_REVISION" "9b0f339b19057f4731bf3b48293307d7ef241671")
     (lib.cmakeBool "SERVICE_POLKIT" true)
   ];
 
