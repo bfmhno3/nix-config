@@ -19,7 +19,6 @@ in
       p7zip
       ripgrep
       dust
-      nh
       nvd
       fd
       jq
@@ -58,7 +57,6 @@ in
       wget
       curl
     ];
-    home.sessionVariables.NH_FLAKE = "${config.home.homeDirectory}/.config/nix-config";
 
     programs.direnv = {
       enable = true;

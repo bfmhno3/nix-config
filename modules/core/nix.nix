@@ -25,12 +25,17 @@ in
         ];
         builders-use-substitutes = true;
       };
-      gc = {
-        automatic = lib.mkDefault true;
-        dates = lib.mkDefault "weekly";
-        options = lib.mkDefault "--delete-older-than 7d";
-      };
       optimise.automatic = true;
+    };
+
+    programs.nh = {
+      enable = true;
+      flake = "/home/${username}/.config/nix-config";
+      clean = {
+        enable = true;
+        dates = "weekly";
+        extraArgs = "--keep-since 7d --keep 5";
+      };
     };
 
     nixpkgs.config = {
