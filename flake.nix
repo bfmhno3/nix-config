@@ -59,7 +59,8 @@
         inherit overlays;
         config.allowUnfreePredicate =
           package:
-          builtins.elem (package.pname or "") [
+          builtins.elem (nixpkgs.lib.getName package) [
+            "eusoft-ting-en"
             "lceda-pro"
             "windows-chinese-fonts"
           ];
