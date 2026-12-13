@@ -14,6 +14,7 @@ let
   enabled = cfg.enable && cfg.theme == theme;
   src = "${inputs.nyxuri}/plugins/niri";
   gatewaySrc = "${inputs.nyxuri}/nyxuri/data/scripts";
+  forms = (builtins.fromTOML (builtins.readFile "${src}/manifest.toml")).forms;
   variants =
     dir:
     map (lib.removeSuffix ".kdl") (builtins.attrNames (builtins.readDir "${src}/__forms__/${dir}"));
@@ -85,17 +86,17 @@ in
     };
     effects = lib.mkOption {
       type = lib.types.enum (variants "effects");
-      default = "default";
+      default = forms.effects.default;
       description = "Nyxuri effects part";
     };
     glow = lib.mkOption {
       type = lib.types.enum (variants "glow");
-      default = "default";
+      default = forms.glow.default;
       description = "Nyxuri focus ring and glow part";
     };
     layout = lib.mkOption {
       type = lib.types.enum (variants "layout");
-      default = "default";
+      default = forms.layout.default;
       description = "Nyxuri layout part";
     };
     customConfig = lib.mkOption {
