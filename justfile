@@ -12,7 +12,11 @@ lint:
 
 # Run every flake check
 check:
-    nix flake check --print-build-logs
+    nix flake check --no-update-lock-file --no-write-lock-file --print-build-logs
+
+# Evaluate all hosts and checks without building
+eval:
+    nix flake check --no-build --no-update-lock-file --no-write-lock-file
 
 # Build and boot the headless test VM; exit with Ctrl-a x
 vm:

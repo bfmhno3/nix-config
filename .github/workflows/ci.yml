@@ -26,16 +26,4 @@ jobs:
         uses: cachix/install-nix-action@56a7bb7b56d9a92d4fd1bc05758de7eea4a370a8
 
       - name: Check root flake
-        run: nix flake check --no-write-lock-file --print-build-logs
-
-      - name: Evaluate thinkpad-t14s
-        run: nix eval --raw .#nixosConfigurations.thinkpad-t14s.config.system.build.toplevel.drvPath
-
-      - name: Evaluate test-vm
-        run: nix eval --raw .#nixosConfigurations.test-vm.config.system.build.toplevel.drvPath
-
-      - name: Evaluate wsl2
-        run: nix eval --raw .#nixosConfigurations.wsl2.config.system.build.toplevel.drvPath
-
-      - name: Evaluate racknerd
-        run: nix eval --raw .#nixosConfigurations.racknerd.config.system.build.toplevel.drvPath
+        run: nix flake check --no-update-lock-file --no-write-lock-file --print-build-logs
