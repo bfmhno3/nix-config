@@ -5,6 +5,7 @@ in
 {
   imports = [
     ./nix.nix
+    ./cache.nix
     ./grub.nix
     ./user.nix
     ./locale.nix
