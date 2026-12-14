@@ -1,6 +1,6 @@
 { config, lib, ... }:
 let
-  inherit (config.mySystem) desktop;
+  inherit (config.mySystem) desktop network;
   cfg = config.mySystem.core.nix;
   caches = lib.filter (cache: cache.enable) [
     {
@@ -12,6 +12,11 @@ let
       enable = cfg.enable && cfg.numtideCache.enable;
       url = "https://cache.numtide.com";
       key = "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=";
+    }
+    {
+      enable = network.dae.enable || network.honk.enable;
+      url = "https://daeuniverse.cachix.org";
+      key = "daeuniverse.cachix.org-1:wjGntgPhhgfNtLykCJ+RWxcJ6uvM4gFd4nhuelo8C54=";
     }
     {
       enable = desktop.luciole.enable;
