@@ -140,6 +140,9 @@
           pkgs.deadnix
           pkgs.just
           pkgs.nh
+          pkgs.nix-tree
+          pkgs.nix-diff
+          pkgs.hyperfine
           pkgs.statix
         ];
       };
