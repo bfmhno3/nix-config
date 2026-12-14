@@ -6,6 +6,7 @@
 }:
 let
   cfg = config.myHome.desktop.common.inputMethod;
+  selectedTheme = config.i18n.inputMethod.fcitx5.settings.addons.classicui.globalSection.Theme;
   themes = {
     OriDark = pkgs.fcitx5-theme-ori;
     macOS-dark = pkgs.fcitx5-themes-candlelight;
@@ -24,9 +25,9 @@ in
   options.myHome.desktop.common.inputMethod = {
     enable = lib.mkEnableOption "Fcitx 5 input method";
     theme = lib.mkOption {
-      type = lib.types.enum (builtins.attrNames themes);
-      default = "OriDark";
-      description = "Fcitx 5 classic UI theme";
+      type = lib.types.nullOr (lib.types.enum (builtins.attrNames themes));
+      default = null;
+      description = "Fcitx 5 classic UI theme, or null for the desktop default";
     };
   };
   config = lib.mkIf cfg.enable {
@@ -43,8 +44,8 @@ in
               rimeIceSimplified
             ];
           })
-          themes.${cfg.theme}
-        ];
+        ]
+        ++ lib.optional (builtins.hasAttr selectedTheme themes) themes.${selectedTheme};
         waylandFrontend = true;
         settings = {
           globalOptions.Behavior.ActiveByDefault = true;
@@ -61,7 +62,7 @@ in
           addons.classicui.globalSection = {
             "Vertical Candidate List" = "False";
             PerScreenDPI = "True";
-            Theme = cfg.theme;
+            Theme = lib.mkDefault (if cfg.theme == null then "OriDark" else cfg.theme);
           };
         };
       };

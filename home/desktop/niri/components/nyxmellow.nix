@@ -21,6 +21,10 @@ in
   config = lib.mkIf (cfg.enable && cfg.theme == theme) {
     assertions = [
       {
+        assertion = config.myHome.desktop.common.inputMethod.theme == null;
+        message = "NyxMellow conflicts with myHome.desktop.common.inputMethod.theme";
+      }
+      {
         assertion = config.myHome.desktop.common.inputMethod.enable;
         message = "NyxMellow requires myHome.desktop.common.inputMethod.enable";
       }
@@ -33,7 +37,7 @@ in
     xdg.dataFile."fcitx5/themes/nyxmellow/templates".source =
       "${inputs.nyxuri}/plugins/fcitx5-rime/hooks/skin/templates";
     i18n.inputMethod.fcitx5.settings.addons.classicui.globalSection = {
-      Theme = lib.mkForce "nyxmellow";
+      Theme = "nyxmellow";
       DarkTheme = "nyxmellow";
     };
   };

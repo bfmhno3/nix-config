@@ -5,6 +5,7 @@
 }:
 let
   cfg = config.myHome.desktop.niri;
+  inputMethod = config.myHome.desktop.common.inputMethod;
   theme = "ech678/Nyxuri";
   component = {
     enable = lib.mkDefault true;
@@ -23,7 +24,7 @@ in
       portal = component;
       wallpapers = component;
       nyxmellow = {
-        enable = lib.mkDefault config.myHome.desktop.common.inputMethod.enable;
+        enable = lib.mkDefault (inputMethod.enable && inputMethod.theme == null);
         theme = lib.mkDefault theme;
       };
     };
