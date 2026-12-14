@@ -26,6 +26,13 @@ let
   jlinkPackage = (jlink.override { headless = true; }).overrideAttrs (_: {
     src = jlinkSource;
   });
+  deviceTools = with pkgs; [
+    openocd
+    stlink
+    probe-rs-tools
+    jlinkPackage
+    saleae-logic-2
+  ];
 in
 {
   options.mySystem.dev.embedded = {
@@ -34,22 +41,11 @@ in
   config = lib.mkIf cfg.enable {
     nixpkgs.config.segger-jlink.acceptLicense = true;
 
-    services.udev.packages = with pkgs; [
-      openocd
-      stlink
-      probe-rs-tools
-      jlinkPackage
-      saleae-logic-2
-    ];
-    environment.systemPackages = with pkgs; [
-      openocd
-      stlink
-      probe-rs-tools
-      jlinkPackage
-      saleae-logic-2
-      unstable.kicad
-      minicom
-      picocom
+    services.udev.packages = deviceTools;
+    environment.systemPackages = deviceTools ++ [
+      pkgs.unstable.kicad
+      pkgs.minicom
+      pkgs.picocom
     ];
   };
 }
