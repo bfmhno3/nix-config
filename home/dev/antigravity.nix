@@ -1,11 +1,13 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
 }:
 let
   cfg = config.myHome.dev.antigravity;
+  agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
 in
 {
   options.myHome.dev.antigravity.enable =
@@ -14,8 +16,8 @@ in
   config = lib.mkIf cfg.enable {
     home.packages = [
       pkgs.unstable.antigravity-ide
-      pkgs.unstable.antigravity-cli
-      pkgs.unstable.antigravity-hub
+      agents.antigravity-cli
+      agents.antigravity-hub
       pkgs.unstable.antigravity-acp
     ];
   };

@@ -2,6 +2,7 @@
 {
   mySystem.core = {
     nix.enable = true;
+    nix.numtideCache.enable = true;
     user.enable = true;
     locale.enable = true;
   };

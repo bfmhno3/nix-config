@@ -6,6 +6,13 @@
       omp.enable = true;
       uv.enable = true;
       gdb.enable = true;
+      kimiCode.enable = true;
+      codebuddy.enable = true;
+      mimoCode.enable = true;
+      minimaxCode.enable = true;
+      qoderCliCn.enable = true;
+      ccusage.enable = true;
+      pdfvision.enable = true;
     };
   };
 }

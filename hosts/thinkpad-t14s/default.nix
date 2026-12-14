@@ -9,6 +9,7 @@
         screen = "4k";
       };
       nix.enable = true;
+      nix.numtideCache.enable = true;
       user.enable = true;
       locale = {
         enable = true;
@@ -47,7 +48,6 @@
         uiScale = null;
       };
       android.enable = true;
-      codexDesktop.enable = true;
       claudeDesktop.enable = true;
     };
   };

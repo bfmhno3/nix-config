@@ -4,7 +4,10 @@ let
   username = config.mySystem.core.base.username;
 in
 {
-  options.mySystem.core.nix.enable = lib.mkEnableOption "Nix configuration";
+  options.mySystem.core.nix = {
+    enable = lib.mkEnableOption "Nix configuration";
+    numtideCache.enable = lib.mkEnableOption "the Numtide binary cache";
+  };
 
   config = lib.mkIf cfg.enable {
     nix = {
@@ -19,10 +22,14 @@ in
           "https://mirrors.ustc.edu.cn/nix-channels/store"
           "https://cache.nixos.org"
         ];
-        extra-substituters = [ "https://nix-community.cachix.org" ];
+        extra-substituters = [
+          "https://nix-community.cachix.org"
+        ]
+        ++ lib.optional cfg.numtideCache.enable "https://cache.numtide.com";
         extra-trusted-public-keys = [
           "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-        ];
+        ]
+        ++ lib.optional cfg.numtideCache.enable "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=";
         builders-use-substitutes = true;
       };
       optimise.automatic = true;

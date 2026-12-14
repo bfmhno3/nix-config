@@ -39,6 +39,7 @@
       onlyoffice.enable = true;
       ccSwitch.enable = true;
       codexDesktop.enable = true;
+      zcode.enable = true;
       luciole.enable = true;
     };
 
@@ -48,6 +49,13 @@
       uv.enable = true;
       vscode.enable = true;
       gdb.enable = true;
+      kimiCode.enable = true;
+      codebuddy.enable = true;
+      mimoCode.enable = true;
+      minimaxCode.enable = true;
+      qoderCliCn.enable = true;
+      ccusage.enable = true;
+      pdfvision.enable = true;
       codex.enable = true;
       claudeCode.enable = true;
       deepseekHarness.enable = true;

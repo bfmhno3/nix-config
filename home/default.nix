@@ -14,6 +14,7 @@
     ./apps/onlyoffice.nix
     ./apps/cc-switch.nix
     ./apps/codex-desktop.nix
+    ./apps/zcode.nix
     ./apps/luciole.nix
     ./desktop/hyprland
     ./desktop/hyprland/components/hyprland.nix
@@ -43,11 +44,7 @@
     ./dev/uv.nix
     ./dev/vscode.nix
     ./dev/gdb.nix
-    ./dev/codex.nix
-    ./dev/claude-code.nix
-    ./dev/deepseek-harness.nix
+    ./dev/agents.nix
     ./dev/antigravity.nix
-    ./dev/opencode.nix
-    ./dev/qwen-code.nix
   ];
 }

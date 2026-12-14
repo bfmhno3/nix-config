@@ -7,7 +7,8 @@
 }:
 let
   cfg = config.myHome.dev.omp;
-  upstream = inputs.omp.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+  upstream = agents.omp;
   # omp resolves eval, LSP, and DAP binaries from PATH. Each entry below is
   # user-scoped for that reason; moving one to system packages is safe as long
   # as its binary name stays available on PATH.
@@ -38,10 +39,10 @@ let
     vscode-langservers-extracted # JSON, CSS, HTML, and ESLint LSPs
     yaml-language-server # YAML LSP
   ];
-  debug = with pkgs; [
-    gdb # GDB DAP adapter for C, C++, and Rust; also provided by myHome.dev.gdb
-    lldb # LLDB and lldb-dap for C, C++, and Rust
-  ];
+  debug = [
+    pkgs.lldb # LLDB and lldb-dap for C, C++, and Rust
+  ]
+  ++ lib.optional (!config.myHome.dev.gdb.enable) pkgs.gdb;
   gated = pkgs.writeShellScriptBin "omp" ''
     if [ -t 0 ]; then
       read -r -p "Is your egress IP clean? [y/N] " answer
@@ -57,20 +58,15 @@ let
   '';
 in
 {
-  imports = [ inputs.omp.homeManagerModules.default ];
-
   options.myHome.dev.omp.enable = lib.mkEnableOption "Oh My Pi coding agent";
 
   config = lib.mkIf cfg.enable {
     home.packages = [
+      gated
       pkgs.chromium # Browser tool (Puppeteer executable)
       python # Python eval, debugpy, and rich output
     ]
     ++ lsp
     ++ debug;
-    programs.omp = {
-      enable = true;
-      package = gated;
-    };
   };
 }

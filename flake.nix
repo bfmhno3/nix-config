@@ -2,6 +2,7 @@
   description = "Modular NixOS and Home Manager configuration";
 
   inputs = {
+    llm-agents.url = "github:numtide/llm-agents.nix";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     oh-my-tmux = {
@@ -16,10 +17,6 @@
       url = "github:nix-community/NixOS-WSL/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    omp = {
-      url = "github:can1357/oh-my-pi?ref=v19.6.0";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -27,14 +24,6 @@
     nyxuri = {
       url = "github:ech678/Nyxuri/main";
       flake = false;
-    };
-    codex-desktop-linux = {
-      url = "github:ilysenko/codex-desktop-linux";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-    claude-desktop = {
-      url = "github:nmcbride/claude-desktop-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     luciole.url = "github:noctalia-dev/luciole/cachix";
   };
