@@ -16,6 +16,7 @@
     ./network/tools.nix
     ./network/searxng.nix
     ./network/dae.nix
+    ./network/honk.nix
     ./network/relay.nix
     ./network/clash-verge.nix
     ./network/localsend.nix

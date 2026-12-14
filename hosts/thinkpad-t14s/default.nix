@@ -39,6 +39,7 @@
         enable = true;
         autoStart = true;
       };
+      honk.enable = true;
     };
     dev = {
       general.enable = true;
