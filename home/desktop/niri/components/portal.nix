@@ -2,6 +2,7 @@
   config,
   lib,
   inputs,
+  osConfig,
   ...
 }:
 let
@@ -36,6 +37,12 @@ in
   };
 
   config = lib.mkIf (cfg.enable && cfg.theme == theme) {
+    assertions = [
+      {
+        assertion = !luciole || osConfig.mySystem.desktop.luciole.enable;
+        message = "Nyxuri Luciole FileChooser requires mySystem.desktop.luciole.enable";
+      }
+    ];
     xdg.configFile = {
       "xdg-desktop-portal/portals.conf" = route "portals.conf";
       "xdg-desktop-portal/niri-portals.conf" = route "niri-portals.conf";
