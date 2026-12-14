@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -122,7 +123,7 @@ let
 in
 {
   options.mySystem.network.dae = {
-    enable = lib.mkEnableOption "dae transparent proxy and daed dashboard";
+    enable = lib.mkEnableOption "dae transparent proxy";
     autoStart = lib.mkOption {
       type = lib.types.bool;
       default = true;
@@ -146,6 +147,7 @@ in
 
     services.dae = {
       enable = true;
+      package = inputs.daeuniverse.packages.${pkgs.stdenv.hostPlatform.system}.dae-unstable;
       configFile = config.sops.templates."dae-config.dae".path;
       assets = with pkgs; [
         v2ray-geoip
@@ -155,8 +157,6 @@ in
         enable = false;
         port = 12345;
       };
-
-      # disableTxChecksumIpGeneric = true;
     };
 
     systemd.services.dae.wantedBy = lib.mkIf (!cfg.autoStart) (lib.mkForce [ ]);
