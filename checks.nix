@@ -6,6 +6,8 @@
 }:
 self.packages.${pkgs.stdenv.hostPlatform.system}
 // {
+  host-contracts = import ./checks/hosts.nix { inherit self pkgs; };
+  desktop-reconcile = import ./checks/reconcile.nix { inherit self inputs pkgs; };
   searxng = pkgs.testers.runNixOSTest {
     name = "searxng";
     nodes.machine = {
