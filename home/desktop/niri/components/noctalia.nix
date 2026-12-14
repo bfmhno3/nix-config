@@ -171,10 +171,16 @@ in
               "reconcileNyxuriStarship"
             ]
             ''
-              export XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(${pkgs.coreutils}/bin/id -u)}"
-              if ${noctaliaBin} msg status >/dev/null 2>&1; then
-                ${noctaliaBin} msg config-reload >/dev/null 2>&1 || true
-                ${noctaliaBin} msg templates-apply >/dev/null 2>&1 || true
+              if [[ -v DRY_RUN ]]; then
+                echo 'Would run refreshNyxuriTemplates'
+              else
+                (
+                  export XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(${pkgs.coreutils}/bin/id -u)}"
+                  if ${noctaliaBin} msg status >/dev/null 2>&1; then
+                    ${noctaliaBin} msg config-reload >/dev/null 2>&1 || true
+                    ${noctaliaBin} msg templates-apply >/dev/null 2>&1 || true
+                  fi
+                )
               fi
             ''
         );

@@ -108,6 +108,10 @@ in
       {
         configureQuickshellTheme = lib.mkIf enabled (
           config.lib.dag.entryAfter [ "reconcileQuickshellTheme" ] ''
+            if [[ -v DRY_RUN ]]; then
+              echo 'Would run configureQuickshellTheme'
+            else
+              (
             set -eu
 
             config_home="''${XDG_CONFIG_HOME:-$HOME/.config}"
@@ -171,6 +175,8 @@ in
             color14 #94E2D5
             color15 #A6ADC8
             KITTY
+            fi
+              )
             fi
           ''
         );

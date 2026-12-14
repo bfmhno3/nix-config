@@ -109,53 +109,59 @@ in
       })
       {
         configureHyprlandLockServices = config.lib.dag.entryAfter [ "reconcileHyprlandServices" ] ''
-          set -eu
+          if [[ -v DRY_RUN ]]; then
+            echo 'Would run configureHyprlandLockServices'
+          else
+            (
+              set -eu
 
-          config_home="''${XDG_CONFIG_HOME:-$HOME/.config}"
-          state_home="''${XDG_STATE_HOME:-$HOME/.local/state}"
-          state_dir="$state_home/nix-config/hyprland-theme"
-          marker="$state_dir/services.marker"
-          legacy_marker="$state_home/quickshell/.nix-upstream-revision"
-          ${pkgs.coreutils}/bin/mkdir -p "$state_dir" "$config_home/hypr"
+              config_home="''${XDG_CONFIG_HOME:-$HOME/.config}"
+              state_home="''${XDG_STATE_HOME:-$HOME/.local/state}"
+              state_dir="$state_home/nix-config/hyprland-theme"
+              marker="$state_dir/services.marker"
+              legacy_marker="$state_home/quickshell/.nix-upstream-revision"
 
-          ${lib.optionalString idleEnabled ''
-            identity='${theme}:${assets}'
-            if [ ! -e "$marker" ]; then
-              if [ -e "$legacy_marker" ]; then
-                ${pkgs.coreutils}/bin/install -Dm644 ${assets}/.config/hypr/hypridle.conf "$config_home/hypr/hypridle.conf.new"
-                ${pkgs.coreutils}/bin/install -Dm644 ${assets}/.config/hypr/hyprlock.conf "$config_home/hypr/hyprlock.conf.new"
-                mode=proposal
-              else
-                for name in hypridle.conf hyprlock.conf; do
-                  if [ -e "$config_home/hypr/$name" ]; then
-                    ${pkgs.coreutils}/bin/cp -a "$config_home/hypr/$name" "$config_home/hypr/$name.old"
+              ${lib.optionalString idleEnabled ''
+                ${pkgs.coreutils}/bin/mkdir -p "$state_dir" "$config_home/hypr"
+                identity='${theme}:${assets}'
+                if [ ! -e "$marker" ]; then
+                  if [ -e "$legacy_marker" ]; then
+                    ${pkgs.coreutils}/bin/install -Dm644 ${assets}/.config/hypr/hypridle.conf "$config_home/hypr/hypridle.conf.new"
+                    ${pkgs.coreutils}/bin/install -Dm644 ${assets}/.config/hypr/hyprlock.conf "$config_home/hypr/hyprlock.conf.new"
+                    mode=proposal
+                  else
+                    for name in hypridle.conf hyprlock.conf; do
+                      if [ -e "$config_home/hypr/$name" ]; then
+                        ${pkgs.coreutils}/bin/cp -a "$config_home/hypr/$name" "$config_home/hypr/$name.old"
+                      fi
+                    done
+                    ${pkgs.coreutils}/bin/install -Dm644 ${assets}/.config/hypr/hypridle.conf "$config_home/hypr/hypridle.conf"
+                    ${pkgs.coreutils}/bin/install -Dm644 ${assets}/.config/hypr/hyprlock.conf "$config_home/hypr/hyprlock.conf"
+                    mode=owned
                   fi
-                done
-                ${pkgs.coreutils}/bin/install -Dm644 ${assets}/.config/hypr/hypridle.conf "$config_home/hypr/hypridle.conf"
-                ${pkgs.coreutils}/bin/install -Dm644 ${assets}/.config/hypr/hyprlock.conf "$config_home/hypr/hyprlock.conf"
-                mode=owned
-              fi
-              printf '%s\n%s\n' "$identity" "$mode" > "$marker"
-              ${pkgs.coreutils}/bin/rm -f "$legacy_marker"
-            else
-              old_identity="$(${pkgs.gnused}/bin/sed -n '1p' "$marker")"
-              mode="$(${pkgs.gnused}/bin/sed -n '2p' "$marker")"
-              if [ "$old_identity" != "$identity" ]; then
-                ${pkgs.coreutils}/bin/install -Dm644 ${assets}/.config/hypr/hypridle.conf "$config_home/hypr/hypridle.conf.new"
-                ${pkgs.coreutils}/bin/install -Dm644 ${assets}/.config/hypr/hyprlock.conf "$config_home/hypr/hyprlock.conf.new"
-                printf '%s\n%s\n' "$identity" "$mode" > "$marker"
-              fi
-            fi
-          ''}
-          ${lib.optionalString (!idleEnabled) ''
-            if [ -e "$marker" ]; then
-              mode="$(${pkgs.gnused}/bin/sed -n '2p' "$marker")"
-              if [ "$mode" = owned ]; then
-                ${pkgs.coreutils}/bin/rm -f "$config_home/hypr/hypridle.conf" "$config_home/hypr/hyprlock.conf"
-              fi
-              ${pkgs.coreutils}/bin/rm -f "$config_home/hypr/hypridle.conf.new" "$config_home/hypr/hyprlock.conf.new" "$marker"
-            fi
-          ''}
+                  printf '%s\n%s\n' "$identity" "$mode" > "$marker"
+                  ${pkgs.coreutils}/bin/rm -f "$legacy_marker"
+                else
+                  old_identity="$(${pkgs.gnused}/bin/sed -n '1p' "$marker")"
+                  mode="$(${pkgs.gnused}/bin/sed -n '2p' "$marker")"
+                  if [ "$old_identity" != "$identity" ]; then
+                    ${pkgs.coreutils}/bin/install -Dm644 ${assets}/.config/hypr/hypridle.conf "$config_home/hypr/hypridle.conf.new"
+                    ${pkgs.coreutils}/bin/install -Dm644 ${assets}/.config/hypr/hyprlock.conf "$config_home/hypr/hyprlock.conf.new"
+                    printf '%s\n%s\n' "$identity" "$mode" > "$marker"
+                  fi
+                fi
+              ''}
+              ${lib.optionalString (!idleEnabled) ''
+                if [ -e "$marker" ]; then
+                  mode="$(${pkgs.gnused}/bin/sed -n '2p' "$marker")"
+                  if [ "$mode" = owned ]; then
+                    ${pkgs.coreutils}/bin/rm -f "$config_home/hypr/hypridle.conf" "$config_home/hypr/hyprlock.conf"
+                  fi
+                  ${pkgs.coreutils}/bin/rm -f "$config_home/hypr/hypridle.conf.new" "$config_home/hypr/hyprlock.conf.new" "$marker"
+                fi
+              ''}
+            )
+          fi
         '';
       }
     ];

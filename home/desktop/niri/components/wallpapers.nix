@@ -27,8 +27,14 @@ in
 
   config = lib.mkIf (cfg.enable && cfg.theme == theme) {
     home.activation.installNyxuriWallpapers = config.lib.dag.entryAfter [ "linkGeneration" ] ''
-      ${pkgs.coreutils}/bin/mkdir -p "${wallpaperDir}/video"
-      ${pkgs.coreutils}/bin/cp --update=none --no-preserve=mode ${staged}/* "${wallpaperDir}/"
+      if [[ -v DRY_RUN ]]; then
+        echo 'Would run installNyxuriWallpapers'
+      else
+        (
+          ${pkgs.coreutils}/bin/mkdir -p "${wallpaperDir}/video"
+          ${pkgs.coreutils}/bin/cp --update=none --no-preserve=mode ${staged}/* "${wallpaperDir}/"
+        )
+      fi
     '';
   };
 }
