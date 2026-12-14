@@ -54,8 +54,7 @@ let
     }
 
     dns {
-      # Keep both A and AAAA answers.
-      ipversion_prefer: 0
+      ipversion_prefer: 4
 
       # Security over latency: never serve stale cache entries.
       optimistic_cache: false
@@ -68,6 +67,8 @@ let
       }
       routing {
         request {
+          # IPv4 preference alone still allows IPv6-only domains.
+          qtype(AAAA) -> reject
           qname(geosite:category-ads-all) -> reject
           qname(geosite:cn) -> cn_dot
           fallback: overseas_google
