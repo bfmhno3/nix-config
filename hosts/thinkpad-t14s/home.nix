@@ -40,6 +40,7 @@
       ccSwitch.enable = true;
       codexDesktop.enable = true;
       zcode.enable = true;
+      orca.enable = true;
       luciole.enable = true;
     };
 

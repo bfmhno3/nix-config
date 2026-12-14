@@ -15,6 +15,7 @@
     ./apps/cc-switch.nix
     ./apps/codex-desktop.nix
     ./apps/zcode.nix
+    ./apps/orca.nix
     ./apps/luciole.nix
     ./desktop/hyprland
     ./desktop/hyprland/components/hyprland.nix
