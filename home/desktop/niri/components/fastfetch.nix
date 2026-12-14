@@ -20,6 +20,6 @@ in
 
   config = lib.mkIf (cfg.enable && cfg.theme == theme) {
     xdg.configFile."fastfetch/config.jsonc".source = "${inputs.nyxuri}/plugins/fastfetch/config.jsonc";
-    home.packages = [ pkgs.fastfetch ];
+    home.packages = lib.optional (!config.myHome.core.packages.enable) pkgs.fastfetch;
   };
 }

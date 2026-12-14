@@ -58,12 +58,13 @@ in
         "fish/completions/nyxuri.fish".source = "${src}/completions/nyxuri.fish";
         "fish/conf.d/__custom__.fish" = lib.mkIf (cfg.customConfig != null) { text = cfg.customConfig; };
       };
-      home.packages = with pkgs; [
-        fzf
-        fd
-        bat
-        eza
-      ];
+      home.packages =
+        lib.optionals (!config.myHome.core.packages.enable) [
+          pkgs.fzf
+          pkgs.fd
+        ]
+        ++ lib.optional (!config.myHome.core.bat.enable) pkgs.bat
+        ++ lib.optional (!config.myHome.core.eza.enable) pkgs.eza;
     })
   ];
 }

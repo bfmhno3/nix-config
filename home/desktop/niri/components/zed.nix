@@ -26,7 +26,7 @@ in
   };
 
   config = {
-    home.packages = lib.mkIf enabled [ pkgs.zed-editor ];
+    home.packages = lib.mkIf (enabled && !config.myHome.apps.productivity.enable) [ pkgs.zed-editor ];
     home.activation = reconcile {
       name = "reconcileNyxuriZed";
       scope = "nyxuri";
