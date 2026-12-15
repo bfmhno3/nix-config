@@ -56,10 +56,25 @@ self.packages.${pkgs.stdenv.hostPlatform.system}
       # compositor scale. On X11 the launcher pins xcb and overrides the
       # DPI-derived scale; QT_SCALE_FACTOR would multiply it and render the UI
       # at 2x the intended size.
-      ${pkgs.gnugrep}/bin/grep -F "WAYLAND_DISPLAY" ${wechatPackage}/bin/wechat
-      ${pkgs.gnugrep}/bin/grep -F "unset QT_SCREEN_SCALE_FACTORS" ${wechatPackage}/bin/wechat
-      ${pkgs.gnugrep}/bin/grep -F "export QT_QPA_PLATFORM=xcb" ${wechatPackage}/bin/wechat
-      ${pkgs.gnugrep}/bin/grep -F "export QT_SCREEN_SCALE_FACTORS=2" ${wechatPackage}/bin/wechat
+      # Run both launchers, stopping before the graphical client starts.
+      checkWechat() (
+        export QT_QPA_PLATFORM='wayland;xcb' QT_IM_MODULE=fcitx QT_SCREEN_SCALE_FACTORS=3
+        exec() {
+          if [[ $1 == */bin/wechat ]]; then
+            source "$1"
+          elif [[ $XDG_SESSION_TYPE == wayland ]]; then
+            test "$QT_QPA_PLATFORM" = wayland
+            test "$QT_IM_MODULE" = text-input-unstable-v3
+            test -z "''${QT_SCREEN_SCALE_FACTORS+x}"
+          else
+            test "$QT_QPA_PLATFORM" = xcb
+            test "$QT_SCREEN_SCALE_FACTORS" = 2
+          fi
+        }
+        source ${wechatPackage}/bin/wechat
+      )
+      WAYLAND_DISPLAY=wayland-1 XDG_SESSION_TYPE=wayland checkWechat
+      WAYLAND_DISPLAY= XDG_SESSION_TYPE=x11 checkWechat
       if ${pkgs.gnugrep}/bin/grep -q "QT_SCALE_FACTOR" ${wechatPackage}/bin/wechat; then
         echo "wechat wrapper must not set QT_SCALE_FACTOR: it multiplies the DPI-derived scale"
         exit 1

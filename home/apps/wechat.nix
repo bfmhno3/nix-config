@@ -14,26 +14,25 @@ let
   # QT_SCALE_FACTOR multiplies on top of it and rendered WeChat at 4x, so the
   # factor has to be an override: QT_SCREEN_SCALE_FACTORS.
   wechatLauncher = pkgs.writeShellScript "wechat" ''
-    if [ -n "''${WAYLAND_DISPLAY:-}" ]; then
-      unset QT_SCREEN_SCALE_FACTORS
-    else
-      export QT_QPA_PLATFORM=xcb
-      export QT_SCREEN_SCALE_FACTORS=${toString cfg.scale}
+    if [ -n "''${WAYLAND_DISPLAY:-}" ] || [ "''${XDG_SESSION_TYPE:-}" = wayland ]; then
+      # nixpkgs selects text-input-v3 only when QT_QPA_PLATFORM is unset.
+      unset QT_SCREEN_SCALE_FACTORS QT_QPA_PLATFORM
+    ${lib.optionalString (cfg.scale != null) ''
+      else
+        export QT_QPA_PLATFORM=xcb
+        export QT_SCREEN_SCALE_FACTORS=${toString cfg.scale}
+    ''}
     fi
     exec ${lib.escapeShellArg "${pkgs.wechat}/bin/wechat"} "$@"
   '';
-  wechatPackage =
-    if cfg.scale == null then
-      pkgs.wechat
-    else
-      pkgs.symlinkJoin {
-        name = "wechat";
-        paths = [ pkgs.wechat ];
-        postBuild = ''
-          rm $out/bin/wechat
-          ln -s ${wechatLauncher} $out/bin/wechat
-        '';
-      };
+  wechatPackage = pkgs.symlinkJoin {
+    name = "wechat";
+    paths = [ pkgs.wechat ];
+    postBuild = ''
+      rm $out/bin/wechat
+      ln -s ${wechatLauncher} $out/bin/wechat
+    '';
+  };
 in
 {
   options.myHome.apps.wechat = {
