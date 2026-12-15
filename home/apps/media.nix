@@ -16,6 +16,7 @@ in
       gimp
       kdePackages.kdenlive
       ffmpeg
+      bbdown
       upscayl
       qqmusic
     ];

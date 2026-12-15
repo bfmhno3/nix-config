@@ -1,5 +1,6 @@
 { pkgs }:
 {
+  bbdown = pkgs.callPackage ./bbdown.nix { };
   cc-switch = pkgs.callPackage ./cc-switch.nix { };
   cnki-cli = pkgs.callPackage ./cnki-cli.nix { };
   eusoft-ting-en = pkgs.callPackage ./eusoft-ting-en.nix { };
