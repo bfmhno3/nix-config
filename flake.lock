@@ -181,6 +181,23 @@
         "type": "github"
       }
     },
+    "meta-rules-dat": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797416694,
+        "narHash": "sha256-59i8A1pjy6hWxe5ox5SyF1QIhW5dx6xwBHIfeozYBNU=",
+        "owner": "MetaCubeX",
+        "repo": "meta-rules-dat",
+        "rev": "cb89c024b7c3158f33889bef9ca569b0ac2c0eeb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MetaCubeX",
+        "ref": "release",
+        "repo": "meta-rules-dat",
+        "type": "github"
+      }
+    },
     "nixos-wsl": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -334,6 +351,7 @@
         "home-manager": "home-manager",
         "llm-agents": "llm-agents",
         "luciole": "luciole",
+        "meta-rules-dat": "meta-rules-dat",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs_4",
         "nixpkgs-unstable": "nixpkgs-unstable",

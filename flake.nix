@@ -5,6 +5,10 @@
     # Keep upstream's nixpkgs pin to match its Cachix builds.
     daeuniverse.url = "github:daeuniverse/flake.nix";
     llm-agents.url = "github:numtide/llm-agents.nix";
+    meta-rules-dat = {
+      url = "github:MetaCubeX/meta-rules-dat/release";
+      flake = false;
+    };
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     oh-my-tmux = {
@@ -40,7 +44,7 @@
     }:
     let
       defaultSystem = "x86_64-linux";
-      defaultOverlay = import ./overlays;
+      defaultOverlay = import ./overlays { metaRulesSrc = inputs.meta-rules-dat; };
       unstableOverlay = import ./overlays/unstable.nix { inherit nixpkgs-unstable; };
       overlays = [
         defaultOverlay
@@ -123,7 +127,10 @@
     {
       formatter.${defaultSystem} = formatter;
       overlays.default = defaultOverlay;
-      packages.${defaultSystem} = import ./pkgs { inherit pkgs; };
+      packages.${defaultSystem} = import ./pkgs {
+        inherit pkgs;
+        metaRulesSrc = inputs.meta-rules-dat;
+      };
 
       devShells.${defaultSystem}.default = pkgs.mkShellNoCC {
         packages = [

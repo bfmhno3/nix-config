@@ -1,4 +1,4 @@
-{ pkgs }:
+{ pkgs, metaRulesSrc }:
 {
   bbdown = pkgs.callPackage ./bbdown.nix { };
   cc-switch = pkgs.callPackage ./cc-switch.nix { };
@@ -13,6 +13,7 @@
   illogical-impulse-quickshell = pkgs.callPackage ./illogical-impulse-quickshell.nix { };
   java-desktop-8375687 = pkgs.callPackage ./java-desktop-8375687.nix { };
   lceda-pro = pkgs.callPackage ./lceda-pro.nix { };
+  meta-rules-dat = pkgs.callPackage ./meta-rules-dat.nix { inherit metaRulesSrc; };
   mq = pkgs.callPackage ./mq.nix { };
   nyxuri-python = pkgs.callPackage ./nyxuri-python.nix { };
   windows-chinese-fonts = pkgs.callPackage ./windows-chinese-fonts.nix { };
