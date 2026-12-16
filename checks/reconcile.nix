@@ -7,7 +7,7 @@ let
   inherit (pkgs) lib;
   hm = self.nixosConfigurations.test-vm.config.home-manager.users.bfmhno3;
   dag = inputs.home-manager.lib.hm.dag;
-  reconcile = import ../home/desktop/common/reconcile.nix {
+  reconcile = self.lib.reconcile {
     config = hm;
     inherit pkgs lib;
   };

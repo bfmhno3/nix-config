@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  myLib,
   pkgs,
   ...
 }:
@@ -33,7 +34,7 @@ let
     ${config.programs.zoxide.package}/bin/zoxide init fish --cmd z | source
     FISH
   '';
-  reconcile = import ../../common/reconcile.nix { inherit config lib pkgs; };
+  reconcile = myLib.reconcile { inherit config lib pkgs; };
 in
 {
   options.myHome.desktop.hyprland.components.shell = {

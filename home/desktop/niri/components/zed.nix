@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  myLib,
   pkgs,
   inputs,
   ...
@@ -14,7 +15,7 @@ let
     mkdir -p "$out/.config/zed"
     cp ${inputs.nyxuri}/plugins/zed/settings.json ${inputs.nyxuri}/plugins/zed/keymap.json "$out/.config/zed/"
   '';
-  reconcile = import ../../common/reconcile.nix { inherit config lib pkgs; };
+  reconcile = myLib.reconcile { inherit config lib pkgs; };
 in
 {
   options.myHome.desktop.niri.components.zed = {

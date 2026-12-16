@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  myLib,
   pkgs,
   inputs,
   ...
@@ -112,7 +113,7 @@ let
 
     chmod 0755 "$d/wallpaper-hook.sh" "$d/mpvpaper-sync.sh" "$d"/tools/*.py
   '';
-  reconcile = import ../../common/reconcile.nix { inherit config lib pkgs; };
+  reconcile = myLib.reconcile { inherit config lib pkgs; };
   noctaliaBin = "${pkgs.noctalia}/bin/noctalia";
 in
 {

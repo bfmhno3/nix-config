@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  myLib,
   pkgs,
   inputs,
   ...
@@ -75,7 +76,7 @@ let
     cp -an "$s/." "$v/"
     niri validate -c "$v/config.kdl"
   '';
-  reconcile = import ../../common/reconcile.nix { inherit config lib pkgs; };
+  reconcile = myLib.reconcile { inherit config lib pkgs; };
 in
 {
   options.myHome.desktop.niri.components.niri = {

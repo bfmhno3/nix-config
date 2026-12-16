@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  myLib,
   pkgs,
   inputs,
   ...
@@ -28,7 +29,7 @@ let
       rm "$s/__custom__.conf"
     ''}
   '';
-  reconcile = import ../../common/reconcile.nix { inherit config lib pkgs; };
+  reconcile = myLib.reconcile { inherit config lib pkgs; };
 in
 {
   options.myHome.desktop.niri.components.kitty = {

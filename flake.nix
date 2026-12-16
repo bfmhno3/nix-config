@@ -39,11 +39,11 @@
       self,
       nixpkgs,
       nixpkgs-unstable,
-      home-manager,
       ...
     }:
     let
       defaultSystem = "x86_64-linux";
+      myLib = import ./lib;
       defaultOverlay = import ./overlays { metaRulesSrc = inputs.meta-rules-dat; };
       unstableOverlay = import ./overlays/unstable.nix { inherit nixpkgs-unstable; };
       overlays = [
@@ -64,58 +64,13 @@
       formatter = pkgs.nixfmt-tree.override {
         settings.formatter.nixfmt.excludes = [ "hosts/*/hardware-configuration.nix" ];
       };
-      mkHost =
-        {
-          system,
-          hostName,
-          hostPath,
-          username,
-          stateVersion,
-          gitName,
-          gitEmail,
-          extraModules ? [ ],
-        }:
-        nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs; };
-          modules = [
-            {
-              nixpkgs = {
-                hostPlatform = system;
-                inherit overlays;
-              };
-              mySystem.core.base = {
-                enable = true;
-                inherit hostName username stateVersion;
-              };
-            }
-            inputs.sops-nix.nixosModules.sops
-            ./modules
-            hostPath
-            home-manager.nixosModules.home-manager
-            {
-              home-manager = {
-                useGlobalPkgs = true;
-                sharedModules = [ ./home ];
-                useUserPackages = true;
-                extraSpecialArgs = { inherit inputs; };
-                users.${username} = {
-                  imports = [ (hostPath + "/home.nix") ];
-                  myHome.core = {
-                    user = {
-                      enable = true;
-                      inherit username stateVersion;
-                    };
-                    git = {
-                      name = gitName;
-                      email = gitEmail;
-                    };
-                  };
-                };
-              };
-            }
-          ]
-          ++ extraModules;
-        };
+      mkHost = myLib.mkHost {
+        inherit
+          inputs
+          overlays
+          myLib
+          ;
+      };
       commonHostArgs = {
         system = defaultSystem;
         username = "bfmhno3";
@@ -125,6 +80,7 @@
       };
     in
     {
+      lib = myLib;
       formatter.${defaultSystem} = formatter;
       overlays.default = defaultOverlay;
       packages.${defaultSystem} = import ./pkgs {

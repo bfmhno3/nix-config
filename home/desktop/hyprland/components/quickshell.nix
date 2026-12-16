@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  myLib,
   pkgs,
   ...
 }:
@@ -48,7 +49,7 @@ let
   declaredSettings = pkgs.writeText "illogical-impulse-declared-settings.json" (
     builtins.toJSON cfg.settings
   );
-  reconcile = import ../../common/reconcile.nix { inherit config lib pkgs; };
+  reconcile = myLib.reconcile { inherit config lib pkgs; };
 in
 {
   options.myHome.desktop.hyprland.components.quickshell = {

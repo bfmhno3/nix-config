@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  myLib,
   pkgs,
   ...
 }:
@@ -9,7 +10,7 @@ let
   theme = "end-4/dots-hyprland";
   enabled = cfg.enable && cfg.theme == theme;
   assets = ../themes/end-4/dots-hyprland/appearance;
-  reconcile = import ../../common/reconcile.nix { inherit config lib pkgs; };
+  reconcile = myLib.reconcile { inherit config lib pkgs; };
 in
 {
   options.myHome.desktop.hyprland.components.appearance = {

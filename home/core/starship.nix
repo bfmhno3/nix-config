@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  myLib,
   pkgs,
   inputs,
   ...
@@ -15,7 +16,7 @@ let
     mkdir -p "$out/.config"
     cp ${inputs.nyxuri}/plugins/starship/starship.toml "$out/.config/starship.toml"
   '';
-  reconcile = import ../desktop/common/reconcile.nix { inherit config lib pkgs; };
+  reconcile = myLib.reconcile { inherit config lib pkgs; };
 in
 {
   options.myHome.core.starship = {

@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  myLib,
   pkgs,
   ...
 }:
@@ -19,7 +20,7 @@ let
     default = false;
     description = "Whether the ${name} service feature provides its runtime dependencies and managed configuration. Quickshell UI visibility and detailed values are controlled through myHome.desktop.hyprland.components.quickshell.settings.";
   };
-  reconcile = import ../../common/reconcile.nix { inherit config lib pkgs; };
+  reconcile = myLib.reconcile { inherit config lib pkgs; };
 in
 {
   options.myHome.desktop.hyprland.components.services = {
