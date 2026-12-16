@@ -1,0 +1,24 @@
+--- a/core/launcher_linux.go
++++ b/core/launcher_linux.go
+@@ -355,7 +355,7 @@
+ 		return addMount(path, false, false)
+ 	}
+ 
+-	for _, dir := range []string{"/bin", "/sbin", "/usr", "/lib", "/lib64", "/etc", "/sys"} {
++	for _, dir := range []string{"/bin", "/sbin", "/usr", "/lib", "/lib64", "/etc", "/sys", "/nix/store"} {
+ 		if err := addMountIfExists(dir, true, false); err != nil {
+ 			return nil, err
+ 		}
+--- a/core/launch.go
++++ b/core/launch.go
+@@ -560,6 +560,10 @@
+ 
+ 	maps.Copy(envMap, profile.Env)
+ 	ensureEssentialEnv(envMap)
++	// The GUI's NixOS profile paths are outside the chroot. Mihomo invokes sh for its hooks.
++	if runtime.GOOS == "linux" {
++		envMap["PATH"] = "/bin:" + envMap["PATH"]
++	}
+ 
+ 	envMap["SAFE_PATHS"] = strings.Join(profile.SafePaths, string(os.PathListSeparator))
+ 	envMap["SKIP_SAFE_PATH_CHECK"] = "false"

@@ -32,7 +32,7 @@
     };
     network = {
       tools.enable = true;
-      clashVerge.enable = true;
+      sparkle.enable = true;
       searxng.enable = true;
       localsend.enable = true;
       dae = {

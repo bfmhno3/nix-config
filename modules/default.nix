@@ -18,7 +18,7 @@
     ./network/dae.nix
     ./network/honk.nix
     ./network/relay.nix
-    ./network/clash-verge.nix
+    ./network/sparkle.nix
     ./network/localsend.nix
     ./dev/general.nix
     ./dev/embedded.nix

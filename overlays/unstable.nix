@@ -5,5 +5,6 @@ _final: prev: {
   unstable = import nixpkgs-unstable {
     inherit (prev.stdenv.hostPlatform) system;
     inherit (prev) config;
+    overlays = [ (import ./sparkle.nix { inherit (prev) meta-rules-dat; }) ];
   };
 }

@@ -38,6 +38,7 @@
       productivity.enable = true;
       onlyoffice.enable = true;
       ccSwitch.enable = true;
+      sparkle.enable = true;
       codexDesktop.enable = true;
       zcode.enable = true;
       orca.enable = true;
