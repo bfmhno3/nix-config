@@ -1,15 +1,13 @@
 {
   config,
-  inputs,
   lib,
   pkgs,
   ...
 }:
 let
   cfg = config.mySystem.dev.claudeDesktop;
-  agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
   # Cowork probes absolute paths inside the app's private /usr.
-  claudeDesktop = agents.claude-desktop.override (old: {
+  claudeDesktop = pkgs.llm-agents.claude-desktop.override (old: {
     buildFHSEnv =
       args:
       old.buildFHSEnv (

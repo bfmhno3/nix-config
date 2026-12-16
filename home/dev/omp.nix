@@ -1,14 +1,12 @@
 {
   config,
-  inputs,
   lib,
   pkgs,
   ...
 }:
 let
   cfg = config.myHome.dev.omp;
-  agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
-  upstream = agents.omp;
+  upstream = pkgs.llm-agents.omp;
   # omp resolves eval, LSP, and DAP binaries from PATH. Each entry below is
   # user-scoped for that reason; moving one to system packages is safe as long
   # as its binary name stays available on PATH.

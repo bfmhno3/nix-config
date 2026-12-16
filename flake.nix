@@ -39,6 +39,7 @@
       self,
       nixpkgs,
       nixpkgs-unstable,
+      llm-agents,
       ...
     }:
     let
@@ -46,9 +47,11 @@
       myLib = import ./lib;
       defaultOverlay = import ./overlays { metaRulesSrc = inputs.meta-rules-dat; };
       unstableOverlay = import ./overlays/unstable.nix { inherit nixpkgs-unstable; };
+      llmAgentsOverlay = import ./overlays/llm-agents.nix { inherit llm-agents; };
       overlays = [
         defaultOverlay
         unstableOverlay
+        llmAgentsOverlay
       ];
       pkgs = import nixpkgs {
         system = defaultSystem;

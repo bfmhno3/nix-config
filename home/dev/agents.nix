@@ -1,12 +1,10 @@
 {
   config,
-  inputs,
   lib,
   pkgs,
   ...
 }:
 let
-  agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
   cfg = config.myHome.dev;
   cliPackages = {
     codex = "codex";
@@ -28,7 +26,7 @@ in
     enable = lib.mkEnableOption "the ${package} CLI";
   }) cliPackages;
 
-  config.home.packages = map (package: agents.${package}) (
+  config.home.packages = map (package: pkgs.llm-agents.${package}) (
     builtins.attrValues (lib.filterAttrs (key: _: cfg.${key}.enable) cliPackages)
   );
 }
