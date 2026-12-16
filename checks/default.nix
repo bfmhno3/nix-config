@@ -6,14 +6,14 @@
 }:
 self.packages.${pkgs.stdenv.hostPlatform.system}
 // {
-  host-contracts = import ./checks/hosts.nix { inherit self pkgs; };
-  desktop-reconcile = import ./checks/reconcile.nix { inherit self inputs pkgs; };
+  host-contracts = import ./hosts.nix { inherit self pkgs; };
+  desktop-reconcile = import ./reconcile.nix { inherit self inputs pkgs; };
   searxng = pkgs.testers.runNixOSTest {
     name = "searxng";
     nodes.machine = {
       imports = [
         inputs.sops-nix.nixosModules.sops
-        ./modules
+        ../modules
       ];
       mySystem.network.searxng.enable = true;
     };
@@ -94,6 +94,11 @@ self.packages.${pkgs.stdenv.hostPlatform.system}
     chmod -R u+w source
     cd source
     ${formatter}/bin/treefmt --tree-root . --ci
+    touch $out
+  '';
+  deadnix = pkgs.runCommand "deadnix-check" { } ''
+    ${pkgs.findutils}/bin/find ${self} -name '*.nix' ! -path '*/hosts/*/hardware-configuration.nix' -print0 \
+      | ${pkgs.findutils}/bin/xargs -0 ${pkgs.deadnix}/bin/deadnix --fail
     touch $out
   '';
 }

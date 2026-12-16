@@ -137,7 +137,7 @@
         );
       };
 
-      checks.${defaultSystem} = import ./checks.nix {
+      checks.${defaultSystem} = import ./checks {
         inherit
           self
           inputs
