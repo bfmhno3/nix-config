@@ -4,17 +4,18 @@ This repository uses Nix flakes and Home Manager for reproducible NixOS hosts an
 
 ## Architecture
 
-`flake.nix` provides one `mkHost` factory. Every host supplies `system`, `hostName`, `hostPath`, `username`, `stateVersion`, `gitName`, and `gitEmail`; `extraModules` is optional. `hostPath` selects the source directory independently of the runtime hostname and flake output name. `mkHost` assigns the identity values to `mySystem.core.base` and `myHome.core.user`/`myHome.core.git`; host files never take them as arguments. Reusable modules must not hard-code usernames, hostnames, home directories, state versions, Git identity, or host source paths.
+`lib/mk-host.nix` provides one `mkHost` factory (exposed via `lib/default.nix` and instantiated in `flake.nix`). Every host supplies `system`, `hostName`, `hostPath`, `username`, `stateVersion`, `gitName`, and `gitEmail`; `extraModules` is optional. `hostPath` selects the source directory independently of the runtime hostname and flake output name. `mkHost` assigns the identity values to `mySystem.core.base` and `myHome.core.user`/`myHome.core.git` and passes `myLib` via `specialArgs`/`extraSpecialArgs`; host files never take them as arguments. Reusable modules must not hard-code usernames, hostnames, home directories, state versions, Git identity, or host source paths.
 
 Keep these layers distinct:
 
+- `lib/` holds lightweight shared helpers (`mkHost`, `reconcile`).
 - `modules/default.nix` is the system option registry. It explicitly imports every reusable system module exactly once. `modules/core/`, `modules/desktop/`, `modules/hardware/`, `modules/network/`, and `modules/dev/` declare independently selectable `mySystem.*` options.
 - `home/default.nix` is the Home Manager option registry. It explicitly imports every reusable Home module exactly once. `home/core/`, `home/desktop/`, `home/apps/`, and `home/dev/` declare independently selectable `myHome.*` options.
 - Physical machines live at `hosts/<hostname>/`. Nonphysical reference configurations live at `hosts/examples/<hostname>/`. A host may import only its generated `hardware-configuration.nix`; otherwise it composes the centrally loaded registries by assigning `mySystem.*` and `myHome.*` values.
 - `pkgs/` contains repository package recipes for software absent from nixpkgs or without a usable upstream flake.
 - `patches/` holds every patch file: those `pkgs/` recipes apply and those prepared for upstream submission. Recipes reference them as `../patches/<name>.patch`.
-- `overlays/` integrates repository packages into nixpkgs and applies repository-owned nixpkgs package modifications. The public default overlay is `overlays.default`.
-- `checks.nix` holds the flake checks; `nix flake check` also builds every package in `pkgs/`.
+- `overlays/` integrates repository packages into nixpkgs and applies repository-owned nixpkgs package modifications (`overlays/unstable.nix` and `overlays/llm-agents.nix` expose `pkgs.unstable` and `pkgs.llm-agents`). The public default overlay is `overlays.default`.
+- `checks/` holds the flake checks (`checks/default.nix`); `nix flake check` also builds every package in `pkgs/`.
 
 Keep physical display topology in the owning host directory. The ThinkPad passes `hosts/thinkpad-t14s/monitor.kdl` to `myHome.desktop.niri.monitorConfig`.
 

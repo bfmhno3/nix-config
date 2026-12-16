@@ -11,7 +11,7 @@ The physical host output is tied to its generated hardware configuration and mus
 
 ## Architecture
 
-`flake.nix` uses one `mkHost` factory. Its required parameters are `system`, `hostName`, `hostPath`, `username`, `stateVersion`, `gitName`, and `gitEmail`; `extraModules` defaults to an empty list. `mkHost` assigns the identity values to `mySystem.core.base` and `myHome.core.user`/`myHome.core.git`, so host files never receive them as arguments. Explicit `hostPath` values decouple source layout from runtime hostnames and flake output names.
+`lib/mk-host.nix` provides one `mkHost` factory (instantiated in `flake.nix`). Its required parameters are `system`, `hostName`, `hostPath`, `username`, `stateVersion`, `gitName`, and `gitEmail`; `extraModules` defaults to an empty list. `mkHost` assigns the identity values to `mySystem.core.base` and `myHome.core.user`/`myHome.core.git` and passes `myLib` to system and Home Manager modules, so host files never receive them as arguments. Explicit `hostPath` values decouple source layout from runtime hostnames and flake output names.
 
 `modules/default.nix` centrally registers every reusable NixOS module, and `home/default.nix` centrally registers every reusable Home Manager module. Host files contain machine-local configuration and select behavior through `mySystem.*` and `myHome.*` options instead of importing reusable features. `myHome.core.enable` turns on the whole headless user core; hosts only state exceptions.
 
@@ -24,9 +24,10 @@ The root flake supports `x86_64-linux` and exposes:
 - A maintenance development shell with `treefmt`, `deadnix`, `nh`, and `statix`
 - The nixpkgs integration overlay as `overlays.default`
 
-Packages that the stable nixpkgs branch has not caught up with come from the `nixpkgs-unstable` input and are selectable in any system or Home Manager module as `pkgs.unstable.<attribute>`, for example `pkgs.unstable.vscode`, `pkgs.unstable.codex`, and `pkgs.unstable.claude-code` in `home/dev/`. `overlays.default` keeps exposing repository packages only; `overlays/unstable.nix` provides that attribute.
+Packages that the stable nixpkgs branch has not caught up with come from the `nixpkgs-unstable` input and are selectable in any system or Home Manager module as `pkgs.unstable.<attribute>`, for example `pkgs.unstable.vscode` in `home/dev/`. Packages from `numtide/llm-agents.nix` are exposed as `pkgs.llm-agents.<attribute>` via `overlays/llm-agents.nix`. `overlays.default` keeps exposing repository packages only; `overlays/unstable.nix` and `overlays/llm-agents.nix` provide those attributes.
 
 ```text
+lib/                      lightweight shared helpers (mkHost, reconcile)
 modules/default.nix       explicit NixOS option registry
 modules/core/             selectable shared system core
 modules/desktop/          reusable desktop services
@@ -43,7 +44,7 @@ home/dev/                 user development tools
 pkgs/                     repository-owned package recipes
 patches/                  patch files applied by packages or prepared upstream
 overlays/                 nixpkgs package integration and modifications
-checks.nix                flake checks beyond package builds
+checks/                   flake checks beyond package builds
 ```
 
 Generated physical-host `hardware-configuration.nix` files are immutable repository inputs. Never edit, format, regenerate, or normalize them.
@@ -77,7 +78,7 @@ nh os switch .#thinkpad-t14s
 
 Git tags and `CHANGELOG.md` define project versions. `system.stateVersion` and `home.stateVersion` remain `"26.05"` compatibility state values; they do not change automatically with the `v1.0.0` project release.
 
-Renovate maintains the root lock file without automerge. If the Renovate GitHub App is unavailable, update and verify each flake explicitly:
+Renovate maintains the root lock file on `dev` without automerge. If the Renovate GitHub App is unavailable, update and verify each flake explicitly:
 
 ```sh
 nix flake update
@@ -86,6 +87,6 @@ nix flake check --no-write-lock-file --print-build-logs
 
 `just update meta-rules-dat` refreshes only the MetaCubeX release snapshot. Build it with `nix build .#meta-rules-dat`. The ThinkPad manages Sparkle's GeoSite, GeoIP, country and ASN databases in both `work` and `test`. Keep in-app geodata updates off. Quit Sparkle before `just switch` and reopen it to load the new snapshot. This does not change dae's databases.
 
-For release-based recipes in `pkgs/`, run `just update-pkg mq` (replace `mq` with the package name). This runs `nix-update --flake --build`. Review the version, source and dependency hashes before committing. Packages pinned to specific commits or vendor downloads may need a custom updater.
+For release-based recipes in `pkgs/` (`bbdown`, `cc-switch`, `cnki-cli`, `mq`), `.github/workflows/nix-update.yml` runs daily on `dev`, opens one PR per package against `dev`, and enables auto-merge. Locally, run `just update-pkg mq` (replace `mq` with the package name). This runs `nix-update --flake --build`. Review the version, source and dependency hashes before committing. Packages pinned to specific commits or vendor downloads may need a custom updater.
 
 See `THIRD_PARTY.md` for vendored source and license boundaries.
