@@ -1,0 +1,109 @@
+name: Update Packages
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "Package to update"
+        required: false
+        default: "all"
+        type: choice
+        options:
+          - all
+          - bbdown
+          - cc-switch
+          - cnki-cli
+          - mq
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - bbdown
+          - cc-switch
+          - cnki-cli
+          - mq
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.package == 'all' || inputs.package == matrix.package }}
+    steps:
+      # Configure NIX_UPDATE_TOKEN (PAT or GitHub App token with contents:write
+      # and pull-requests:write) so opened PRs trigger CI checks for auto-merge.
+      - name: Check out dev branch
+        uses: actions/checkout@08c6903cd8c0fde910a7f88322edcfb5dd907a8
+        with:
+          ref: dev
+          token: ${{ secrets.NIX_UPDATE_TOKEN || github.token }}
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@56a7bb7b56d9a92d4fd1bc05758de7eea4a370a8
+        with:
+          extra_nix_config: |
+            access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
+            extra-substituters = https://nix-community.cachix.org https://cache.numtide.com
+            extra-trusted-public-keys = nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
+
+      - name: Update package and open PR to dev
+        env:
+          PKG: ${{ matrix.package }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.NIX_UPDATE_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+
+          file="pkgs/${PKG}.nix"
+          branch="nix-update/${PKG}"
+          old_version="$(nix eval --raw ".#packages.x86_64-linux.${PKG}.version")"
+
+          nix shell --inputs-from . nixpkgs#nix-update -c \
+            nix-update --flake --build "${PKG}"
+
+          if git diff --quiet -- "${file}"; then
+            echo "${PKG} is already up to date (${old_version})."
+            exit 0
+          fi
+
+          nix fmt "${file}"
+          new_version="$(nix eval --raw ".#packages.x86_64-linux.${PKG}.version")"
+
+          if git fetch origin "${branch}" 2>/dev/null; then
+            if git diff --quiet FETCH_HEAD -- "${file}"; then
+              pr="$(gh pr list --base dev --head "${branch}" --state open --json number --jq '.[0].number')"
+              if [ -n "${pr}" ]; then
+                echo "PR #${pr} already carries ${PKG} ${new_version}."
+                gh pr merge "${pr}" --auto --squash
+                exit 0
+              fi
+            fi
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "${branch}"
+          git add "${file}"
+          git commit -m "chore(pkgs): update ${PKG} to ${new_version}"
+          git push --force origin "HEAD:${branch}"
+
+          title="chore(pkgs): update ${PKG} to ${new_version}"
+          body="Automated package update via \`nix-update --flake --build ${PKG}\` (${old_version} -> ${new_version})."
+          pr="$(gh pr list --base dev --head "${branch}" --state open --json number --jq '.[0].number')"
+          if [ -z "${pr}" ]; then
+            gh pr create --base dev --head "${branch}" --title "${title}" --body "${body}"
+            pr="$(gh pr list --base dev --head "${branch}" --state open --json number --jq '.[0].number')"
+          else
+            gh pr edit "${pr}" --title "${title}" --body "${body}"
+          fi
+
+          gh pr merge "${pr}" --auto --squash
