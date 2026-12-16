@@ -1,0 +1,18 @@
+--- a/src/java.desktop/unix/classes/sun/awt/X11/XFramePeer.java
++++ b/src/java.desktop/unix/classes/sun/awt/X11/XFramePeer.java
+@@ -239,6 +239,15 @@
+         );
+     }
+ 
++    @Override
++    public Dimension getTargetMinimumSize() {
++        Dimension minimum = super.getTargetMinimumSize();
++        if (minimum != null) {
++            minimum.width = 0;
++        }
++        return minimum;
++    }
++
+     public void setMaximizedBounds(Rectangle b) {
+         if (insLog.isLoggable(PlatformLogger.Level.FINE)) {
+             insLog.fine("Setting maximized bounds to " + b);

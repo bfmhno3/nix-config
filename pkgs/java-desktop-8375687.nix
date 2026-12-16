@@ -3,6 +3,7 @@
   jdk21,
   stdenvNoCC,
   unzip,
+  relaxFrameMinWidth ? false,
 }:
 # JDK-8375687: Window.setMaximizedBounds publishes the X11 maximum size hints in
 # user space instead of device pixels, so with any sun.java2d.uiScale above 1 the
@@ -12,8 +13,8 @@
 #
 # The result is only the patched java.desktop, to be layered on the JDK the
 # application runs on with "--patch-module java.desktop=${java-desktop-8375687}"
-# (for example through JDK_JAVA_OPTIONS). Drop this package once the fix is in
-# the JDK.
+# (for example through JDK_JAVA_OPTIONS). Drop only the maximization patch once
+# the JDK includes it. CubeMX's minimum width policy is independent of that fix.
 stdenvNoCC.mkDerivation {
   name = "java-desktop-8375687";
 
@@ -31,7 +32,10 @@ stdenvNoCC.mkDerivation {
     runHook postUnpack
   '';
 
-  patches = [ ../patches/java-desktop-8375687.patch ];
+  patches = [
+    ../patches/java-desktop-8375687.patch
+  ]
+  ++ lib.optional relaxFrameMinWidth ../patches/stm32cubemx-min-width.patch;
 
   buildPhase = ''
     runHook preBuild

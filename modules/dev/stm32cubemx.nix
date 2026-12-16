@@ -10,7 +10,10 @@ let
   # device pixels. Without it any uiScale above 1 publishes a maximum below the
   # minimum size hint of the same window, and niri pins CubeMX to that minimum:
   # the window can be neither resized nor maximized.
-  jvmOptions = "--patch-module java.desktop=${pkgs.java-desktop-8375687}";
+  javaDesktop = pkgs.java-desktop-8375687.override {
+    relaxFrameMinWidth = config.mySystem.desktop.niri.enable;
+  };
+  jvmOptions = "--patch-module java.desktop=${javaDesktop}";
   # AWT on X11 takes its HiDPI scale from the X screen DPI and truncates it to an
   # integer. Xwayland reports 96 dpi whatever the compositor scales at, so the
   # JVM's own detection always resolves to 1 there. Ask the compositor for the
