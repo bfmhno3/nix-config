@@ -84,4 +84,8 @@ nix flake update
 nix flake check --no-write-lock-file --print-build-logs
 ```
 
+`just update meta-rules-dat` refreshes only the MetaCubeX release snapshot. Build it with `nix build .#meta-rules-dat`. The ThinkPad manages Sparkle's GeoSite, GeoIP, country and ASN databases in both `work` and `test`. Keep in-app geodata updates off. Quit Sparkle before `just switch` and reopen it to load the new snapshot. This does not change dae's databases.
+
+For release-based recipes in `pkgs/`, run `just update-pkg mq` (replace `mq` with the package name). This runs `nix-update --flake --build`. Review the version, source and dependency hashes before committing. Packages pinned to specific commits or vendor downloads may need a custom updater.
+
 See `THIRD_PARTY.md` for vendored source and license boundaries.

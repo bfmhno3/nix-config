@@ -38,3 +38,7 @@ deploy-racknerd:
 # Update all flake inputs, or only the named ones
 update *inputs:
     nix flake update {{inputs}}
+
+# Update one release-based package and build it before reviewing the diff
+update-pkg package:
+    nix shell --inputs-from . nixpkgs#nix-update -c nix-update --flake --build {{quote(package)}}
