@@ -42,7 +42,7 @@ jobs:
       # Configure NIX_UPDATE_TOKEN (PAT or GitHub App token with contents:write
       # and pull-requests:write) so opened PRs trigger CI checks for auto-merge.
       - name: Check out dev branch
-        uses: actions/checkout@08c6903cd8c0fde910a7f88322edcfb5dd907a8
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:
           ref: dev
           token: ${{ secrets.NIX_UPDATE_TOKEN || github.token }}
