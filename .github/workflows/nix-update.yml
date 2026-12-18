@@ -32,12 +32,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package:
-          - bbdown
-          - cc-switch
-          - cnki-cli
-          - mq
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.package == 'all' || inputs.package == matrix.package }}
+        package: >-
+          ${{ fromJSON((github.event_name != 'workflow_dispatch' || inputs.package == 'all')
+            && '["bbdown","cc-switch","cnki-cli","mq"]'
+            || format('[{0}]', toJSON(inputs.package))) }}
     steps:
       # Configure NIX_UPDATE_TOKEN (PAT or GitHub App token with contents:write
       # and pull-requests:write) so opened PRs trigger CI checks for auto-merge.
