@@ -56,5 +56,8 @@
   # The only login is an SSH key and the user has no password; remote deploys need sudo.
   security.sudo.wheelNeedsPassword = false;
 
-  environment.systemPackages = [ pkgs.kitty.terminfo ];
+  environment.systemPackages = [
+    pkgs.dix
+    pkgs.kitty.terminfo
+  ];
 }
