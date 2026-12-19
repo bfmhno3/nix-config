@@ -7,16 +7,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mq";
-  version = "0.10.0";
+  version = "0.11.1";
 
   src = fetchFromGitHub {
     owner = "harehare";
     repo = "mq";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3DJpmcrtzFW76LjRVRj2RfMcozv5dzzCeNai4SXYbUQ=";
+    hash = "sha256-K1ZP+QZwNbF3n/K1p9ECRm2HTx6KKXobNAzf3uQNWT8=";
   };
 
-  cargoHash = "sha256-7U/qY0LMvPQ5+t0JJ5jXSeTwccIHxWIuE8MzQ/lU9nQ=";
+  cargoHash = "sha256-P8ggYLd2VOnp27yxmkgzAitHvRR8dqVhqcs0stzaljQ=";
 
   # Upstream's package tests the whole workspace. Its reqwest clients require
   # system CA roots, which do not exist in the Nix build sandbox, so every test
