@@ -19,13 +19,13 @@ _final: prev: {
           }
           ''
             signedUrl=$(
-              curl -fsS --retry 3 -X POST "https://im.qq.com/http2rpc/gotrpc/noauth/trpc.qqntv2.urlsign.UrlSign/GetSign" \
+              curl -fsS --retry 5 --retry-all-errors -X POST "https://im.qq.com/http2rpc/gotrpc/noauth/trpc.qqntv2.urlsign.UrlSign/GetSign" \
                 -H "Content-Type: application/json" \
                 -H 'x-oidb: {"uint32_command":"0x9b8e","uint32_service_type":1}' \
                 -d '{"url":"https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.38/release/1f13231a/QQ_3.2.36_261216_amd64_01.deb"}' \
                 | jq -er '.data.url'
             )
-            curl -fL --retry 3 -o "$out" "$signedUrl"
+            curl -fL --retry 5 --retry-all-errors -o "$out" "$signedUrl"
           '';
     }
   );
