@@ -14,6 +14,7 @@
     ./hardware/battery.nix
     ./hardware/nvidia.nix
     ./network/tools.nix
+    ./network/tuning.nix
     ./network/easytier.nix
     ./network/searxng.nix
     ./network/dae.nix
