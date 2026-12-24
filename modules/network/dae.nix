@@ -102,7 +102,7 @@ let
       # and SSH to it stays usable.
       dip(198.44.31.116) -> direct
 
-      pname(NetworkManager) -> direct
+      pname(NetworkManager, easytier-core) -> direct
 
       dip(224.0.0.0/3, 'ff00::/8') -> direct
       dip('fe80::/10', 'fc00::/7') -> direct
