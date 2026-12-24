@@ -37,6 +37,7 @@ modules/hardware/         reusable hardware features
 modules/network/          network tooling and access
 modules/dev/              host-level development integrations
 hosts/<hostname>/         physical machine configuration and assets
+hosts/lowmem-installer/   kexec installer for 1 GiB VMs (not a host)
 hosts/examples/           exported nonphysical reference configurations
 home/default.nix          explicit Home Manager option registry
 home/core/                selectable headless user environment

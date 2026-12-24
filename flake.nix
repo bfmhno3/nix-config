@@ -19,6 +19,11 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixos-images = {
+      url = "github:nix-community/nixos-images";
+      inputs.nixos-stable.follows = "nixpkgs";
+      inputs.nixos-unstable.follows = "nixpkgs";
+    };
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL/main";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -126,6 +131,9 @@
             hostPath = ./hosts/racknerd;
           }
         );
+        lowmem-installer = nixpkgs.lib.nixosSystem {
+          modules = [ (import ./hosts/lowmem-installer/installer.nix { inherit (inputs) nixos-images; }) ];
+        };
         wsl2 = mkHost (
           commonHostArgs
           // {
