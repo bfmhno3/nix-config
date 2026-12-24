@@ -14,6 +14,7 @@
     ./hardware/battery.nix
     ./hardware/nvidia.nix
     ./network/tools.nix
+    ./network/easytier.nix
     ./network/searxng.nix
     ./network/dae.nix
     ./network/honk.nix

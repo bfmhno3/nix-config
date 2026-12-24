@@ -8,7 +8,7 @@ This repository uses Nix flakes and Home Manager for reproducible NixOS hosts an
 
 Keep these layers distinct:
 
-- `lib/` holds lightweight shared helpers (`mkHost`, `reconcile`).
+- `lib/` holds lightweight shared helpers (`mkHost`, `reconcile`) and the EasyTier topology (`mesh`).
 - `modules/default.nix` is the system option registry. It explicitly imports every reusable system module exactly once. `modules/core/`, `modules/desktop/`, `modules/hardware/`, `modules/network/`, and `modules/dev/` declare independently selectable `mySystem.*` options.
 - `home/default.nix` is the Home Manager option registry. It explicitly imports every reusable Home module exactly once. `home/core/`, `home/desktop/`, `home/apps/`, and `home/dev/` declare independently selectable `myHome.*` options.
 - Physical machines live at `hosts/<hostname>/`. Nonphysical reference configurations live at `hosts/examples/<hostname>/`. A host may import only its generated `hardware-configuration.nix`; otherwise it composes the centrally loaded registries by assigning `mySystem.*` and `myHome.*` values.
