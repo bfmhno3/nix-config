@@ -9,6 +9,8 @@ Personal NixOS and Home Manager configuration with four exported hosts:
 
 The physical host output is tied to its generated hardware configuration and must not be activated on other hardware. The WSL output is also personal configuration, not a generic anonymous example.
 
+The hosts and other devices share an EasyTier virtual LAN; see [docs/easytier.md](docs/easytier.md).
+
 ## Architecture
 
 `lib/mk-host.nix` provides one `mkHost` factory (instantiated in `flake.nix`). Its required parameters are `system`, `hostName`, `hostPath`, `username`, `stateVersion`, `gitName`, and `gitEmail`; `extraModules` defaults to an empty list. `mkHost` assigns the identity values to `mySystem.core.base` and `myHome.core.user`/`myHome.core.git` and passes `myLib` to system and Home Manager modules, so host files never receive them as arguments. Explicit `hostPath` values decouple source layout from runtime hostnames and flake output names.
