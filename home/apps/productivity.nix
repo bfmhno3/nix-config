@@ -12,7 +12,6 @@ in
   config = lib.mkIf cfg.enable {
     home.packages = with pkgs; [
       unstable.google-chrome
-      easytier
       texliveFull
       google-drive-ocamlfuse
       obsidian

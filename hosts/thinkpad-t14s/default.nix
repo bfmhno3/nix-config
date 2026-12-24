@@ -32,6 +32,7 @@
     };
     network = {
       tools.enable = true;
+      easytier.enable = true;
       sparkle.enable = true;
       searxng.enable = true;
       localsend.enable = true;

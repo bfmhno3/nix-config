@@ -7,7 +7,11 @@
     locale.enable = true;
   };
 
-  mySystem.network.searxng.enable = true;
+  mySystem.network = {
+    searxng.enable = true;
+    easytier.enable = true;
+  };
+  sops.age.keyFile = "/var/lib/sops-nix/key.txt";
 
   wsl = {
     enable = true;

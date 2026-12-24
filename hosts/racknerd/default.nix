@@ -8,6 +8,8 @@
     locale.enable = true;
   };
 
+  mySystem.network.easytier.enable = true;
+
   mySystem.network.relay = {
     enable = true;
     users = [ "bfmhno3" ];
