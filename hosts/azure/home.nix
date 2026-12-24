@@ -1,0 +1,1 @@
+{ myHome.core.enable = true; }

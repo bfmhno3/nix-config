@@ -39,7 +39,8 @@ The `justfile` wraps these commands; `just` lists the recipes:
 - `just vm` builds and launches the terminal VM; exit with `Ctrl-a x`.
 - `just build [host]` runs `nh os build` for the host, default the current hostname.
 - `just switch` runs `nh os switch .` for this machine.
-- `just deploy-racknerd` builds and activates `racknerd` over SSH from the mainland build server.
+- `just hosts deploy-racknerd` builds and activates `racknerd` over SSH from the mainland build server.
+- `just hosts deploy-azure` builds `azure` locally and activates it over SSH.
 - `just update [inputs]` runs `nix flake update` for all or the named inputs.
 
 ## Code Style Guidelines

@@ -16,6 +16,7 @@ Android use the static configs below.
 | Redmi Turbo 4 (Android) | `10.144.144.6` | `redmi-turbo4.mesh` | this document |
 | Xiaomi Pad 6 Pro (Android) | `10.144.144.7` | `xiaomi-pad6-pro.mesh` | this document |
 | Redmi Note 10 Pro (Android) | `10.144.144.8` | `redmi-note10-pro.mesh` | this document |
+| Azure VM | `10.144.144.9` | `azure.mesh` | NixOS |
 
 The network secret is never written into this repository in plain text. Read it with:
 
@@ -143,6 +144,7 @@ Use an administrator PowerShell.
    10.144.144.6  redmi-turbo4.mesh
    10.144.144.7  xiaomi-pad6-pro.mesh
    10.144.144.8  redmi-note10-pro.mesh
+   10.144.144.9  azure.mesh
    ```
 
 5. Clash Verge Rev, used away from home: add this as the global extend script. If

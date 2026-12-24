@@ -4,6 +4,10 @@
   inputs = {
     # Keep upstream's nixpkgs pin to match its Cachix builds.
     daeuniverse.url = "github:daeuniverse/flake.nix";
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     llm-agents.url = "github:numtide/llm-agents.nix";
     meta-rules-dat = {
       url = "github:MetaCubeX/meta-rules-dat/release";
@@ -129,6 +133,15 @@
           // {
             hostName = "racknerd";
             hostPath = ./hosts/racknerd;
+          }
+        );
+        azure = mkHost (
+          commonHostArgs
+          // {
+            username = "joe";
+            hostName = "azure";
+            hostPath = ./hosts/azure;
+            extraModules = [ inputs.disko.nixosModules.disko ];
           }
         );
         lowmem-installer = nixpkgs.lib.nixosSystem {

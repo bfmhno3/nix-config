@@ -1,11 +1,12 @@
 # nix-config
 
-Personal NixOS and Home Manager configuration with four exported hosts:
+Personal NixOS and Home Manager configuration with five exported hosts:
 
 - `thinkpad-t14s`: physical AMD laptop running niri with the Nyxuri theme. Source: `hosts/thinkpad-t14s`.
 - `test-vm`: headless disposable VM for validating the shared system and Home Manager cores. Source: `hosts/examples/test-vm`.
 - `wsl2`: personal WSL configuration for the `joe` user. Source: `hosts/wsl2`.
 - `racknerd`: relay VPS. Source: `hosts/racknerd`.
+- `azure`: Azure VM in Japan East, user `joe`. Source: `hosts/azure`; see [docs/azure.md](docs/azure.md).
 
 The physical host output is tied to its generated hardware configuration and must not be activated on other hardware. The WSL output is also personal configuration, not a generic anonymous example.
 
@@ -21,7 +22,7 @@ Desktops are kept as a library even when no host selects them: `myHome.desktop.n
 
 The root flake supports `x86_64-linux` and exposes:
 
-- NixOS configurations: `thinkpad-t14s`, `test-vm`, `wsl2`, `racknerd`
+- NixOS configurations: `thinkpad-t14s`, `test-vm`, `wsl2`, `racknerd`, `azure`
 - Packages: every recipe registered in `pkgs/default.nix`
 - A maintenance development shell with `treefmt`, `deadnix`, `nh`, and `statix`
 - The nixpkgs integration overlay as `overlays.default`

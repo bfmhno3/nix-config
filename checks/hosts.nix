@@ -7,6 +7,7 @@ let
     "thinkpad-t14s"
     "wsl2"
     "racknerd"
+    "azure"
     "test-vm"
   ];
   cacheMatches =
