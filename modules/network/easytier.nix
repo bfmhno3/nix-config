@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   myLib,
   ...
 }:
@@ -26,6 +27,7 @@ in
 
     services.easytier = {
       enable = true;
+      package = pkgs.unstable.easytier;
       instances.mesh = {
         environmentFiles = [ config.sops.templates."easytier.env".path ];
         settings = {
