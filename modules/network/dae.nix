@@ -102,6 +102,10 @@ let
       # and SSH to it stays usable.
       dip(198.44.31.116) -> direct
 
+      # Keep the Azure VM address direct so SSH to it stays on the lower-latency
+      # campus path.
+      dip(20.48.110.89) -> direct
+
       pname(NetworkManager, easytier-core) -> direct
 
       dip(224.0.0.0/3, 'ff00::/8') -> direct
