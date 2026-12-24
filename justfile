@@ -1,3 +1,6 @@
+# Remote deploys: just hosts <recipe>
+mod hosts
+
 # List recipes
 default:
     @just --list
@@ -30,10 +33,6 @@ build host=`hostname`:
 # Build and activate this machine's own configuration
 switch:
     nh os switch .
-
-# Run on the mainland build server: build racknerd there, then activate it over SSH
-deploy-racknerd:
-    nh os switch .#racknerd --target-host bfmhno3@198.44.31.116
 
 # Update all flake inputs, or only the named ones
 update *inputs:
