@@ -218,6 +218,26 @@
         "type": "github"
       }
     },
+    "nixos-hardware": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798198005,
+        "narHash": "sha256-t14xMSez8GbHLJc1ZN+X1s1xQcZmaor+Tbjhg5WeeJ0=",
+        "owner": "NixOS",
+        "repo": "nixos-hardware",
+        "rev": "59f3954e7d118fec6b5e002821e36bbf5d246bab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixos-hardware",
+        "type": "github"
+      }
+    },
     "nixos-images": {
       "inputs": {
         "nixos-stable": [
@@ -388,6 +408,22 @@
         "type": "github"
       }
     },
+    "r550-ros2": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798202354,
+        "narHash": "sha256-Z5q4XCkWUcZjPqHyBVqIBr6tu75mESP5SX9NvqRyStw=",
+        "owner": "bfmhno3",
+        "repo": "wheeltec-r550-ros2",
+        "rev": "08e6a8979517531e44eacc86bcbcbfffe7f29c14",
+        "type": "github"
+      },
+      "original": {
+        "owner": "bfmhno3",
+        "repo": "wheeltec-r550-ros2",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "daeuniverse": "daeuniverse",
@@ -396,12 +432,14 @@
         "llm-agents": "llm-agents",
         "luciole": "luciole",
         "meta-rules-dat": "meta-rules-dat",
+        "nixos-hardware": "nixos-hardware",
         "nixos-images": "nixos-images",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs_4",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nyxuri": "nyxuri",
         "oh-my-tmux": "oh-my-tmux",
+        "r550-ros2": "r550-ros2",
         "sops-nix": "sops-nix"
       }
     },

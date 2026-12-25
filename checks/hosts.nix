@@ -9,6 +9,7 @@ let
     "racknerd"
     "azure"
     "test-vm"
+    "rpi5"
   ];
   cacheMatches =
     name:

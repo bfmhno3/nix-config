@@ -13,6 +13,10 @@
       url = "github:MetaCubeX/meta-rules-dat/release";
       flake = false;
     };
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     oh-my-tmux = {
@@ -38,6 +42,10 @@
     };
     nyxuri = {
       url = "github:ech678/Nyxuri/main";
+      flake = false;
+    };
+    r550-ros2 = {
+      url = "github:bfmhno3/wheeltec-r550-ros2";
       flake = false;
     };
     luciole.url = "github:noctalia-dev/luciole/cachix";
@@ -142,6 +150,19 @@
             hostName = "azure";
             hostPath = ./hosts/azure;
             extraModules = [ inputs.disko.nixosModules.disko ];
+          }
+        );
+        rpi5 = mkHost (
+          commonHostArgs
+          // {
+            system = "aarch64-linux";
+            hostName = "rpi5";
+            hostPath = ./hosts/rpi5;
+            stateVersion = "26.11";
+            extraModules = [
+              inputs.nixos-hardware.nixosModules.raspberry-pi-5
+              "${nixpkgs}/nixos/modules/installer/sd-card/sd-image.nix"
+            ];
           }
         );
         lowmem-installer = nixpkgs.lib.nixosSystem {
