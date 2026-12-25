@@ -16,7 +16,7 @@ in
       google-drive-ocamlfuse
       obsidian
       typora
-      unstable.drawio
+      drawio
       unstable.freecad
       imhex
       inkscape
