@@ -15,6 +15,7 @@ on:
           - bbdown
           - cc-switch
           - cnki-cli
+          - misterdownloadmanager
           - mq
 
 permissions:
@@ -34,7 +35,7 @@ jobs:
       matrix:
         package: >-
           ${{ fromJSON((github.event_name != 'workflow_dispatch' || inputs.package == 'all')
-            && '["bbdown","cc-switch","cnki-cli","mq"]'
+            && '["bbdown","cc-switch","cnki-cli","misterdownloadmanager","mq"]'
             || format('[{0}]', toJSON(inputs.package))) }}
     steps:
       # Configure NIX_UPDATE_TOKEN (PAT or GitHub App token with contents:write

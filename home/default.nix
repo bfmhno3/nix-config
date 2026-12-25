@@ -13,6 +13,7 @@
     ./apps/productivity.nix
     ./apps/onlyoffice.nix
     ./apps/cc-switch.nix
+    ./apps/misterdownloadmanager.nix
     ./apps/sparkle.nix
     ./apps/codex-desktop.nix
     ./apps/zcode.nix
