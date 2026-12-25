@@ -55,6 +55,8 @@
   };
 
   boot.loader.efi.canTouchEfiVariables = true;
+  # Builds and deploys rpi5.
+  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
   services.fprintd.enable = true;
 

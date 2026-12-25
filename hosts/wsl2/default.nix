@@ -13,10 +13,15 @@
   };
   sops.age.keyFile = "/var/lib/sops-nix/key.txt";
 
+  # Builds and deploys rpi5.
+  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
+
   wsl = {
     enable = true;
     defaultUser = config.mySystem.core.base.username;
     docker-desktop.enable = true;
+    # Any binfmt registration drops the Windows handler unless it is registered again.
+    interop.register = true;
   };
 
   programs.nix-ld.enable = true;
