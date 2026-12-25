@@ -1,12 +1,13 @@
 # nix-config
 
-Personal NixOS and Home Manager configuration with five exported hosts:
+Personal NixOS and Home Manager configuration with six exported hosts:
 
 - `thinkpad-t14s`: physical AMD laptop running niri with the Nyxuri theme. Source: `hosts/thinkpad-t14s`.
 - `test-vm`: headless disposable VM for validating the shared system and Home Manager cores. Source: `hosts/examples/test-vm`.
 - `wsl2`: personal WSL configuration for the `joe` user. Source: `hosts/wsl2`.
 - `racknerd`: relay VPS. Source: `hosts/racknerd`.
 - `azure`: Azure VM in Japan East, user `joe`. Source: `hosts/azure`; see [docs/azure.md](docs/azure.md).
+- `rpi5`: Raspberry Pi 5 robot computer (`aarch64-linux`, microSD). Source: `hosts/rpi5`; see [docs/rpi5.md](docs/rpi5.md).
 
 The physical host output is tied to its generated hardware configuration and must not be activated on other hardware. The WSL output is also personal configuration, not a generic anonymous example.
 
@@ -20,9 +21,9 @@ The hosts and other devices share an EasyTier virtual LAN; see [docs/easytier.md
 
 Desktops are kept as a library even when no host selects them: `myHome.desktop.niri.themes = "ech678/Nyxuri"` and `myHome.desktop.hyprland.themes = "end-4/dots-hyprland"` each compose their own components.
 
-The root flake supports `x86_64-linux` and exposes:
+The root flake builds on `x86_64-linux` and exposes:
 
-- NixOS configurations: `thinkpad-t14s`, `test-vm`, `wsl2`, `racknerd`, `azure`
+- NixOS configurations: `thinkpad-t14s`, `test-vm`, `wsl2`, `racknerd`, `azure`, `rpi5`
 - Packages: every recipe registered in `pkgs/default.nix`
 - A maintenance development shell with `treefmt`, `deadnix`, `nh`, and `statix`
 - The nixpkgs integration overlay as `overlays.default`
