@@ -40,6 +40,15 @@ index a215c5a..bd97ac5 100755
  
  colornames=''
  colorstrings=''
+@@ -35,7 +34,7 @@ apply_kitty() {
+   fi
+   # Copy template
+   mkdir -p "$STATE_DIR"/user/generated/terminal
+-  cp "$SCRIPT_DIR/terminal/kitty-theme.conf" "$STATE_DIR"/user/generated/terminal/kitty-theme.conf
++  install -m644 "$SCRIPT_DIR/terminal/kitty-theme.conf" "$STATE_DIR"/user/generated/terminal/kitty-theme.conf
+   # Apply colors
+   for i in "${!colorlist[@]}"; do
+     sed -i "s/${colorlist[$i]} #/${colorvalues[$i]#\#}/g" "$STATE_DIR"/user/generated/terminal/kitty-theme.conf
 @@ -45,7 +44,7 @@ apply_kitty() {
    if ! pgrep -f kitty >/dev/null; then
      return
@@ -49,6 +58,15 @@ index a215c5a..bd97ac5 100755
  }
  
  apply_anyterm() {
+@@ -56,7 +55,7 @@ apply_anyterm() {
+   fi
+   # Copy template
+   mkdir -p "$STATE_DIR"/user/generated/terminal
+-  cp "$SCRIPT_DIR/terminal/sequences.txt" "$STATE_DIR"/user/generated/terminal/sequences.txt
++  install -m644 "$SCRIPT_DIR/terminal/sequences.txt" "$STATE_DIR"/user/generated/terminal/sequences.txt
+   # Apply colors
+   for i in "${!colorlist[@]}"; do
+     sed -i "s/${colorlist[$i]} #/${colorvalues[$i]#\#}/g" "$STATE_DIR"/user/generated/terminal/sequences.txt
 @@ -82,7 +81,7 @@ apply_term() {
  CONFIG_FILE="$XDG_CONFIG_HOME/illogical-impulse/config.json"
  if [ -f "$CONFIG_FILE" ]; then
