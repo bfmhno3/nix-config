@@ -8,7 +8,7 @@ let
   end4 = "end-4/dots-hyprland";
   nyxuri = "ech678/Nyxuri";
   themes = {
-    ${end4} = builtins.fromTOML (builtins.readFile ./themes/end-4/dots-hyprland/starship.toml);
+    ${end4} = import ./themes/end-4/dots-hyprland/starship.nix;
     ${nyxuri} = import ./themes/ech678/nyxuri/starship.nix;
   };
 in

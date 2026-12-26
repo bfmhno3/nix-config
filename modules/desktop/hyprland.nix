@@ -26,18 +26,19 @@ in
         };
       };
       displayManager.defaultSession = "hyprland";
+      # Quickshell reads the location for weather.
+      geoclue2.enable = true;
     };
     hardware.i2c.enable = true;
     programs.ydotool.enable = true;
-    environment.systemPackages = [ (pkgs.geoclue2.override { withDemoAgent = true; }) ];
     users.users.${username}.extraGroups = [
       "video"
       "input"
       "i2c"
       config.programs.ydotool.group
     ];
-    xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-hyprland ];
+    # The end-4 portals.conf routes FileChooser to the KDE portal.
+    xdg.portal.extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
     security.pam.services.hyprlock = { };
-    security.pam.services.swaylock = { };
   };
 }

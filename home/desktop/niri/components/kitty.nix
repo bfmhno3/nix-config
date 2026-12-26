@@ -6,7 +6,7 @@
 }:
 let
   cfg = config.myHome.desktop.niri.components.kitty;
-  terminals = config.myHome.desktop.hyprland.components.terminals;
+  end4 = config.myHome.desktop.hyprland.components.kitty;
   theme = "ech678/Nyxuri";
 in
 {
@@ -21,8 +21,8 @@ in
   config = lib.mkIf (cfg.enable && cfg.theme == theme) {
     assertions = [
       {
-        assertion = !(terminals.enable && terminals.theme == "end-4/dots-hyprland");
-        message = "Nyxuri kitty and end-4 terminals both manage ~/.config/kitty";
+        assertion = !(end4.enable && end4.theme == "end-4/dots-hyprland");
+        message = "Nyxuri kitty and end-4 kitty both manage ~/.config/kitty";
       }
     ];
     programs.kitty = {

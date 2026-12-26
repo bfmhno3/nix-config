@@ -1,87 +1,174 @@
 {
   config,
   lib,
-  myLib,
   pkgs,
   ...
 }:
 let
   cfg = config.myHome.desktop.hyprland.components.quickshell;
-  features = config.myHome.desktop.hyprland.components.services.features;
+  inherit (config.myHome.desktop.hyprland.components.hyprland) apps;
   theme = "end-4/dots-hyprland";
-  enabled = cfg.enable && cfg.theme == theme;
-  python = pkgs.python3.withPackages (
-    ps:
-    with ps;
-    [
-      build
-      pillow
-      setuptools-scm
-      wheel
-      pywayland
-      psutil
-      kde-material-you-colors
-      materialyoucolor
-      libsass
-      material-color-utilities
-      setproctitle
-      click
-      loguru
-      pycairo
-      pygobject3
-      tqdm
-      numpy
-      (opencv4.override { enableContrib = true; })
-    ]
-    ++ lib.optionals features.ai [
-      google-auth
-      requests
-    ]
-  );
-  assets = ../themes/end-4/dots-hyprland/quickshell;
-  staged = pkgs.runCommandLocal "end-4-dots-hyprland-quickshell" { } ''
-    cp -a ${assets}/. "$out"
-    chmod -R u+w "$out"
-    substituteInPlace "$out/.config/quickshell/ii/services/LatexRenderer.qml" \
-      --replace-fail 'property string microtexBinaryDir: "/opt/MicroTeX"' \
-      'property string microtexBinaryDir: "${pkgs.illogical-impulse-microtex}/libexec/MicroTeX"'
-  '';
-  declaredSettings = pkgs.writeText "illogical-impulse-declared-settings.json" (
-    builtins.toJSON cfg.settings
-  );
-  reconcile = myLib.reconcile { inherit config lib pkgs; };
+  json = pkgs.formats.json { };
+  declaredSettings = json.generate "illogical-impulse-settings.json" cfg.settings;
+  settingsFile = "${config.xdg.configHome}/illogical-impulse/config.json";
+  generated = "${config.xdg.stateHome}/quickshell/user/generated";
+  exec = command: "hl.exec_cmd(${lib.generators.toLua { } command})";
+  watchClipboard =
+    type:
+    exec "wl-paste --type ${type} --watch bash -c 'cliphist store && qs -c ii ipc call cliphistService update'";
+
+  featurePackages = with pkgs; {
+    audio = [
+      cava
+      easyeffects
+      ffmpeg
+      lxqt.pavucontrol-qt
+      playerctl
+      pulseaudio
+      wireplumber
+    ];
+    backlight = [
+      brightnessctl
+      ddcutil
+    ];
+    bluetooth = [ kdePackages.bluedevil ];
+    network = [
+      networkmanager
+      kdePackages.plasma-nm
+    ];
+    screenCapture = [
+      grim
+      hyprshot
+      imagemagick
+      slurp
+      swappy
+      # OCR runs every installed language, so the full set is slow.
+      (tesseract.override {
+        enableLanguages = [
+          "eng"
+          "chi_sim"
+        ];
+      })
+    ];
+    screenRecording = [
+      pulseaudio
+      slurp
+      wf-recorder
+    ];
+    onScreenKeyboard = [ wtype ];
+    musicRecognition = [
+      pulseaudio
+      songrec
+    ];
+    translation = [ translate-shell ];
+    wallpaper = [
+      ffmpeg
+      imagemagick
+      mpv
+      mpvpaper
+    ];
+  };
 in
 {
   options.myHome.desktop.hyprland.components.quickshell = {
-    enable = lib.mkEnableOption "repository-owned Quickshell configuration";
+    enable = lib.mkEnableOption "Illogical Impulse Quickshell desktop shell";
     theme = lib.mkOption {
       type = lib.types.nullOr (lib.types.enum [ theme ]);
       default = null;
     };
     settings = lib.mkOption {
-      type = lib.types.attrs;
+      inherit (json) type;
       default = { };
-      description = "Declared Illogical Impulse settings merged recursively over settings UI values";
+      description = "Illogical Impulse settings merged over the values saved by its settings UI on every activation";
     };
+    features = lib.mapAttrs (
+      name: _:
+      lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = "Whether to install the programs behind the ${name} feature; its UI is controlled through settings";
+      }
+    ) featurePackages;
   };
 
-  config = {
-    home.packages = lib.mkIf enabled (
-      with pkgs;
-      [
-        illogical-impulse-quickshell
-        illogical-impulse-microtex
-        python
+  config = lib.mkIf (cfg.enable && cfg.theme == theme) {
+    programs.quickshell = {
+      enable = true;
+      package = pkgs.illogical-impulse-quickshell;
+      configs.ii = "${pkgs.illogical-impulse}/share/quickshell/ii";
+    };
+    # Started by the compositor: a systemd restart would drop the lock screen and kill the applications launched from the shell.
+    wayland.windowManager.hyprland.settings.on = [
+      {
+        _args = [
+          "hyprland.start"
+          (lib.generators.mkLuaInline ''
+            function()
+              ${exec "gnome-keyring-daemon --start --components=secrets"}
+              ${exec "qs -c ii"}
+              ${watchClipboard "text"}
+              ${watchClipboard "image"}
+              ${lib.optionalString cfg.features.audio (exec "easyeffects --hide-window --service-mode")}
+              ${lib.optionalString cfg.features.wallpaper (
+                exec "bash ${generated}/hypr/scripts/__restore_video_wallpaper.sh"
+              )}
+            end'')
+        ];
+      }
+    ];
+
+    myHome.desktop.hyprland.components.quickshell.settings = {
+      appearance.fonts = {
+        monospace = lib.mkDefault "Maple Mono NF CN";
+        iconNerd = lib.mkDefault "Maple Mono NF CN";
+      };
+      apps.volumeMixer = lib.mkDefault apps.volumeMixer;
+    };
+    # The shell and switchwall.sh write this file, so Home Manager cannot link it.
+    home.activation.mergeIllogicalImpulseSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      if [[ -v DRY_RUN ]]; then
+        echo 'Would run mergeIllogicalImpulseSettings'
+      else
+        (
+          mkdir -p "$(dirname ${settingsFile})"
+          [[ -s ${settingsFile} ]] || echo '{}' > ${settingsFile}
+          tmp="$(mktemp ${settingsFile}.XXXXXX)"
+          trap 'rm -f "$tmp"' EXIT
+          ${lib.getExe pkgs.jq} -s '.[0] * .[1]' ${settingsFile} ${declaredSettings} > "$tmp"
+          chmod --reference=${settingsFile} "$tmp"
+          mv "$tmp" ${settingsFile}
+        )
+      fi
+    '';
+
+    fonts.fontconfig = {
+      enable = lib.mkDefault true;
+      subpixelRendering = lib.mkDefault "none";
+    };
+
+    home.packages =
+      (with pkgs; [
+        illogical-impulse
         bc
         cliphist
         curl
-        wget
-        ripgrep
+        file
+        glib
+        gnome-keyring
+        hyprpicker
+        hyprsunset
         jq
+        kdePackages.kdialog
+        libnotify
+        libqalculate
+        libsecret
+        procps
+        psmisc
+        upower
+        wl-clipboard
         xdg-user-dirs
         xdg-utils
-        yq-go
-        libqalculate
+
         google-sans-flex
         (google-fonts.override {
           fonts = [
@@ -92,96 +179,7 @@ in
         material-symbols
         rubik
         twemoji-color-font
-      ]
-    );
-    home.sessionVariables = lib.mkIf enabled {
-      ILLOGICAL_IMPULSE_VIRTUAL_ENV = "${config.xdg.stateHome}/quickshell/.venv";
-    };
-    home.activation = lib.mkMerge [
-      (reconcile {
-        name = "reconcileQuickshellTheme";
-        scope = "hyprland-theme";
-        component = "quickshell";
-        inherit enabled;
-        source = staged;
-        identity = "${theme}:${staged}";
-      })
-      {
-        configureQuickshellTheme = lib.mkIf enabled (
-          config.lib.dag.entryAfter [ "reconcileQuickshellTheme" ] ''
-            if [[ -v DRY_RUN ]]; then
-              echo 'Would run configureQuickshellTheme'
-            else
-              (
-            set -eu
-
-            config_home="''${XDG_CONFIG_HOME:-$HOME/.config}"
-            state_home="''${XDG_STATE_HOME:-$HOME/.local/state}"
-            ${pkgs.coreutils}/bin/mkdir -p "$config_home/illogical-impulse" "$state_home/quickshell"
-
-            settings="$config_home/illogical-impulse/config.json"
-            if [ ! -e "$settings" ]; then
-              printf '{}\n' > "$settings"
-            fi
-            ${pkgs.jq}/bin/jq -e . "$settings" > /dev/null
-            settings_tmp="$(${pkgs.coreutils}/bin/mktemp "$settings.tmp.XXXXXX")"
-            trap '${pkgs.coreutils}/bin/rm -f "$settings_tmp"' EXIT
-            ${pkgs.jq}/bin/jq -s '.[0] * .[1]' "$settings" ${declaredSettings} > "$settings_tmp"
-            ${pkgs.coreutils}/bin/chmod --reference="$settings" "$settings_tmp"
-            ${pkgs.coreutils}/bin/mv "$settings_tmp" "$settings"
-            trap - EXIT
-
-            venv="$state_home/quickshell/.venv"
-            if [ -L "$venv" ]; then
-              ${pkgs.coreutils}/bin/rm "$venv"
-            fi
-            ${pkgs.coreutils}/bin/mkdir -p "$venv/bin"
-            ${pkgs.coreutils}/bin/rm -f "$venv/bin/activate" "$venv/pyvenv.cfg"
-            ${pkgs.coreutils}/bin/ln -sfn ${python}/bin/python "$venv/bin/python"
-            ${pkgs.coreutils}/bin/ln -sfn ${python}/bin/python3 "$venv/bin/python3"
-            cat > "$venv/bin/activate" <<EOF
-            _ILLOGICAL_IMPULSE_OLD_PATH="\$PATH"
-            export VIRTUAL_ENV="$venv"
-            export PATH="$venv/bin:\$PATH"
-            deactivate() {
-              PATH="\$_ILLOGICAL_IMPULSE_OLD_PATH"
-              export PATH
-              unset VIRTUAL_ENV _ILLOGICAL_IMPULSE_OLD_PATH
-              unset -f deactivate 2>/dev/null || true
-            }
-            EOF
-
-            kitty_theme="$state_home/quickshell/user/generated/terminal/kitty-theme.conf"
-            if [ -f "$kitty_theme" ] && ${pkgs.gnugrep}/bin/grep -q '#$' "$kitty_theme"; then
-              cat > "$kitty_theme" <<'KITTY'
-            background #1E1E2E
-            foreground #CDD6F4
-            cursor #F5E0DC
-            selection_background #585B70
-            selection_foreground #CDD6F4
-            color0 #45475A
-            color1 #F38BA8
-            color2 #A6E3A1
-            color3 #F9E2AF
-            color4 #89B4FA
-            color5 #F5C2E7
-            color6 #94E2D5
-            color7 #BAC2DE
-            color8 #585B70
-            color9 #F38BA8
-            color10 #A6E3A1
-            color11 #F9E2AF
-            color12 #89B4FA
-            color13 #F5C2E7
-            color14 #94E2D5
-            color15 #A6ADC8
-            KITTY
-            fi
-              )
-            fi
-          ''
-        );
-      }
-    ];
+      ])
+      ++ lib.concatLists (lib.mapAttrsToList (name: lib.optionals cfg.features.${name}) featurePackages);
   };
 }

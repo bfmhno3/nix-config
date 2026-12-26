@@ -2,9 +2,11 @@
 
 ## Illogical Impulse
 
-The vendored Illogical Impulse content under `home/desktop/hyprland/themes/end-4/dots-hyprland` originates from <https://github.com/end-4/dots-hyprland> at upstream revision `cbd6bd02f80547431d0e68b095f1d3ae4aeab201`.
+The Illogical Impulse desktop comes from <https://github.com/end-4/dots-hyprland> at upstream revision `cbd6bd02f80547431d0e68b095f1d3ae4aeab201`. `pkgs/illogical-impulse.nix` fetches the Quickshell shell, scripts, and color templates and applies `patches/illogical-impulse-nix-store.patch`. The rest is a Nix translation: `home/desktop/hyprland/themes/end-4/dots-hyprland`, `home/core/themes/end-4/dots-hyprland`, and the components under `home/desktop/hyprland/components`.
 
-The content has been trimmed and reorganized for this repository. `home/desktop/hyprland/themes/end-4/dots-hyprland/LICENSE` and licenses nested below that directory continue to apply to their corresponding third-party content. The root `LICENSE` MIT declaration does not cover this vendored subtree.
+To update, review `https://github.com/end-4/dots-hyprland/compare/cbd6bd02f80547431d0e68b095f1d3ae4aeab201...main`, port the relevant changes under `dots` outside `dots/.config/quickshell/ii`, and replace the revision here and the revision, hash, and version in `pkgs/illogical-impulse.nix`.
+
+Illogical Impulse is licensed under GPL-3.0; `home/desktop/hyprland/themes/end-4/dots-hyprland/LICENSE` applies to these files. The root `LICENSE` MIT declaration does not cover them.
 
 ## Nyxuri
 

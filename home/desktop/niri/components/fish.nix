@@ -6,7 +6,7 @@
 }:
 let
   cfg = config.myHome.desktop.niri.components.fish;
-  shell = config.myHome.desktop.hyprland.components.shell;
+  end4 = config.myHome.desktop.hyprland.components.fish;
   theme = "ech678/Nyxuri";
 in
 {
@@ -21,8 +21,8 @@ in
   config = lib.mkIf (cfg.enable && cfg.theme == theme) {
     assertions = [
       {
-        assertion = !(shell.enable && shell.theme == "end-4/dots-hyprland");
-        message = "Nyxuri fish and end-4 shell both manage ~/.config/fish";
+        assertion = !(end4.enable && end4.theme == "end-4/dots-hyprland");
+        message = "Nyxuri fish and end-4 fish both manage ~/.config/fish";
       }
     ];
     programs.fish = {
@@ -124,8 +124,6 @@ in
         '';
       };
     };
-    # Replaces a file left by the end-4 shell component during a desktop switch.
-    xdg.configFile."fish/config.fish".force = true;
     home.packages =
       lib.optionals (!config.myHome.core.packages.enable) [
         pkgs.fzf

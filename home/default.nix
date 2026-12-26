@@ -22,11 +22,16 @@
     ./desktop/hyprland
     ./desktop/hyprland/components/hyprland.nix
     ./desktop/hyprland/components/quickshell.nix
-    ./desktop/hyprland/components/appearance.nix
-    ./desktop/hyprland/components/terminals.nix
-    ./desktop/hyprland/components/shell.nix
-    ./desktop/hyprland/components/applications.nix
-    ./desktop/hyprland/components/services.nix
+    ./desktop/hyprland/components/matugen.nix
+    ./desktop/hyprland/components/kde.nix
+    ./desktop/hyprland/components/kitty.nix
+    ./desktop/hyprland/components/fish.nix
+    ./desktop/hyprland/components/fuzzel.nix
+    ./desktop/hyprland/components/wlogout.nix
+    ./desktop/hyprland/components/hypridle.nix
+    ./desktop/hyprland/components/hyprlock.nix
+    ./desktop/hyprland/components/portal.nix
+    ./desktop/hyprland/components/konsole.nix
     ./desktop/niri
     ./desktop/niri/components/niri.nix
     ./desktop/niri/components/noctalia.nix
