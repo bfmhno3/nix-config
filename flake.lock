@@ -169,11 +169,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798172209,
-        "narHash": "sha256-4WKyfu5aLJGqMKK+vbMgpmVFUO0HDix5ifz749SpQ00=",
+        "lastModified": 1798278433,
+        "narHash": "sha256-Kkm+fvNEN2YD9tlV47km9i1/Z8gh3kL16UU4VViWo8A=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "5e4913b73623c8c07ac9a52f55744527f7d4e636",
+        "rev": "45e671b5e57bf058ad326399fb0d4ce017494d03",
         "type": "github"
       },
       "original": {
@@ -187,11 +187,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1798212213,
-        "narHash": "sha256-Ru+nD5mcuKYPU0VH/wMdgRP/fNuGmeDc6q9Xju9Yzmw=",
+        "lastModified": 1798255337,
+        "narHash": "sha256-FaQpzcTto38SpXL+nk+0UaopqLKWkeVrcOqocaT6X+Q=",
         "owner": "noctalia-dev",
         "repo": "luciole",
-        "rev": "d9ef27cf89edd61525bf51d146001c3183762268",
+        "rev": "868397dbc46871925cf61e6501437ea791fab099",
         "type": "github"
       },
       "original": {
@@ -204,11 +204,11 @@
     "meta-rules-dat": {
       "flake": false,
       "locked": {
-        "lastModified": 1798166590,
-        "narHash": "sha256-eJvDyAlgcTxYtKHLLewjgh/hBgEltvna/tP0eGrhkT0=",
+        "lastModified": 1798252262,
+        "narHash": "sha256-2k7wlCDkXhCCUebik/OeTQE0BNBxFtgv8Zr87AMep6Y=",
         "owner": "MetaCubeX",
         "repo": "meta-rules-dat",
-        "rev": "0e965f09d1cf93ef249de5ac9e5ddc0668388409",
+        "rev": "401afc32425fd96507007ce5ec3fd440a4566535",
         "type": "github"
       },
       "original": {
