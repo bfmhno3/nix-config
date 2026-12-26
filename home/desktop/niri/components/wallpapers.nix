@@ -2,19 +2,11 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }:
 let
   cfg = config.myHome.desktop.niri.components.wallpapers;
   theme = "ech678/Nyxuri";
-  wallpaperDir = "${config.xdg.userDirs.pictures}/Wallpapers";
-  staged = pkgs.runCommandLocal "nyxuri-wallpapers" { } ''
-    mkdir -p "$out"
-    cp -r ${inputs.nyxuri}/plugins/wallpapers/. "$out/"
-    chmod -R u+w "$out"
-    rm -rf "$out/manifest.toml" "$out/hooks"
-  '';
 in
 {
   options.myHome.desktop.niri.components.wallpapers = {
@@ -26,15 +18,13 @@ in
   };
 
   config = lib.mkIf (cfg.enable && cfg.theme == theme) {
-    home.activation.installNyxuriWallpapers = config.lib.dag.entryAfter [ "linkGeneration" ] ''
-      if [[ -v DRY_RUN ]]; then
-        echo 'Would run installNyxuriWallpapers'
-      else
-        (
-          ${pkgs.coreutils}/bin/mkdir -p "${wallpaperDir}/video"
-          ${pkgs.coreutils}/bin/cp --update=none --no-preserve=mode ${staged}/* "${wallpaperDir}/"
-        )
-      fi
-    '';
+    home.file."${config.xdg.userDirs.pictures}/Wallpapers/lawson_fuji.webp" = {
+      source = pkgs.fetchurl {
+        url = "https://raw.githubusercontent.com/ech678/Nyxuri/0c95db1e773a85eeea9deec16dbafdf981e4c421/plugins/wallpapers/lawson_fuji.webp";
+        hash = "sha256-cU2ct9a7Cjw201phBKrTd1MM/8MWfGZUvaTlFRehkLo=";
+      };
+      # Replaces the copy installed by the former activation script.
+      force = true;
+    };
   };
 }

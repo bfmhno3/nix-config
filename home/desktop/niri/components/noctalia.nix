@@ -1,120 +1,102 @@
 {
   config,
   lib,
-  myLib,
   pkgs,
-  inputs,
   ...
 }:
 let
   cfg = config.myHome.desktop.niri.components.noctalia;
-  nyxmellow = config.myHome.desktop.niri.components.nyxmellow;
+  inherit (config.myHome.desktop.niri.components) kitty niri nyxmellow;
   theme = "ech678/Nyxuri";
   enabled = cfg.enable && cfg.theme == theme;
-  nyxmellowEnabled = nyxmellow.enable && nyxmellow.theme == theme;
-  src = "${inputs.nyxuri}/plugins/noctalia";
-  themeSrc = "${inputs.nyxuri}/plugins/theme";
+  uses = component: component.enable && component.theme == theme;
+  assets = ../themes/ech678/nyxuri;
+  templates = assets + "/templates";
+  inherit (config.xdg) configHome dataHome;
 
-  nyxuriCli =
-    pkgs.runCommandLocal "nyxuri-cli"
-      {
-        nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
-      }
-      ''
-        mkdir -p "$out/share/nyxuri" "$out/bin"
-        cp -r ${inputs.nyxuri}/nyxuri ${inputs.nyxuri}/plugins ${inputs.nyxuri}/CHANGELOG.md "$out/share/nyxuri/"
-        chmod -R u+w "$out/share/nyxuri"
-        touch "$out/share/nyxuri/.system-install"
-        substituteInPlace "$out/share/nyxuri/nyxuri/launcher.sh" \
-          --replace-fail '#!/usr/bin/env bash' '#!${pkgs.bash}/bin/bash' \
-          --replace-fail 'exec python3 ' 'exec ${pkgs.python3}/bin/python3 '
-        chmod 0755 "$out/share/nyxuri/nyxuri/launcher.sh"
-        makeBinaryWrapper "$out/share/nyxuri/nyxuri/launcher.sh" "$out/bin/nyxuri" \
-          --prefix PATH : ${
-            lib.makeBinPath [
-              pkgs.coreutils
-              pkgs.glib
-              pkgs.niri
-              pkgs.noctalia
-              pkgs.procps
-              pkgs.systemd
-              pkgs.xdg-user-dirs
-            ]
-          } \
-          --prefix XDG_DATA_DIRS : "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}"
+  # Noctalia's sync_color_scheme covers the portal color scheme; GTK 3 and Chromium also need these.
+  syncGtkTheme = lib.getExe (
+    pkgs.writeShellApplication {
+      name = "nyxuri-sync-gtk-theme";
+      runtimeInputs = [
+        pkgs.coreutils
+        pkgs.crudini
+        pkgs.dconf
+      ];
+      text = ''
+        if [[ $NOCTALIA_THEME_MODE == light ]]; then
+          theme=adw-gtk3 dark=false
+        else
+          theme=adw-gtk3-dark dark=true
+        fi
+        dconf write /org/gnome/desktop/interface/gtk-theme "'$theme'"
+        for version in gtk-3.0 gtk-4.0; do
+          mkdir -p "${configHome}/$version"
+          crudini --set "${configHome}/$version/settings.ini" Settings gtk-theme-name "$theme"
+          crudini --set "${configHome}/$version/settings.ini" Settings gtk-application-prefer-dark-theme "$dark"
+        done
       '';
-
-  upstream = lib.importTOML "${src}/noctalia-config.toml";
-  wallpaperDir = "${config.xdg.userDirs.pictures}/Wallpapers";
-  replaceHome = lib.replaceStrings [ "/home/user" ] [ config.home.homeDirectory ];
-  # NyxMellow template inputs exist only when the NyxMellow component installs them.
-  userTemplates =
-    lib.mapAttrs
-      (
-        _: t:
-        t
-        // {
-          input_path = replaceHome t.input_path;
-          output_path = replaceHome t.output_path;
-        }
-      )
-      (
-        lib.filterAttrs (
-          n: _: (nyxmellowEnabled || !lib.hasPrefix "nyxmellow_" n) && n != "nyxuri_mango"
-        ) upstream.theme.templates.user
-      );
-  base = upstream // {
-    hooks =
-      assert lib.assertMsg (
-        upstream.hooks.theme_mode_changed == "nyxuri theme sync"
-      ) "Nyxuri theme hook changed upstream; review noctalia.nix";
-      upstream.hooks // { theme_mode_changed = "${nyxuriCli}/bin/nyxuri theme sync"; };
-    theme = upstream.theme // {
-      templates = upstream.theme.templates // {
-        builtin_ids =
-          upstream.theme.templates.builtin_ids ++ lib.optional config.myHome.apps.luciole.enable "luciole";
-        user = userTemplates;
-      };
-    };
-    wallpaper = upstream.wallpaper // {
-      directory = wallpaperDir;
-    };
-    plugin_settings = upstream.plugin_settings // {
-      "noctalia/mpvpaper" = upstream.plugin_settings."noctalia/mpvpaper" // {
-        video_directory = "${wallpaperDir}/video";
-      };
-    };
-  };
-  configFile = (pkgs.formats.toml { }).generate "noctalia-config.toml" (
-    lib.recursiveUpdate base cfg.settings
+    }
   );
 
-  staged = pkgs.runCommandLocal "nyxuri-noctalia" { } ''
-    d="$out/source/.config/noctalia"
-    t="$out/source/.config/nyxuri/templates"
-    s="$out/seed/.config/noctalia"
-    mkdir -p "$d" "$t" "$s/tools"
-    cp -r ${src}/. "$d"
-    cp ${themeSrc}/gtk-3.0.css ${themeSrc}/gtk-4.0.css ${themeSrc}/niri-glow-material-you.kdl ${themeSrc}/palette.toml "$t/"
-    chmod -R u+w "$out"
-    rm -rf "$d/manifest.toml" "$d/README.md" "$d/hooks"
-    cp ${configFile} "$d/noctalia-config.toml"
-
-    substituteInPlace "$d/wallpaper-hook.sh" "$d/mpvpaper-sync.sh" \
-      --replace-fail '#!/bin/bash' '#!/usr/bin/env bash'
-    substituteInPlace "$d/tools/orbit-launcher.py" "$d/tools/wallpaper-picker.py" \
-      --replace-fail '#!/usr/bin/env python3' '#!${pkgs.nyxuri-python}/bin/python3'
-
-    mv "$d/tools/orbit-items__custom__.toml" "$s/tools/"
-    ${lib.optionalString (cfg.orbitItems != null) ''
-      cp ${pkgs.writeText "orbit-items__custom__.toml" cfg.orbitItems} "$d/tools/orbit-items__custom__.toml"
-      rm "$s/tools/orbit-items__custom__.toml"
-    ''}
-
-    chmod 0755 "$d/wallpaper-hook.sh" "$d/mpvpaper-sync.sh" "$d"/tools/*.py
-  '';
-  reconcile = myLib.reconcile { inherit config lib pkgs; };
-  noctaliaBin = "${pkgs.noctalia}/bin/noctalia";
+  niriGlow = pkgs.writeText "niri-glow-material-you.kdl" (
+    lib.hm.generators.toKDL { } {
+      layout = {
+        focus-ring = {
+          active-color = "{{ colors.primary.default.hex }}";
+          urgent-color = "{{ colors.error.default.hex }}";
+        };
+        shadow.color = "{{ colors.primary.default.hex }}95";
+        tab-indicator = {
+          active-color = "{{ colors.primary.default.hex }}";
+          inactive-color = "{{ colors.primary_container.default.hex }}";
+          urgent-color = "{{ colors.error.default.hex }}";
+        };
+        insert-hint.color = "{{ colors.primary.default.hex }}80";
+      };
+    }
+  );
+  nyxmellowTemplate = file: {
+    input_path = "${templates}/nyxmellow/${file}";
+    output_path = "${dataHome}/fcitx5/themes/nyxmellow/${file}";
+  };
+  userTemplates = {
+    nyxuri_gtk3 = {
+      input_path = "${templates}/gtk-3.0.css";
+      output_path = "${configHome}/gtk-3.0/gtk.css";
+    };
+    nyxuri_gtk4 = {
+      input_path = "${templates}/gtk-4.0.css";
+      output_path = "${configHome}/gtk-4.0/gtk.css";
+    };
+  }
+  // lib.optionalAttrs (uses kitty) {
+    # The built-in kitty template edits kitty.conf, which Home Manager owns.
+    nyxuri_kitty = {
+      input_path = "${pkgs.noctalia}/share/noctalia/assets/templates/kitty/kitty.conf";
+      output_path = "${configHome}/kitty/themes/nyxuri.conf";
+      post_hook = "${pkgs.procps}/bin/pkill -USR1 kitty || true";
+    };
+  }
+  // lib.optionalAttrs (uses niri && niri.glow == "glow-material-you") {
+    nyxuri_niri_glow = {
+      input_path = "${niriGlow}";
+      output_path = "${configHome}/niri/colors.kdl";
+    };
+  }
+  // lib.optionalAttrs (uses nyxmellow) {
+    nyxmellow_theme = nyxmellowTemplate "theme.conf";
+    nyxmellow_panel = nyxmellowTemplate "panel.svg";
+    nyxmellow_highlight = nyxmellowTemplate "highlight.svg" // {
+      post_hook = "${pkgs.systemd}/bin/busctl --user --auto-start=no call org.fcitx.Fcitx5 /controller org.fcitx.Fcitx.Controller1 ReloadAddonConfig s classicui >/dev/null 2>&1 || true";
+    };
+  };
+  indexed = lib.listToAttrs (
+    lib.imap0 (index: name: lib.nameValuePair name (userTemplates.${name} // { inherit index; })) (
+      builtins.attrNames userTemplates
+    )
+  );
+  noctaliaBin = lib.getExe pkgs.noctalia;
 in
 {
   options.myHome.desktop.niri.components.noctalia = {
@@ -123,69 +105,41 @@ in
       type = lib.types.nullOr (lib.types.enum [ theme ]);
       default = null;
     };
-    settings = lib.mkOption {
-      type = lib.types.attrs;
-      default = { };
-      description = "Noctalia settings merged recursively over the Nyxuri noctalia-config.toml";
-    };
-    orbitItems = lib.mkOption {
-      type = lib.types.nullOr lib.types.lines;
-      default = null;
-      description = "Orbit tools/orbit-items__custom__.toml; null keeps the local file";
-    };
   };
 
-  config = {
-    home.packages = lib.mkIf enabled (
-      with pkgs;
-      [
-        noctalia
-        nyxuriCli
-        adw-gtk3
-        glib
-        ffmpeg
-        inotify-tools
-        jq
-        mpvpaper
-        libnotify
-      ]
-    );
-    home.activation = lib.mkMerge [
-      (reconcile {
-        name = "reconcileNyxuriNoctalia";
-        scope = "nyxuri";
-        component = "noctalia";
-        inherit enabled;
-        source = "${staged}/source";
-        seed = "${staged}/seed";
-        identity = "${theme}:${staged}";
-      })
-      {
-        # Reconcile overwrites Noctalia's in-place kitty and starship palette edits; re-render them in a running session.
-        refreshNyxuriTemplates = lib.mkIf enabled (
-          config.lib.dag.entryAfter
-            [
-              "linkGeneration"
-              "reconcileNyxuriNiri"
-              "reconcileNyxuriNoctalia"
-              "reconcileNyxuriKitty"
-              "reconcileNyxuriStarship"
-            ]
-            ''
-              if [[ -v DRY_RUN ]]; then
-                echo 'Would run refreshNyxuriTemplates'
-              else
-                (
-                  export XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(${pkgs.coreutils}/bin/id -u)}"
-                  if ${noctaliaBin} msg status >/dev/null 2>&1; then
-                    ${noctaliaBin} msg config-reload >/dev/null 2>&1 || true
-                    ${noctaliaBin} msg templates-apply >/dev/null 2>&1 || true
-                  fi
-                )
-              fi
-            ''
-        );
-      }
+  config = lib.mkIf enabled {
+    programs.noctalia = {
+      enable = true;
+      settings = lib.mkMerge [
+        (lib.mapAttrsRecursive (_: lib.mkDefault) (import (assets + "/noctalia.nix")))
+        {
+          hooks.theme_mode_changed = lib.mkDefault syncGtkTheme;
+          theme.sync_color_scheme = lib.mkDefault true;
+          theme.templates = {
+            builtin_ids = lib.mkDefault ([ "qt" ] ++ lib.optional config.myHome.apps.luciole.enable "luciole");
+            community_ids = lib.mkDefault [ ];
+            user = indexed;
+          };
+          wallpaper.directory = lib.mkDefault "${config.xdg.userDirs.pictures}/Wallpapers";
+        }
+      ];
+    };
+    home.packages = [
+      pkgs.adw-gtk3
+      pkgs.libnotify
     ];
+    home.activation.refreshNyxuriTemplates = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      if [[ -v DRY_RUN ]]; then
+        echo 'Would run refreshNyxuriTemplates'
+      else
+        (
+          export XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(${pkgs.coreutils}/bin/id -u)}"
+          if ${noctaliaBin} msg status >/dev/null 2>&1; then
+            ${noctaliaBin} msg config-reload >/dev/null 2>&1 || true
+            ${noctaliaBin} msg templates-apply >/dev/null 2>&1 || true
+          fi
+        )
+      fi
+    '';
   };
 }

@@ -1,31 +1,13 @@
 {
   config,
   lib,
-  inputs,
   osConfig,
   ...
 }:
 let
   cfg = config.myHome.desktop.niri.components.portal;
   theme = "ech678/Nyxuri";
-  src = "${inputs.nyxuri}/plugins/xdg-desktop-portal";
   luciole = config.myHome.apps.luciole.enable;
-  route =
-    file:
-    let
-      upstream = builtins.readFile "${src}/${file}";
-      gnome = "org.freedesktop.impl.portal.FileChooser=gnome;gtk;";
-    in
-    if luciole then
-      assert lib.assertMsg (lib.hasInfix gnome upstream)
-        "Nyxuri ${file} FileChooser route changed upstream; review portal.nix";
-      {
-        text =
-          lib.replaceStrings [ gnome ] [ "org.freedesktop.impl.portal.FileChooser=luciole;gtk;" ]
-            upstream;
-      }
-    else
-      { source = "${src}/${file}"; };
 in
 {
   options.myHome.desktop.niri.components.portal = {
@@ -43,9 +25,16 @@ in
         message = "Nyxuri Luciole FileChooser requires mySystem.desktop.luciole.enable";
       }
     ];
-    xdg.configFile = {
-      "xdg-desktop-portal/portals.conf" = route "portals.conf";
-      "xdg-desktop-portal/niri-portals.conf" = route "niri-portals.conf";
+    # Home Manager's xdg.portal would hide the portals installed by NixOS, so only the routing is written here.
+    xdg.configFile."xdg-desktop-portal/niri-portals.conf".text = lib.generators.toINI { } {
+      preferred = {
+        default = "gnome;gtk;";
+        "org.freedesktop.impl.portal.Settings" = "gtk;";
+        "org.freedesktop.impl.portal.Access" = "gtk;";
+        "org.freedesktop.impl.portal.Notification" = "gtk;";
+        "org.freedesktop.impl.portal.FileChooser" = if luciole then "luciole;gtk;" else "gnome;gtk;";
+        "org.freedesktop.impl.portal.Secret" = "gnome-keyring;";
+      };
     };
   };
 }

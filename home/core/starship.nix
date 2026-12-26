@@ -1,22 +1,16 @@
 {
   config,
   lib,
-  myLib,
-  pkgs,
-  inputs,
   ...
 }:
 let
   cfg = config.myHome.core.starship;
   end4 = "end-4/dots-hyprland";
   nyxuri = "ech678/Nyxuri";
-  themeSettings = builtins.fromTOML (builtins.readFile ./themes/end-4/dots-hyprland/starship.toml);
-  # Noctalia's starship template writes a palette block into $STARSHIP_CONFIG, so the file must be writable.
-  staged = pkgs.runCommandLocal "nyxuri-starship" { } ''
-    mkdir -p "$out/.config"
-    cp ${inputs.nyxuri}/plugins/starship/starship.toml "$out/.config/starship.toml"
-  '';
-  reconcile = myLib.reconcile { inherit config lib pkgs; };
+  themes = {
+    ${end4} = builtins.fromTOML (builtins.readFile ./themes/end-4/dots-hyprland/starship.toml);
+    ${nyxuri} = import ./themes/ech678/nyxuri/starship.nix;
+  };
 in
 {
   options.myHome.core.starship = {
@@ -32,33 +26,17 @@ in
     };
   };
 
-  config = lib.mkMerge [
-    (lib.mkIf cfg.enable {
-      programs.starship = {
-        enable = lib.mkForce true;
-        settings = lib.mkIf (cfg.theme != nyxuri) (
-          {
-            add_newline = false;
-            aws.disabled = true;
-            gcloud.disabled = true;
-            line_break.disabled = true;
-          }
-          // lib.optionalAttrs (cfg.theme == end4) themeSettings
-        );
-      };
-      home.file = lib.mkIf (cfg.theme != nyxuri) {
-        ${config.programs.starship.configPath}.force = true;
-      };
-    })
-    {
-      home.activation = reconcile {
-        name = "reconcileNyxuriStarship";
-        scope = "nyxuri";
-        component = "starship";
-        enabled = cfg.enable && cfg.theme == nyxuri;
-        source = staged;
-        identity = "${nyxuri}:${staged}";
-      };
-    }
-  ];
+  config = lib.mkIf cfg.enable {
+    programs.starship = {
+      enable = lib.mkForce true;
+      settings = {
+        add_newline = false;
+        aws.disabled = true;
+        gcloud.disabled = true;
+        line_break.disabled = true;
+      }
+      // themes.${toString cfg.theme} or { };
+    };
+    home.file.${config.programs.starship.configPath}.force = true;
+  };
 }

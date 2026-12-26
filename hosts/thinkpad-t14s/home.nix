@@ -1,4 +1,17 @@
 {
+  programs.noctalia.settings = {
+    # Reaches the external monitor, which has no kernel backlight.
+    brightness.enable_ddcutil = true;
+    theme.templates.builtin_ids = [
+      "btop"
+      "gtk3"
+      "gtk4"
+      "luciole"
+      "niri"
+      "qt"
+    ];
+  };
+
   myHome = {
     core.enable = true;
 

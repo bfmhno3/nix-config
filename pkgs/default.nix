@@ -16,7 +16,6 @@
   meta-rules-dat = pkgs.callPackage ./meta-rules-dat.nix { inherit metaRulesSrc; };
   misterdownloadmanager = pkgs.callPackage ./misterdownloadmanager.nix { };
   mq = pkgs.callPackage ./mq.nix { };
-  nyxuri-python = pkgs.callPackage ./nyxuri-python.nix { };
   windows-chinese-fonts = pkgs.callPackage ./windows-chinese-fonts.nix { };
   grub2-theme = pkgs.callPackage ./grub2-theme.nix {
     theme = "tela";

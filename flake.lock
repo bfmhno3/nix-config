@@ -375,23 +375,6 @@
         "type": "github"
       }
     },
-    "nyxuri": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797737150,
-        "narHash": "sha256-xP959G7FZ6yiLAClnsTW7Pd6vv9C/nKDdBr+zYfWKP4=",
-        "owner": "ech678",
-        "repo": "Nyxuri",
-        "rev": "53ce6643d8c718e410f75944f449da9560e92cea",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ech678",
-        "ref": "main",
-        "repo": "Nyxuri",
-        "type": "github"
-      }
-    },
     "oh-my-tmux": {
       "flake": false,
       "locked": {
@@ -437,7 +420,6 @@
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs_4",
         "nixpkgs-unstable": "nixpkgs-unstable",
-        "nyxuri": "nyxuri",
         "oh-my-tmux": "oh-my-tmux",
         "r550-ros2": "r550-ros2",
         "sops-nix": "sops-nix"

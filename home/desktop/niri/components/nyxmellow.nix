@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  inputs,
   ...
 }:
 let
@@ -33,9 +32,7 @@ in
         message = "NyxMellow requires components.noctalia";
       }
     ];
-    # Noctalia renders the theme files into the writable parent directory.
-    xdg.dataFile."fcitx5/themes/nyxmellow/templates".source =
-      "${inputs.nyxuri}/plugins/fcitx5-rime/hooks/skin/templates";
+    # The Noctalia component renders the theme files.
     i18n.inputMethod.fcitx5.settings.addons.classicui.globalSection = {
       Theme = "nyxmellow";
       DarkTheme = "nyxmellow";

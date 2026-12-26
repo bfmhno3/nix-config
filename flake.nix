@@ -40,10 +40,6 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nyxuri = {
-      url = "github:ech678/Nyxuri/main";
-      flake = false;
-    };
     r550-ros2 = {
       url = "github:bfmhno3/wheeltec-r550-ros2";
       flake = false;

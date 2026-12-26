@@ -1,10 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  inputs,
-  ...
-}:
+{ config, lib, ... }:
 let
   cfg = config.myHome.desktop.niri.components.fastfetch;
   theme = "ech678/Nyxuri";
@@ -19,7 +13,10 @@ in
   };
 
   config = lib.mkIf (cfg.enable && cfg.theme == theme) {
-    xdg.configFile."fastfetch/config.jsonc".source = "${inputs.nyxuri}/plugins/fastfetch/config.jsonc";
-    home.packages = lib.optional (!config.myHome.core.packages.enable) pkgs.fastfetch;
+    programs.fastfetch = {
+      enable = true;
+      package = lib.mkIf config.myHome.core.packages.enable null;
+      settings = import ../themes/ech678/nyxuri/fastfetch.nix;
+    };
   };
 }
