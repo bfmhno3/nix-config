@@ -31,7 +31,7 @@ The root flake builds on `x86_64-linux` and exposes:
 Packages that the stable nixpkgs branch has not caught up with come from the `nixpkgs-unstable` input and are selectable in any system or Home Manager module as `pkgs.unstable.<attribute>`, for example `pkgs.unstable.vscode` in `home/dev/`. Packages from `numtide/llm-agents.nix` are exposed as `pkgs.llm-agents.<attribute>` via `overlays/llm-agents.nix`. `overlays.default` keeps exposing repository packages only; `overlays/unstable.nix` and `overlays/llm-agents.nix` provide those attributes.
 
 ```text
-lib/                      lightweight shared helpers (mkHost, reconcile)
+lib/                      lightweight shared helpers (mkHost)
 modules/default.nix       explicit NixOS option registry
 modules/core/             selectable shared system core
 modules/desktop/          reusable desktop services
