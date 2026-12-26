@@ -7,6 +7,9 @@
   fcitx5-themes-candlelight = pkgs.callPackage ./fcitx5-themes-candlelight.nix { };
   fcitx5-theme-ori = pkgs.callPackage ./fcitx5-theme-ori.nix { };
   google-sans-flex = pkgs.callPackage ./google-sans-flex.nix { };
+  illogical-impulse = pkgs.callPackage ./illogical-impulse.nix {
+    inherit (pkgs) illogical-impulse-microtex;
+  };
   illogical-impulse-microtex = pkgs.callPackage ./illogical-impulse-microtex.nix {
     tinyxml2 = pkgs."tinyxml-2";
   };
