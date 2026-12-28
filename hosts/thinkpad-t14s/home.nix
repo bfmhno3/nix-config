@@ -18,7 +18,7 @@
     desktop = {
       niri = {
         enable = true;
-        themes = "ech678/Nyxuri";
+        themes = "lukasz-sz96/nixos-config";
         monitorConfig = builtins.readFile ./monitor.kdl;
       };
       common = {

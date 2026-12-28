@@ -2,7 +2,7 @@
 
 Personal NixOS and Home Manager configuration with six exported hosts:
 
-- `thinkpad-t14s`: physical AMD laptop running niri with the Nyxuri theme. Source: `hosts/thinkpad-t14s`.
+- `thinkpad-t14s`: physical AMD laptop running niri with the `lukasz-sz96/nixos-config` theme. Source: `hosts/thinkpad-t14s`.
 - `test-vm`: headless disposable VM for validating the shared system and Home Manager cores. Source: `hosts/examples/test-vm`.
 - `wsl2`: personal WSL configuration for the `joe` user. Source: `hosts/wsl2`.
 - `racknerd`: relay VPS. Source: `hosts/racknerd`.
@@ -19,7 +19,7 @@ The hosts and other devices share an EasyTier virtual LAN; see [docs/easytier.md
 
 `modules/default.nix` centrally registers every reusable NixOS module, and `home/default.nix` centrally registers every reusable Home Manager module. Host files contain machine-local configuration and select behavior through `mySystem.*` and `myHome.*` options instead of importing reusable features. `myHome.core.enable` turns on the whole headless user core; hosts only state exceptions.
 
-Desktops are kept as a library even when no host selects them: `myHome.desktop.niri.themes = "ech678/Nyxuri"` and `myHome.desktop.hyprland.themes = "end-4/dots-hyprland"` each compose their own components.
+Desktops are kept as a library even when no host selects them: `myHome.desktop.niri.themes` (`"ech678/Nyxuri"`, `"lukasz-sz96/nixos-config"`, or `"deadduck-09/Noctara-Dots"`) and `myHome.desktop.hyprland.themes = "end-4/dots-hyprland"` each compose their own components.
 
 The root flake builds on `x86_64-linux` and exposes:
 
