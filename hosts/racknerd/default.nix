@@ -2,6 +2,8 @@
 {
   imports = [ ./hardware-configuration.nix ];
 
+  documentation.man.enable = false;
+
   mySystem.core = {
     nix.enable = true;
     user.enable = true;
