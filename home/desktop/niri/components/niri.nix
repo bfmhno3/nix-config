@@ -9,8 +9,10 @@ let
   noctalia = config.myHome.desktop.niri.components.noctalia;
   monitorConfig = config.myHome.desktop.niri.monitorConfig;
   luciole = config.myHome.apps.luciole.enable;
-  theme = "ech678/Nyxuri";
-  enabled = cfg.enable && cfg.theme == theme;
+  themes = import ../themes/names.nix;
+  enabled = cfg.enable && cfg.theme != null;
+  isNyxuri = cfg.theme == themes.nyxuri;
+  fileManager = if luciole then "luciole" else "nautilus";
   assets = ../themes/ech678/nyxuri/niri;
   configDir = "${config.xdg.configHome}/niri";
   eyecareFile = "${config.xdg.stateHome}/nyxuri/eyecare.kdl";
@@ -198,7 +200,7 @@ let
       // {
         _props.allow-when-locked = true;
       };
-    "Mod+E".spawn = if luciole then "luciole" else "nautilus";
+    "Mod+E".spawn = fileManager;
     "Mod+R" = noctaliaMsg [
       "panel-toggle"
       "launcher"
@@ -234,12 +236,37 @@ let
       _props.allow-when-locked = true;
     };
   };
+
+  nyxuriSettings = import (assets + "/settings.nix");
+  variants = {
+    ${themes.amber} = ../themes/lukasz-sz96/nixos-config/niri.nix;
+    ${themes.noctara} = ../themes/deadduck-09/noctara-dots/niri.nix;
+  };
+  themeSettings =
+    if isNyxuri then
+      nyxuriSettings
+    else
+      lib.getAttrs [
+        "environment"
+        "hotkey-overlay"
+        "prefer-no-csd"
+        "debug"
+        "gestures"
+      ] nyxuriSettings
+      // import variants.${cfg.theme} {
+        inherit
+          lib
+          mkRule
+          noctaliaMsg
+          fileManager
+          ;
+      };
 in
 {
   options.myHome.desktop.niri.components.niri = {
-    enable = lib.mkEnableOption "Nyxuri niri configuration";
+    enable = lib.mkEnableOption "niri configuration";
     theme = lib.mkOption {
-      type = lib.types.nullOr (lib.types.enum [ theme ]);
+      type = lib.types.nullOr (lib.types.enum (builtins.attrValues themes));
       default = null;
     };
     effects = lib.mkOption {
@@ -265,7 +292,7 @@ in
   config = lib.mkIf enabled {
     assertions = [
       {
-        assertion = noctalia.enable && noctalia.theme == theme;
+        assertion = noctalia.enable && noctalia.theme == cfg.theme;
         message = "myHome.desktop.niri.components.niri requires components.noctalia (binds dispatch to Noctalia)";
       }
     ];
@@ -276,8 +303,8 @@ in
       portalPackage = null;
       xwaylandSatellitePackage = null;
       settings = lib.mkMerge [
-        (lib.mapAttrsRecursive (_: lib.mkDefault) (import (assets + "/settings.nix")))
-        {
+        (lib.mapAttrsRecursive (_: lib.mkDefault) themeSettings)
+        (lib.mkIf isNyxuri {
           # niri applies rules in order, so application rules follow the global ones.
           _children =
             effectRules {
@@ -316,6 +343,8 @@ in
             gaps = lib.mkDefault layouts.${cfg.layout}.gaps;
           }
           // lib.mapAttrsRecursive (_: lib.mkDefault) glows.${cfg.glow};
+        })
+        {
           screenshot-path = lib.mkDefault "${config.xdg.userDirs.pictures}/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";
           spawn-at-startup = "noctalia";
         }
@@ -323,14 +352,16 @@ in
       extraConfig = lib.mkMerge [
         (lib.mkIf (monitorConfig != null) monitorConfig)
         # Noctalia renders these palettes at runtime; they override the static colors above.
-        (lib.mkIf (cfg.glow == "glow-material-you") ''include optional=true "${configDir}/colors.kdl"'')
+        (lib.mkIf (
+          isNyxuri && cfg.glow == "glow-material-you"
+        ) ''include optional=true "${configDir}/colors.kdl"'')
         ''include optional=true "${configDir}/noctalia.kdl"''
       ];
     };
     # Replaces the regular file left by the reconciled configuration.
     xdg.configFile."niri/config.kdl".force = true;
 
-    systemd.user.services.nyxuri-eyecare = {
+    systemd.user.services.nyxuri-eyecare = lib.mkIf isNyxuri {
       Unit = {
         Description = "Warm screen without window transparency";
         PartOf = [ "graphical-session.target" ];
@@ -352,6 +383,7 @@ in
         mission-center
         adwaita-icon-theme
       ]
-      ++ lib.optional (!luciole) nautilus;
+      ++ lib.optional (!luciole) nautilus
+      ++ lib.optional (!isNyxuri) pkgs.bibata-cursors;
   };
 }

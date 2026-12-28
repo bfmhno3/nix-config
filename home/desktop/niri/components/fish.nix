@@ -7,22 +7,22 @@
 let
   cfg = config.myHome.desktop.niri.components.fish;
   end4 = config.myHome.desktop.hyprland.components.fish;
-  theme = "ech678/Nyxuri";
+  themes = import ../themes/names.nix;
 in
 {
   options.myHome.desktop.niri.components.fish = {
-    enable = lib.mkEnableOption "Nyxuri fish configuration";
+    enable = lib.mkEnableOption "niri fish configuration";
     theme = lib.mkOption {
-      type = lib.types.nullOr (lib.types.enum [ theme ]);
+      type = lib.types.nullOr (lib.types.enum (builtins.attrValues themes));
       default = null;
     };
   };
 
-  config = lib.mkIf (cfg.enable && cfg.theme == theme) {
+  config = lib.mkIf (cfg.enable && cfg.theme != null) {
     assertions = [
       {
         assertion = !(end4.enable && end4.theme == "end-4/dots-hyprland");
-        message = "Nyxuri fish and end-4 fish both manage ~/.config/fish";
+        message = "niri fish and end-4 fish both manage ~/.config/fish";
       }
     ];
     programs.fish = {

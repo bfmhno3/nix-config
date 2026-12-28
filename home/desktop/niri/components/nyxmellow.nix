@@ -6,18 +6,18 @@
 let
   cfg = config.myHome.desktop.niri.components.nyxmellow;
   noctalia = config.myHome.desktop.niri.components.noctalia;
-  theme = "ech678/Nyxuri";
+  themes = import ../themes/names.nix;
 in
 {
   options.myHome.desktop.niri.components.nyxmellow = {
-    enable = lib.mkEnableOption "Nyxuri NyxMellow fcitx5 theme";
+    enable = lib.mkEnableOption "niri NyxMellow fcitx5 theme";
     theme = lib.mkOption {
-      type = lib.types.nullOr (lib.types.enum [ theme ]);
+      type = lib.types.nullOr (lib.types.enum (builtins.attrValues themes));
       default = null;
     };
   };
 
-  config = lib.mkIf (cfg.enable && cfg.theme == theme) {
+  config = lib.mkIf (cfg.enable && cfg.theme != null) {
     assertions = [
       {
         assertion = config.myHome.desktop.common.inputMethod.theme == null;
@@ -28,7 +28,7 @@ in
         message = "NyxMellow requires myHome.desktop.common.inputMethod.enable";
       }
       {
-        assertion = noctalia.enable && noctalia.theme == theme;
+        assertion = noctalia.enable && noctalia.theme != null;
         message = "NyxMellow requires components.noctalia";
       }
     ];

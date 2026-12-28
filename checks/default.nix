@@ -8,6 +8,7 @@ self.packages.${pkgs.stdenv.hostPlatform.system}
 // {
   host-contracts = import ./hosts.nix { inherit self pkgs; };
   end-4-desktop = import ./end-4.nix { inherit self pkgs; };
+  niri-themes = import ./niri-themes.nix { inherit self pkgs; };
   searxng = pkgs.testers.runNixOSTest {
     name = "searxng";
     nodes.machine = {

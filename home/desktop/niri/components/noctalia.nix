@@ -7,12 +7,38 @@
 let
   cfg = config.myHome.desktop.niri.components.noctalia;
   inherit (config.myHome.desktop.niri.components) kitty niri nyxmellow;
-  theme = "ech678/Nyxuri";
-  enabled = cfg.enable && cfg.theme == theme;
-  uses = component: component.enable && component.theme == theme;
+  themes = import ../themes/names.nix;
+  enabled = cfg.enable && cfg.theme != null;
+  uses = component: component.enable && component.theme == cfg.theme;
   assets = ../themes/ech678/nyxuri;
   templates = assets + "/templates";
   inherit (config.xdg) configHome dataHome;
+
+  nyxuriSettings = import (assets + "/noctalia.nix");
+  # Session behavior stays the same in every theme.
+  sessionSettings = {
+    inherit (nyxuriSettings)
+      audio
+      brightness
+      idle
+      location
+      nightlight
+      ;
+    shell = {
+      inherit (nyxuriSettings.shell) greeter_sync polkit_agent settings_show_advanced;
+      session = { inherit (nyxuriSettings.shell.session) actions; };
+    };
+  };
+  variants = {
+    ${themes.amber} = import ../themes/lukasz-sz96/nixos-config/noctalia.nix;
+    ${themes.noctara} = import ../themes/deadduck-09/noctara-dots/noctalia.nix;
+  };
+  themeSettings =
+    if cfg.theme == themes.nyxuri then
+      nyxuriSettings
+    else
+      lib.recursiveUpdate sessionSettings variants.${cfg.theme};
+  stateDir = "noctalia-themes/${lib.toLower (lib.replaceStrings [ "/" ] [ "-" ] cfg.theme)}";
 
   # Noctalia's sync_color_scheme covers the portal color scheme; GTK 3 and Chromium also need these.
   syncGtkTheme = lib.getExe (
@@ -74,11 +100,11 @@ let
     # The built-in kitty template edits kitty.conf, which Home Manager owns.
     nyxuri_kitty = {
       input_path = "${pkgs.noctalia}/share/noctalia/assets/templates/kitty/kitty.conf";
-      output_path = "${configHome}/kitty/themes/nyxuri.conf";
+      output_path = "${configHome}/kitty/themes/noctalia.conf";
       post_hook = "${pkgs.procps}/bin/pkill -USR1 kitty || true";
     };
   }
-  // lib.optionalAttrs (uses niri && niri.glow == "glow-material-you") {
+  // lib.optionalAttrs (cfg.theme == themes.nyxuri && uses niri && niri.glow == "glow-material-you") {
     nyxuri_niri_glow = {
       input_path = "${niriGlow}";
       output_path = "${configHome}/niri/colors.kdl";
@@ -100,46 +126,61 @@ let
 in
 {
   options.myHome.desktop.niri.components.noctalia = {
-    enable = lib.mkEnableOption "Nyxuri Noctalia shell configuration";
+    enable = lib.mkEnableOption "niri Noctalia shell configuration";
     theme = lib.mkOption {
-      type = lib.types.nullOr (lib.types.enum [ theme ]);
+      type = lib.types.nullOr (lib.types.enum (builtins.attrValues themes));
       default = null;
     };
   };
 
-  config = lib.mkIf enabled {
-    programs.noctalia = {
-      enable = true;
-      settings = lib.mkMerge [
-        (lib.mapAttrsRecursive (_: lib.mkDefault) (import (assets + "/noctalia.nix")))
-        {
-          hooks.theme_mode_changed = lib.mkDefault syncGtkTheme;
-          theme.sync_color_scheme = lib.mkDefault true;
-          theme.templates = {
-            builtin_ids = lib.mkDefault ([ "qt" ] ++ lib.optional config.myHome.apps.luciole.enable "luciole");
-            community_ids = lib.mkDefault [ ];
-            user = indexed;
-          };
-          wallpaper.directory = lib.mkDefault "${config.xdg.userDirs.pictures}/Wallpapers";
-        }
+  config = lib.mkMerge [
+    (lib.mkIf enabled {
+      programs.noctalia = {
+        enable = true;
+        settings = lib.mkMerge [
+          (lib.mapAttrsRecursive (_: lib.mkDefault) themeSettings)
+          {
+            hooks.theme_mode_changed = lib.mkDefault syncGtkTheme;
+            theme.sync_color_scheme = lib.mkDefault true;
+            theme.templates = {
+              builtin_ids = lib.mkDefault ([ "qt" ] ++ lib.optional config.myHome.apps.luciole.enable "luciole");
+              community_ids = lib.mkDefault [ ];
+              user = indexed;
+            };
+            wallpaper.directory = lib.mkDefault "${config.xdg.userDirs.pictures}/Wallpapers";
+          }
+        ];
+      };
+      home.packages = [
+        pkgs.adw-gtk3
+        pkgs.libnotify
       ];
-    };
-    home.packages = [
-      pkgs.adw-gtk3
-      pkgs.libnotify
-    ];
-    home.activation.refreshNyxuriTemplates = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-      if [[ -v DRY_RUN ]]; then
-        echo 'Would run refreshNyxuriTemplates'
-      else
-        (
-          export XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(${pkgs.coreutils}/bin/id -u)}"
-          if ${noctaliaBin} msg status >/dev/null 2>&1; then
-            ${noctaliaBin} msg config-reload >/dev/null 2>&1 || true
-            ${noctaliaBin} msg templates-apply >/dev/null 2>&1 || true
-          fi
-        )
-      fi
-    '';
-  };
+      home.activation.refreshNyxuriTemplates = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+        if [[ -v DRY_RUN ]]; then
+          echo 'Would run refreshNyxuriTemplates'
+        else
+          (
+            export XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(${pkgs.coreutils}/bin/id -u)}"
+            if ${noctaliaBin} msg status >/dev/null 2>&1; then
+              ${noctaliaBin} msg config-reload >/dev/null 2>&1 || true
+              ${noctaliaBin} msg templates-apply >/dev/null 2>&1 || true
+            fi
+          )
+        fi
+      '';
+    })
+    (lib.mkIf (enabled && cfg.theme != themes.nyxuri) {
+      # Settings saved from the GUI override config.toml, so each theme keeps its own.
+      wayland.windowManager.niri.settings.environment.NOCTALIA_STATE_HOME =
+        "${config.xdg.stateHome}/${stateDir}";
+      # Creates the state directory and skips the first-run wizard.
+      xdg.stateFile."${stateDir}/noctalia/.setup-complete".text = "";
+    })
+    (lib.mkIf (enabled && cfg.theme == themes.noctara) {
+      xdg.dataFile."fonts/Minecraft.ttf".source = pkgs.fetchurl {
+        url = "https://raw.githubusercontent.com/deadduck-09/Noctara-Dots/6d8ca934b7588530ae52d9ba1c26134159b091ab/local/share/fonts/minecraft/Minecraft.ttf";
+        hash = "sha256-vUcxTTAeUP9NEJv/KN/PY3y36xOUVIAlmHi4SIdazGU=";
+      };
+    })
+  ];
 }
