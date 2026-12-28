@@ -22,6 +22,7 @@
     ./network/relay.nix
     ./network/sparkle.nix
     ./network/localsend.nix
+    ./network/static-site.nix
     ./dev/general.nix
     ./dev/embedded.nix
     ./dev/stm32cubemx.nix

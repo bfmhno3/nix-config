@@ -18,6 +18,13 @@
   mySystem.network = {
     tuning.enable = true;
     easytier.enable = true;
+    staticSite = {
+      enable = true;
+      # Held by the deploy workflow of the bfmhno3/site repository.
+      deployKeys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM+yrYPAEy/pUG+ptsAmqNDvZbfvLYoVtMt1u+7hHuQ/ site-deploy@github-actions"
+      ];
+    };
   };
 
   # The China mirrors are slow from Japan.
