@@ -32,6 +32,7 @@ let
     probe-rs-tools
     jlinkPackage
     saleae-logic-2
+    uuu
   ];
 in
 {
