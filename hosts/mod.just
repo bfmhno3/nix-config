@@ -11,3 +11,7 @@ deploy-azure:
 # Build rpi5 locally, then push and activate it over SSH
 deploy-rpi5:
     nh os switch {{quote(flake + "#rpi5")}} --target-host bfmhno3@rpi5.mesh --use-substitutes --elevation-strategy passwordless
+
+# Build wsl2 locally, then push and activate it over SSH
+deploy-wsl2:
+    nh os switch {{quote(flake + "#wsl2")}} --target-host joe@wsl2.mesh --use-substitutes --elevation-strategy passwordless
