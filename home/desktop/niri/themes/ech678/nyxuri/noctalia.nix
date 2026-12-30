@@ -1,3 +1,18 @@
+let
+  capsuleGroup = id: members: {
+    inherit id members;
+    accordion = false;
+    accordion_direction = "end";
+    border = "outline_variant";
+    enabled = true;
+    fill = "surface_container";
+    foreground = "secondary";
+    opacity = 0.79;
+    padding = 10.0;
+    radius = 80.0;
+    widget_spacing = 12;
+  };
+in
 {
   audio.enable_overdrive = true;
   backdrop = {
@@ -25,10 +40,12 @@
       scale = 1.1;
       shadow = false;
       end = [
+        "network"
         "media"
         "volume"
         "tray"
         "notifications"
+        "battery"
         "session"
       ];
       center = [ "clock" ];
@@ -36,26 +53,19 @@
         "launcher"
         "workspaces"
         "group:g1"
+        "group:g2"
       ];
       thickness = 36;
       capsule_group = [
-        {
-          accordion = false;
-          accordion_direction = "end";
-          border = "outline_variant";
-          enabled = true;
-          fill = "surface_container";
-          foreground = "secondary";
-          id = "g1";
-          members = [
-            "sysmon"
-            "ram"
-          ];
-          opacity = 0.79;
-          padding = 10.0;
-          radius = 80.0;
-          widget_spacing = 12;
-        }
+        (capsuleGroup "g1" [
+          "sysmon"
+          "ram"
+          "gpu"
+        ])
+        (capsuleGroup "g2" [
+          "network_tx"
+          "network_rx"
+        ])
       ];
     };
   };
@@ -228,7 +238,12 @@
     };
     sysmon = {
       glyph = "cpu";
-      visualization = "none";
+      visualization = "gauge";
+    };
+    gpu = {
+      type = "sysmon";
+      stat = "gpu_usage";
+      visualization = "gauge";
     };
   };
 }
