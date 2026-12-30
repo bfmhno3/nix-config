@@ -9,14 +9,13 @@ let
 in
 {
   options.myHome.dev.antigravity.enable =
-    lib.mkEnableOption "the Google Antigravity IDE, CLI, Hub, and ACP server";
+    lib.mkEnableOption "the Google Antigravity IDE, CLI, and Hub";
 
   config = lib.mkIf cfg.enable {
     home.packages = [
       pkgs.unstable.antigravity-ide
       pkgs.llm-agents.antigravity-cli
       pkgs.llm-agents.antigravity-hub
-      pkgs.unstable.antigravity-acp
     ];
   };
 }
