@@ -33,12 +33,12 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "lceda-pro";
-  version = "4.1.100";
+  version = "4.1.148";
 
   # Upstream distributes the Electron build only as a zip from its CDN.
   src = fetchurl {
     url = "https://image.lceda.cn/files/lceda-pro-linux-x64-${finalAttrs.version}.zip";
-    hash = "sha256-87CyxRCwtIESYVZPhdZuttFHtaSHfLVoawBS3asIpWE=";
+    hash = "sha256-Qyo0AYgMtVIpLtf56VtLXvwgz9KX1Aa3rIIarUWE/fs=";
   };
 
   nativeBuildInputs = [
