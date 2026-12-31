@@ -21,13 +21,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "cc-switch";
-  version = "4.0.65";
+  version = "4.0.66";
 
   # Upstream ships no nixpkgs package and no Linux tarball, so the Debian build
   # is the input and the Nix-native WebKitGTK stack is linked in at install time.
   src = fetchurl {
     url = "https://github.com/farion1231/cc-switch/releases/download/v${finalAttrs.version}/CC-Switch-v${finalAttrs.version}-Linux-x86_64.deb";
-    hash = "sha256-w3jp2dN5ZKq0UEXsoQjSzfdslX/b53DNZ35J5uY+6sA=";
+    hash = "sha256-ipESPKdo0HoQDoJY/HK4zzI8QVx6xlCoQK/3fSoVL5o=";
   };
 
   nativeBuildInputs = [
