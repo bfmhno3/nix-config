@@ -5,6 +5,11 @@
   unzip,
   autoPatchelfHook,
   makeWrapper,
+  writeShellScript,
+  coreutils,
+  curl,
+  gnugrep,
+  nix-update,
   alsa-lib,
   at-spi2-atk,
   cairo,
@@ -115,6 +120,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       $out/share/licenses/lceda-pro/LCEDA-Distribution-License.txt
 
     runHook postInstall
+  '';
+
+  # The vendor publishes no release API, so the version comes from the download page.
+  passthru.updateScript = writeShellScript "update-lceda-pro" ''
+    set -euo pipefail
+    version="$(${lib.getExe curl} -fsSL https://lceda.cn/page/download \
+      | ${lib.getExe gnugrep} -oP 'lceda-pro-linux-x64-\K[0-9.]+(?=\.zip)' \
+      | ${coreutils}/bin/sort -V \
+      | ${coreutils}/bin/tail -n1)"
+    ${lib.getExe nix-update} --flake --version "$version" lceda-pro
   '';
 
   meta = {

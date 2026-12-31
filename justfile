@@ -38,6 +38,6 @@ switch:
 update *inputs:
     nix flake update {{inputs}}
 
-# Update one release-based package and build it before reviewing the diff
+# Update one release-based or vendor package and build it before reviewing the diff
 update-pkg package:
-    nix shell --inputs-from . nixpkgs#nix-update -c nix-update --flake --build {{quote(package)}}
+    nix shell --inputs-from . nixpkgs#nix-update -c nix-update --flake --build --use-update-script {{quote(package)}}
