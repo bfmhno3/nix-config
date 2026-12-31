@@ -3,6 +3,7 @@
   bbdown = pkgs.callPackage ./bbdown.nix { };
   cc-switch = pkgs.callPackage ./cc-switch.nix { };
   cnki-cli = pkgs.callPackage ./cnki-cli.nix { };
+  crossdesk = pkgs.callPackage ./crossdesk.nix { };
   eusoft-ting-en = pkgs.callPackage ./eusoft-ting-en.nix { };
   fcitx5-themes-candlelight = pkgs.callPackage ./fcitx5-themes-candlelight.nix { };
   fcitx5-theme-ori = pkgs.callPackage ./fcitx5-theme-ori.nix { };
