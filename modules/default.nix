@@ -10,6 +10,7 @@
     ./desktop/sddm.nix
     ./desktop/greetd.nix
     ./desktop/gaming.nix
+    ./desktop/sunshine.nix
     ./hardware/bluetooth.nix
     ./hardware/battery.nix
     ./hardware/nvidia.nix

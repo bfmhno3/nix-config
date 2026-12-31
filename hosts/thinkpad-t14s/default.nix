@@ -25,6 +25,7 @@
       luciole.enable = true;
       greetd.enable = true;
       gaming.enable = true;
+      sunshine.enable = true;
     };
     hardware = {
       bluetooth.enable = true;
