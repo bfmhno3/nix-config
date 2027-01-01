@@ -59,6 +59,12 @@
   # Builds and deploys rpi5.
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
+  users.users.${config.mySystem.core.base.username}.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDC6bsJluKQLGg2NcZH2H6bAje/LDo5vQ/o34/N0Isc7 858446559@qq.com"
+    # wsl2
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOQlqJ1GSCmaVbPqRuP9bLZCJ8AHaIzLIoSUf+GfCrsx 858446559@qq.com"
+  ];
+
   services.fprintd.enable = true;
 
   security.pam.services = {

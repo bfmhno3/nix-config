@@ -27,6 +27,8 @@ in
         X11Forwarding = true;
         PermitRootLogin = "no";
         PasswordAuthentication = false;
+        # PAM modules such as Howdy would otherwise authenticate remote logins.
+        KbdInteractiveAuthentication = false;
       };
       openFirewall = true;
     };
