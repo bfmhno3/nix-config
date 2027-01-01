@@ -13,7 +13,6 @@ in
     home.packages = with pkgs; [
       keepassxc
       qalculate-gtk
-      pavucontrol
       gnome-disk-utility
       baobab
     ];

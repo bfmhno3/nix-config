@@ -26,7 +26,6 @@
     {
       match = [
         { app-id = "^gnome-control-center$"; }
-        { app-id = "^pavucontrol$"; }
         { app-id = "^nm-connection-editor$"; }
       ];
       default-column-width.proportion = 0.5;
@@ -37,7 +36,6 @@
         { app-id = "^org\\.gnome\\.Calculator$"; }
         { app-id = "^gnome-calculator$"; }
         { app-id = "^galculator$"; }
-        { app-id = "^blueman-manager$"; }
         { app-id = "^xdg-desktop-portal-(gnome|gtk)$"; }
         { app-id = "^dev\\.noctalia\\.luciole-chooser$"; }
       ];

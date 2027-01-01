@@ -41,6 +41,7 @@ in
       shadow = false;
       end = [
         "network"
+        "bluetooth"
         "media"
         "volume"
         "tray"
