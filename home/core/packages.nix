@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -8,6 +9,8 @@ let
   cfg = config.myHome.core.packages;
 in
 {
+  imports = [ inputs.nix-index-database.homeModules.nix-index ];
+
   options.myHome.core.packages.enable = lib.mkEnableOption "core user packages";
   config = lib.mkIf cfg.enable {
     home.packages = with pkgs; [
@@ -77,9 +80,7 @@ in
       ];
     };
 
-    programs.nix-index = {
-      enable = true;
-      enableZshIntegration = true;
-    };
+    programs.nix-index.enable = true;
+    programs.nix-index-database.comma.enable = true;
   };
 }
