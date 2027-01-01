@@ -45,8 +45,7 @@ in
     services.udev.packages = deviceTools;
     environment.systemPackages = deviceTools ++ [
       pkgs.unstable.kicad
-      pkgs.minicom
-      pkgs.picocom
+      pkgs.tio
     ];
   };
 }

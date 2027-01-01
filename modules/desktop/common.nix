@@ -16,6 +16,8 @@ in
         pulse.enable = true;
       };
       geoclue2.enable = true;
+      # Nothing reads text aloud here; this also drops the MBROLA voice data.
+      speechd.enable = false;
     };
     security.polkit.enable = true;
 

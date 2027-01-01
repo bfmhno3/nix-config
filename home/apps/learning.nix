@@ -13,7 +13,6 @@ in
     home.packages = with pkgs; [
       anki
       zotero
-      goldendict-ng
       xournalpp
       foliate
       eudic

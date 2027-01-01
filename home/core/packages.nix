@@ -15,14 +15,12 @@ in
   config = lib.mkIf cfg.enable {
     home.packages = with pkgs; [
       fastfetch
-      nnn
       zip
       xz
       unzip
       p7zip
       ripgrep
       dust
-      nvd
       fd
       jq
       yq-go

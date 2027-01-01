@@ -25,7 +25,6 @@ in
       zed-editor
       serial-studio
       lceda-pro
-      tio
     ];
   };
 }

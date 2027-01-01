@@ -22,7 +22,6 @@ in
         nerd-fonts.symbols-only
         nerd-fonts.fira-code
         nerd-fonts.jetbrains-mono
-        nerd-fonts.iosevka
         vista-fonts
         vista-fonts-chs
         windows-chinese-fonts
