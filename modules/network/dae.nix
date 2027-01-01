@@ -160,6 +160,9 @@ in
       };
     };
 
+    # Strict reverse path filtering is untested with dae's tproxy path.
+    networking.firewall.checkReversePath = "loose";
+
     systemd.services.dae.wantedBy = lib.mkIf (!cfg.autoStart) (lib.mkForce [ ]);
   };
 }

@@ -52,7 +52,7 @@
       onlyoffice.enable = true;
       ccSwitch.enable = true;
       misterDownloadManager.enable = true;
-      sparkle.enable = true;
+      sparkle.enable = false;
       codexDesktop.enable = true;
       zcode.enable = true;
       orca.enable = true;

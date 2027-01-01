@@ -34,7 +34,7 @@
     network = {
       tools.enable = true;
       easytier.enable = true;
-      sparkle.enable = true;
+      sparkle.enable = false;
       searxng.enable = true;
       localsend.enable = true;
       dae = {
