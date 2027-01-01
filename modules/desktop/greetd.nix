@@ -16,6 +16,12 @@ let
   greeterConfig = pkgs.writeText "greeter.toml" ''
     [auth]
     allow_empty_password = true
+
+    # Without a theme wlroots falls back to a built-in cursor that ignores the output scale.
+    [cursor]
+    theme = "Adwaita"
+    size = 24
+    path = "${pkgs.adwaita-icon-theme}/share/icons"
   '';
 in
 {
