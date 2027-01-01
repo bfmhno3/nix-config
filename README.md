@@ -90,7 +90,7 @@ nix flake update
 nix flake check --no-write-lock-file --print-build-logs
 ```
 
-`just update meta-rules-dat` refreshes only the MetaCubeX release snapshot. Build it with `nix build .#meta-rules-dat`. The ThinkPad manages Sparkle's GeoSite, GeoIP, country and ASN databases in both `work` and `test`. Keep in-app geodata updates off. Quit Sparkle before `just switch` and reopen it to load the new snapshot. This does not change dae's databases.
+`just update meta-rules-dat` refreshes only the MetaCubeX release snapshot. Build it with `nix build .#meta-rules-dat`. dae reads its GeoSite and GeoIP databases from this snapshot. Hosts that enable Sparkle also manage its GeoSite, GeoIP, country and ASN databases in both `work` and `test`: keep in-app geodata updates off, quit Sparkle before `just switch` and reopen it to load the new snapshot.
 
 For release-based and vendor-download recipes in `pkgs/` (`bbdown`, `cc-switch`, `cnki-cli`, `lceda-pro`, `misterdownloadmanager`, `mq`), `.github/workflows/nix-update.yml` runs daily on `dev`, opens one PR per package against `dev`, and enables auto-merge. Locally, run `just update-pkg mq` (replace `mq` with the package name). This runs `nix-update --flake --build --use-update-script`. Review the version, source and dependency hashes before committing. `lceda-pro` has its own `passthru.updateScript` that reads the latest version from the vendor download page. Packages pinned to specific commits may need a custom updater.
 

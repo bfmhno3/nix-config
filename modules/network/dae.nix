@@ -153,10 +153,7 @@ in
       enable = true;
       package = inputs.daeuniverse.packages.${pkgs.stdenv.hostPlatform.system}.dae-unstable;
       configFile = config.sops.templates."dae-config.dae".path;
-      assets = with pkgs; [
-        v2ray-geoip
-        v2ray-domain-list-community
-      ];
+      assets = [ pkgs.meta-rules-dat ];
       openFirewall = {
         enable = false;
         port = 12345;
