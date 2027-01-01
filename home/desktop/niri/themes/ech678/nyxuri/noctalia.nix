@@ -40,6 +40,7 @@ in
       scale = 1.1;
       shadow = false;
       end = [
+        "privacy"
         "network"
         "bluetooth"
         "media"
@@ -125,7 +126,10 @@ in
       };
     };
   };
-  hot_corners.bottom_right.action = "window_switcher";
+  hot_corners = {
+    enabled = true;
+    bottom_right.action = "window_switcher";
+  };
   lockscreen_widgets = {
     enabled = false;
     schema_version = 2;
@@ -229,6 +233,7 @@ in
       hide_when_no_media = true;
       max_length = 170;
     };
+    privacy.hide_inactive = true;
     tray = {
       detached_panel = true;
       drawer = true;
