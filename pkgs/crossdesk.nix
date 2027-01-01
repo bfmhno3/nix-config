@@ -15,6 +15,7 @@
   libdrm,
   libGL,
   libpulseaudio,
+  libsecret,
   libx11,
   libxcb,
   libxcursor,
@@ -27,6 +28,7 @@
   libxrender,
   libxscrnsaver,
   libxtst,
+  pipewire,
   systemdLibs,
   wayland,
   zlib,
@@ -79,6 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
       libayatana-appindicator
       libdrm
       libGL
+      libsecret
       libx11
       libxcb
       libxcursor
@@ -87,6 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
       libxrandr
       libxrender
       libxscrnsaver
+      pipewire
       wayland
     ])
   ];
