@@ -5,5 +5,4 @@ prev.lib.composeManyExtensions [
   (import ./eudic.nix)
   (import ./linux-firmware.nix)
   (import ./qq.nix)
-  (import ./wechat.nix)
 ] final prev
