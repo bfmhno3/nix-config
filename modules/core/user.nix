@@ -16,7 +16,7 @@ in
     users.users.${username} = {
       isNormalUser = true;
       description = username;
-      shell = pkgs.zsh;
+      shell = pkgs.fish;
       extraGroups = [
         "wheel"
         "networkmanager"
@@ -25,6 +25,6 @@ in
       ];
     };
 
-    programs.zsh.enable = true;
+    programs.fish.enable = true;
   };
 }

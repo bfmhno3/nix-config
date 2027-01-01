@@ -55,7 +55,7 @@ Prefer domain-driven modules and explicit imports. Add a feature directory only 
 
 Format only changed hand-written Nix files, with an explicit file list that excludes every `hardware-configuration.nix`. Then run `nix flake check` and build the VM with `nix build .#nixosConfigurations.test-vm.config.system.build.vm`.
 
-Launch `./result/bin/run-test-vm-vm` and verify automatic login as `bfmhno3`. Run `whoami` and expect exactly `bfmhno3`. Run `hostname` and expect exactly `test-vm`. Run `id -nG` and verify that it includes `networkmanager`, `wheel`, `dialout`, and `plugdev`. Verify that `command -v zsh`, `command -v tmux`, and `command -v nvim` each return a Nix profile path. Exit QEMU with the serial sequence `Ctrl-a x`.
+Launch `./result/bin/run-test-vm-vm` and verify automatic login as `bfmhno3`. Run `whoami` and expect exactly `bfmhno3`. Run `hostname` and expect exactly `test-vm`. Run `id -nG` and verify that it includes `networkmanager`, `wheel`, `dialout`, and `plugdev`. Verify that `command -v fish`, `command -v tmux`, and `command -v nvim` each return a Nix profile path. Exit QEMU with the serial sequence `Ctrl-a x`.
 
 Shared module changes require this isolated VM path. Activating a physical host is not a substitute, and testing must never edit, format, regenerate, or normalize a physical-host `hardware-configuration.nix`.
 

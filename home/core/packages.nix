@@ -65,7 +65,6 @@ in
       enable = true;
       enableBashIntegration = true;
       enableFishIntegration = true;
-      enableZshIntegration = true;
       nix-direnv.enable = true;
     };
 
@@ -73,7 +72,6 @@ in
       enable = true;
       enableBashIntegration = true;
       enableFishIntegration = true;
-      enableZshIntegration = true;
       options = [
         "--cmd"
         "z"
