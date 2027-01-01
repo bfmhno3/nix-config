@@ -13,6 +13,15 @@ let
       ultrawide2k = "2k";
     }
     .${screen} or screen;
+  # The entry editor and command line use terminal-font, which upstream leaves at
+  # 18px on high resolution screens.
+  terminalFont =
+    {
+      "2k" = "Unifont Regular 24";
+      "4k" = "Unifont Regular 32";
+      ultrawide2k = "Unifont Regular 24";
+    }
+    .${screen} or null;
 in
 stdenvNoCC.mkDerivation {
   pname = "grub2-theme-${theme}-${screen}";
@@ -30,6 +39,10 @@ stdenvNoCC.mkDerivation {
     mkdir -p "$themeDir"
     cp common/*.pf2 "$themeDir/"
     cp config/theme-${screen}.txt "$themeDir/theme.txt"
+    ${lib.optionalString (terminalFont != null) ''
+      substituteInPlace "$themeDir/theme.txt" \
+        --replace-fail 'terminal-font: "Terminus Regular 18"' 'terminal-font: "${terminalFont}"'
+    ''}
     cp backgrounds/${screen}/background-${theme}.jpg "$themeDir/background.jpg"
     cp -r assets/assets-color/icons-${assetScreen} "$themeDir/icons"
     cp assets/assets-select/select-${assetScreen}/*.png "$themeDir/"
