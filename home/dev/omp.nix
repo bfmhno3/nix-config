@@ -13,8 +13,8 @@ let
   # Language toolchains (cargo, rustc, gcc, cmake) stay in the project dev
   # shells; rust-analyzer and clangd use whatever toolchain the launching shell
   # provides.
-  # gh, git, bun, ast-grep, ripgrep, and jq come from home/core or
-  # home/dev/tools.nix and are intentionally not duplicated here.
+  # gh, git, bun, ast-grep, ripgrep, and jq come from home/core, home/dev/gh.nix,
+  # or home/dev/tools.nix and are intentionally not duplicated here.
   python = pkgs.python3.withPackages (
     ps: with ps; [
       debugpy # Python DAP adapter (`python -m debugpy.adapter`)

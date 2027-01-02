@@ -29,6 +29,19 @@ let
     debug.honor-xdg-activation-with-invalid-serial = { };
     gestures.hot-corners.off = { };
   };
+  # Application quirks that hold under every theme.
+  appRules = [
+    # CubeMX opens its project selectors as transient dialogs, which niri floats over the main window.
+    {
+      match = [
+        {
+          app-id = "^com-st-microxplorer-maingui-STM32CubeMX$";
+          title = "^New Project";
+        }
+      ];
+      open-floating = false;
+    }
+  ];
 in
 {
   imports = [ ./portal.nix ];
@@ -84,7 +97,7 @@ in
           # Integrations add their nodes between the global defaults and the application rules.
           _children = lib.mkMerge [
             (lib.mkBefore theme.globals)
-            (lib.mkAfter (map (mkRule "window-rule") theme.rules))
+            (lib.mkAfter (map (mkRule "window-rule") (theme.rules ++ appRules)))
           ];
           binds = lib.mapAttrs (_: lib.mkDefault) theme.binds;
           screenshot-path = lib.mkDefault "${config.xdg.userDirs.pictures}/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";

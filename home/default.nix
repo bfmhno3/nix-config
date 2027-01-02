@@ -19,6 +19,7 @@
     ./apps/zcode.nix
     ./apps/orca.nix
     ./apps/luciole.nix
+    ./apps/axolotl-launcher.nix
     ./desktop/default.nix
     ./desktop/compositors/hyprland
     ./desktop/compositors/niri
@@ -36,6 +37,8 @@
     ./desktop/common/xdg.nix
     ./desktop/common/input-method.nix
     ./dev/tools.nix
+    ./dev/gh.nix
+    ./dev/lazygit.nix
     ./dev/omp.nix
     ./dev/uv.nix
     ./dev/vscode.nix

@@ -14,7 +14,7 @@ in
       unstable.google-chrome
       (texliveMedium.withPackages (ps: [ ps.collection-langchinese ]))
       google-drive-ocamlfuse
-      obsidian
+      unstable.obsidian
       typora
       drawio
       unstable.freecad
@@ -22,7 +22,7 @@ in
       inkscape
       rpi-imager
       zeal
-      zed-editor
+      unstable.zed-editor
       serial-studio
       lceda-pro
     ];

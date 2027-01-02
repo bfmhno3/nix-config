@@ -11,10 +11,10 @@ in
   options.myHome.apps.media.enable = lib.mkEnableOption "media applications";
   config = lib.mkIf cfg.enable {
     home.packages = with pkgs; [
-      obs-studio
+      unstable.obs-studio
       mpv
       gimp
-      kdePackages.kdenlive
+      unstable.kdePackages.kdenlive
       ffmpeg
       bbdown
       upscayl

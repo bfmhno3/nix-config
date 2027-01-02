@@ -11,8 +11,8 @@ in
   options.myHome.apps.communication.enable = lib.mkEnableOption "communication applications";
   config = lib.mkIf cfg.enable {
     home.packages = [
-      pkgs.telegram-desktop
-      pkgs.discord
+      pkgs.unstable.telegram-desktop
+      pkgs.unstable.discord
     ];
   };
 }

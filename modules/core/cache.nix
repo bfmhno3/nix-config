@@ -14,6 +14,11 @@ let
       key = "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=";
     }
     {
+      enable = cfg.enable && cfg.axolotlCache.enable;
+      url = "https://axlmc.cachix.org";
+      key = "axlmc.cachix.org-1:dmsRJqFQqLMfvRveerHV3DxDCW1wq1N+TX1+dryYWZU=";
+    }
+    {
       enable = network.dae.enable || network.honk.enable;
       url = "https://daeuniverse.cachix.org";
       key = "daeuniverse.cachix.org-1:wjGntgPhhgfNtLykCJ+RWxcJ6uvM4gFd4nhuelo8C54=";
@@ -26,7 +31,10 @@ let
   ];
 in
 {
-  options.mySystem.core.nix.numtideCache.enable = lib.mkEnableOption "the Numtide binary cache";
+  options.mySystem.core.nix = {
+    axolotlCache.enable = lib.mkEnableOption "the Axolotl Launcher binary cache";
+    numtideCache.enable = lib.mkEnableOption "the Numtide binary cache";
+  };
 
   config.nix.settings = {
     substituters = lib.mkIf cfg.enable [

@@ -9,6 +9,7 @@
         screen = "4k";
       };
       nix.enable = true;
+      nix.axolotlCache.enable = true;
       nix.numtideCache.enable = true;
       user.enable = true;
       locale = {

@@ -2,6 +2,8 @@
   description = "Modular NixOS and Home Manager configuration";
 
   inputs = {
+    # Keep upstream's nixpkgs pin to match its Cachix builds; Cachix covers release tags.
+    axolotl-launcher.url = "git+https://github.com/Axolotl-Launcher/Axolotl?ref=refs/tags/v1.11.6&shallow=1";
     # Keep upstream's nixpkgs pin to match its Cachix builds.
     daeuniverse.url = "github:daeuniverse/flake.nix";
     disko = {
