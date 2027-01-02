@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 {
   imports = [ ./hardware-configuration.nix ];
 
@@ -72,26 +72,37 @@
       fprintAuth = false;
       howdy.enable = false;
     };
-    greetd = {
-      fprintAuth = true;
-      howdy.enable = true;
-      # Password first, so a submitted password never triggers biometrics.
-      # Biometrics run only when the password is empty or wrong.
-      rules.auth.fprintd = {
-        order = config.security.pam.services.greetd.rules.auth.login.order + 10;
-        control = "sufficient";
-        modulePath = "${config.services.fprintd.package}/lib/security/pam_fprintd.so";
-        settings = {
-          timeout = 5;
-          "max-tries" = 1;
+    # greetd and the Noctalia lock screen both authenticate through `login`.
+    # A typed password must only be checked as a password; an empty one selects
+    # face authentication, then fingerprint.
+    login.rules.auth =
+      let
+        passwordOrder = config.security.pam.services.login.rules.auth.unix.order;
+      in
+      {
+        typed-password = {
+          order = passwordOrder + 10;
+          control = "[success=die default=ignore]";
+          modulePath = "${config.security.pam.package}/lib/security/pam_exec.so";
+          args = [
+            "quiet"
+            "expose_authtok"
+            "${pkgs.gnugrep}/bin/grep"
+            "-qz"
+            "."
+          ];
+        };
+        howdy.order = passwordOrder + 20;
+        fprintd = {
+          order = passwordOrder + 30;
+          settings = {
+            timeout = 5;
+            "max-tries" = 1;
+          };
         };
       };
-      rules.auth.howdy = {
-        order = config.security.pam.services.greetd.rules.auth.login.order + 20;
-        control = config.security.pam.howdy.control;
-        modulePath = "${config.services.howdy.package}/lib/security/pam_howdy.so";
-      };
-    };
+    # Face authentication needs no deliberate action, so sudo accepts only a
+    # fingerprint touch or the password.
     sudo = {
       fprintAuth = true;
       howdy.enable = false;

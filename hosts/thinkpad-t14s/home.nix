@@ -1,5 +1,7 @@
 {
   programs.noctalia.settings = {
+    # An empty submit starts face or fingerprint authentication.
+    lockscreen.allow_empty_password = true;
     # Reaches the external monitor, which has no kernel backlight.
     brightness.enable_ddcutil = true;
     theme.templates.builtin_ids = [

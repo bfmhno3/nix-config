@@ -23,7 +23,6 @@ in
       "video"
       "i2c"
     ];
-    security.pam.services.noctalia = { };
     environment.systemPackages = [ pkgs.xwayland-satellite ];
     fonts.packages = [ pkgs.jetbrains-mono ];
   };
