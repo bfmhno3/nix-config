@@ -21,6 +21,7 @@
     ./network/dae.nix
     ./network/honk.nix
     ./network/relay.nix
+    ./network/hotspot.nix
     ./network/sparkle.nix
     ./network/localsend.nix
     ./network/static-site.nix

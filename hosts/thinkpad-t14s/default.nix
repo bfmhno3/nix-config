@@ -37,6 +37,7 @@
       sparkle.enable = false;
       searxng.enable = true;
       localsend.enable = true;
+      hotspot.enable = true;
       dae = {
         enable = true;
         autoStart = true;
