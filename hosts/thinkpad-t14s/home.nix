@@ -56,6 +56,7 @@
       zcode.enable = true;
       orca.enable = true;
       luciole.enable = true;
+      axolotlLauncher.enable = true;
     };
 
     dev = {

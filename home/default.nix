@@ -19,6 +19,7 @@
     ./apps/zcode.nix
     ./apps/orca.nix
     ./apps/luciole.nix
+    ./apps/axolotl-launcher.nix
     ./desktop/default.nix
     ./desktop/compositors/hyprland
     ./desktop/compositors/niri
