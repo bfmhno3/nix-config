@@ -37,6 +37,7 @@
     ./desktop/common/input-method.nix
     ./dev/tools.nix
     ./dev/gh.nix
+    ./dev/lazygit.nix
     ./dev/omp.nix
     ./dev/uv.nix
     ./dev/vscode.nix
