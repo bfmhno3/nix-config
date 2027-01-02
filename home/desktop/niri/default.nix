@@ -13,7 +13,7 @@ in
     monitorConfig = lib.mkOption {
       type = lib.types.nullOr lib.types.lines;
       default = null;
-      description = "Host-specific niri monitor.kdl; null keeps the local file";
+      description = "Host default niri outputs; ~/.config/niri/monitor.kdl takes precedence";
     };
     themes = lib.mkOption {
       type = lib.types.nullOr (lib.types.enum (builtins.attrValues (import ./themes/names.nix)));

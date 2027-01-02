@@ -350,6 +350,8 @@ in
         }
       ];
       extraConfig = lib.mkMerge [
+        # Saved by nwg-displays. niri uses the first block per output, so this precedes the host default.
+        ''include optional=true "${configDir}/monitor.kdl"''
         (lib.mkIf (monitorConfig != null) monitorConfig)
         # Noctalia renders these palettes at runtime; they override the static colors above.
         (lib.mkIf (
@@ -381,6 +383,7 @@ in
         wireplumber
         wl-clipboard
         mission-center
+        nwg-displays
         adwaita-icon-theme
       ]
       ++ lib.optional (!luciole) nautilus
