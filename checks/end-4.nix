@@ -5,17 +5,14 @@ let
     modules = [
       {
         mySystem.desktop.hyprland.enable = true;
-        home-manager.users.bfmhno3.myHome.desktop.hyprland = {
-          enable = true;
-          themes = "end-4/dots-hyprland";
-        };
+        home-manager.users.bfmhno3.myHome.desktop.theme = "end-4/dots-hyprland";
       }
     ];
   };
   home = host.config.home-manager.users.bfmhno3;
   inherit (home.home) homeDirectory;
   seeds = lib.filter (template: template.seed != null) (
-    builtins.attrValues home.myHome.desktop.hyprland.components.matugen.templates
+    builtins.attrValues home.myHome.desktop.shells.illogicalImpulse.templates
   );
 in
 pkgs.runCommand "end-4-desktop" { nativeBuildInputs = [ pkgs.fuzzel ]; } ''

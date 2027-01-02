@@ -94,7 +94,7 @@ assert lib.assertMsg (
   && builtins.elem "nautilus" packages
 ) "Disabled desktop providers still active";
 assert lib.assertMsg (
-  !variant.myHome.desktop.niri.components.nyxmellow.enable
+  !variant.myHome.desktop.shells.noctalia.nyxmellow.enable
   && (ui variant).Theme == "macOS-dark"
   && skins variant == [ "fcitx5-themes-candlelight" ]
 ) "Explicit Fcitx theme ignored";

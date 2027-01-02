@@ -18,11 +18,8 @@
     core.enable = true;
 
     desktop = {
-      niri = {
-        enable = true;
-        themes = "ech678/Nyxuri";
-        monitorConfig = builtins.readFile ./monitor.kdl;
-      };
+      theme = "ech678/Nyxuri";
+      compositors.niri.monitorConfig = builtins.readFile ./monitor.kdl;
       common = {
         theme.enable = true;
         fonts = {

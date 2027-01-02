@@ -19,7 +19,7 @@ The hosts and other devices share an EasyTier virtual LAN; see [docs/easytier.md
 
 `modules/default.nix` centrally registers every reusable NixOS module, and `home/default.nix` centrally registers every reusable Home Manager module. Host files contain machine-local configuration and select behavior through `mySystem.*` and `myHome.*` options instead of importing reusable features. `myHome.core.enable` turns on the whole headless user core; hosts only state exceptions.
 
-Desktops are kept as a library even when no host selects them: `myHome.desktop.niri.themes` (`"ech678/Nyxuri"`, `"lukasz-sz96/nixos-config"`, or `"deadduck-09/Noctara-Dots"`) and `myHome.desktop.hyprland.themes = "end-4/dots-hyprland"` each compose their own components.
+Desktops are kept as a library even when no host selects them. `myHome.desktop.theme` (`"ech678/Nyxuri"`, `"lukasz-sz96/nixos-config"`, `"deadduck-09/Noctara-Dots"`, or `"end-4/dots-hyprland"`) selects a compositor, a shell, and themed programs. `myHome.desktop.compositors.*`, `shells.*`, and `programs.*` override single parts, for example a `shells.noctalia.theme` that differs from the niri theme. The supported pairs are niri with Noctalia and Hyprland with Illogical Impulse.
 
 The root flake builds on `x86_64-linux` and exposes:
 

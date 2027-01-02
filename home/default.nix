@@ -19,34 +19,22 @@
     ./apps/zcode.nix
     ./apps/orca.nix
     ./apps/luciole.nix
-    ./desktop/hyprland
-    ./desktop/hyprland/components/hyprland.nix
-    ./desktop/hyprland/components/quickshell.nix
-    ./desktop/hyprland/components/matugen.nix
-    ./desktop/hyprland/components/kde.nix
-    ./desktop/hyprland/components/kitty.nix
-    ./desktop/hyprland/components/fish.nix
-    ./desktop/hyprland/components/fuzzel.nix
-    ./desktop/hyprland/components/wlogout.nix
-    ./desktop/hyprland/components/hypridle.nix
-    ./desktop/hyprland/components/hyprlock.nix
-    ./desktop/hyprland/components/portal.nix
-    ./desktop/hyprland/components/konsole.nix
-    ./desktop/niri
-    ./desktop/niri/components/niri.nix
-    ./desktop/niri/components/noctalia.nix
-    ./desktop/niri/components/kitty.nix
-    ./desktop/niri/components/fish.nix
-    ./desktop/niri/components/fastfetch.nix
-    ./desktop/niri/components/zed.nix
-    ./desktop/niri/components/portal.nix
-    ./desktop/niri/components/nyxmellow.nix
-    ./desktop/niri/components/wallpapers.nix
+    ./desktop/default.nix
+    ./desktop/compositors/hyprland
+    ./desktop/compositors/niri
+    ./desktop/shells/illogical-impulse
+    ./desktop/shells/noctalia
+    ./desktop/integrations/hyprland-illogical-impulse.nix
+    ./desktop/integrations/niri-noctalia
+    ./desktop/programs/fastfetch.nix
+    ./desktop/programs/fish.nix
+    ./desktop/programs/foot.nix
+    ./desktop/programs/kitty.nix
+    ./desktop/programs/zed.nix
     ./desktop/common/theme.nix
     ./desktop/common/fonts.nix
     ./desktop/common/xdg.nix
     ./desktop/common/input-method.nix
-    ./desktop/terminals/foot.nix
     ./dev/tools.nix
     ./dev/omp.nix
     ./dev/uv.nix

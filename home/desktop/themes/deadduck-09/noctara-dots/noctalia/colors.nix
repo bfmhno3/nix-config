@@ -1,0 +1,7 @@
+{
+  theme = {
+    mode = "dark";
+    source = "wallpaper";
+    wallpaper_scheme = "m3-content";
+  };
+}
