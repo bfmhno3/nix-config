@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  osConfig,
   pkgs,
   ...
 }:
@@ -33,11 +34,31 @@ let
     ${themes.amber} = import ../themes/lukasz-sz96/nixos-config/noctalia.nix;
     ${themes.noctara} = import ../themes/deadduck-09/noctara-dots/noctalia.nix;
   };
-  themeSettings =
+  baseSettings =
     if cfg.theme == themes.nyxuri then
       nyxuriSettings
     else
       lib.recursiveUpdate sessionSettings variants.${cfg.theme};
+
+  hotspot = osConfig.mySystem.network.hotspot.enable;
+  # Beside the network widget, or last when a theme has no such widget.
+  addHotspotButton =
+    widgets:
+    let
+      network = lib.lists.findFirstIndex (widget: widget == "network") null widgets;
+      at = if network == null then lib.length widgets else network + 1;
+    in
+    lib.take at widgets ++ [ "hotspot" ] ++ lib.drop at widgets;
+  themeSettings =
+    if hotspot then
+      lib.recursiveUpdate baseSettings {
+        bar = lib.genAttrs baseSettings.bar.order (name: {
+          end = addHotspotButton baseSettings.bar.${name}.end;
+        });
+        widget.hotspot.type = "nyxuri/hotspot:toggle";
+      }
+    else
+      baseSettings;
   stateDir = "noctalia-themes/${lib.toLower (lib.replaceStrings [ "/" ] [ "-" ] cfg.theme)}";
 
   # Noctalia's sync_color_scheme covers the portal color scheme; GTK 3 and Chromium also need these.
@@ -168,6 +189,11 @@ in
           )
         fi
       '';
+    })
+    (lib.mkIf (enabled && hotspot) {
+      programs.noctalia.settings.plugins.enabled = [ "nyxuri/hotspot" ];
+      # Noctalia always scans this directory as its local plugin source.
+      xdg.dataFile."noctalia/plugins/hotspot".source = ../plugins/hotspot;
     })
     (lib.mkIf (enabled && cfg.theme != themes.nyxuri) {
       # Settings saved from the GUI override config.toml, so each theme keeps its own.

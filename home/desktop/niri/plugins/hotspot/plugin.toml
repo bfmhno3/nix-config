@@ -1,0 +1,10 @@
+id = "nyxuri/hotspot"
+name = "Hotspot"
+version = "1.0.0"
+plugin_api = 43
+icon = "router"
+description = "Toggle the Wi-Fi hotspot that runs beside the station connection."
+
+[[widget]]
+id = "toggle"
+entry = "widget.luau"
