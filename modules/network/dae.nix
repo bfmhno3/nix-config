@@ -17,7 +17,8 @@ let
       log_level: info
       disable_waiting_network: false
       disable_thp: true
-      # No lan_interface: this host is a client, not a router.
+      # The hotspot interface of hotspot.nix; dae binds it when it appears.
+      lan_interface: p2p-ap0
       wan_interface: auto
       auto_config_kernel_parameter: true
       tcp_check_url: 'http://cp.cloudflare.com,1.1.1.1,2606:4700:4700::1111'
