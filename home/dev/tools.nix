@@ -14,7 +14,6 @@ in
       lazygit
       bun
       ast-grep
-      gh
       mq
       cnki-cli
     ];

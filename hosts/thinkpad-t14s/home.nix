@@ -60,6 +60,7 @@
 
     dev = {
       tools.enable = true;
+      gh.enable = true;
       omp.enable = true;
       uv.enable = true;
       vscode.enable = true;
